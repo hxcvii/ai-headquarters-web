@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11100f"><meta name="description" content="AI Headquarters — Living Campus">
+<title>AI Headquarters | مرکز فرماندهی</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+:root{color-scheme:dark;--bg:#11100f;--panel:#1b1917;--panel2:#24211e;--line:#39332d;--gold:#c6a36a;--gold2:#e1c48f;--text:#f4efe7;--muted:#a79c8e;--green:#79b99a;--red:#d78c83;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#3b3024 0,#171411 42%,#100f0e 78%);color:var(--text);font-family:Vazirmatn,system-ui,sans-serif;min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer}
+.shell{max-width:1280px;margin:auto;padding:20px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 4px 20px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px}.mark{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#e1c48f,#8d6a3d);color:#17120c;display:grid;place-items:center;font-size:23px;font-weight:900;box-shadow:0 8px 30px #0006}.brand h1{font-size:16px;margin:0;font-weight:800;letter-spacing:.2px}.brand p{font-size:11px;color:var(--muted);margin:2px 0 0}.topright{display:flex;align-items:center;gap:8px}.pill{border:1px solid #536e5f;color:#a8d7bb;background:#20372b;padding:6px 10px;border-radius:999px;font-size:11px}.btn{border:1px solid var(--line);border-radius:12px;padding:9px 13px;background:var(--panel2);color:var(--text);font-weight:600}.btn.primary{background:linear-gradient(135deg,#d9ba83,#ad8750);border:0;color:#17120c}.btn.ghost{background:transparent}.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;margin-top:18px}.nav{background:#191715cc;border:1px solid var(--line);border-radius:var(--radius);padding:10px;height:max-content;position:sticky;top:14px}.nav button{display:flex;width:100%;align-items:center;gap:10px;text-align:right;border:0;background:transparent;color:var(--muted);padding:12px;border-radius:12px;font-size:13px}.nav button.active,.nav button:hover{background:#342b20;color:var(--gold2)}.nav .section{font-size:10px;color:#786e62;padding:14px 12px 5px}.main{min-width:0}.welcome{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:4px 2px 16px}.welcome h2{font-size:23px;margin:0 0 4px}.welcome p{font-size:12px;color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.metric,.panel,.building,.item{background:linear-gradient(145deg,#211e1a,#191715);border:1px solid var(--line);border-radius:var(--radius);padding:16px}.metric small{color:var(--muted);font-size:11px}.metric strong{display:block;font-size:27px;margin-top:7px}.metric em{font-size:10px;color:var(--gold);font-style:normal}.panel{margin-top:14px}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.panelhead h3{margin:0;font-size:15px}.panelhead span{font-size:11px;color:var(--muted)}.campus{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}.building{cursor:pointer;min-height:126px;position:relative;overflow:hidden;transition:.18s}.building:after{content:"";position:absolute;inset:auto -25px -48px auto;width:110px;height:110px;border:1px solid #c6a36a33;border-radius:28px;transform:rotate(35deg)}.building:hover{border-color:var(--gold);transform:translateY(-2px);background:#29231c}.building .ico{font-size:24px}.building b{display:block;font-size:12px;margin:8px 0 3px}.building small{font-size:10px;color:var(--muted)}.building .count{position:absolute;left:12px;top:12px;color:var(--gold2);font-size:11px}.rows{display:grid;gap:9px}.item{padding:13px;display:flex;align-items:center;justify-content:space-between;gap:12px}.item b{font-size:12px;display:block}.item small{font-size:10px;color:var(--muted)}.status{font-size:10px;padding:5px 8px;border-radius:999px;background:#302a22;color:var(--gold2);white-space:nowrap}.status.ok{background:#20372b;color:#a8d7bb}.status.warn{background:#3a2a20;color:#e3b58a}.status.off{background:#302d2a;color:#aaa}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.hidden{display:none!important}.formrow{display:grid;gap:6px;margin:10px 0}.formrow label{font-size:11px;color:var(--muted)}.formrow input,.formrow textarea,.formrow select{width:100%;background:#100f0e;border:1px solid var(--line);border-radius:11px;color:var(--text);padding:11px;outline:none}.formrow textarea{min-height:76px;resize:vertical}.formrow input:focus,.formrow textarea:focus{border-color:var(--gold)}.auth{max-width:420px;margin:9vh auto;padding:24px}.auth h2{font-size:22px;margin:0 0 6px}.auth p{font-size:12px;color:var(--muted);line-height:1.9}.alert{font-size:11px;color:var(--red);margin-top:10px;white-space:pre-wrap}.muted{color:var(--muted)}.back{margin-bottom:12px}.empty{padding:25px;text-align:center;color:var(--muted);font-size:12px}.foot{font-size:10px;color:#766d62;text-align:center;padding:24px 0 10px}.tag{font-size:10px;color:var(--gold2);border:1px solid #705a39;padding:4px 8px;border-radius:999px}.actions{display:flex;gap:8px;flex-wrap:wrap}.notice{border-right:3px solid var(--gold);background:#2b241b;padding:12px;border-radius:10px;font-size:11px;color:#d9c6a6;line-height:1.8}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.nav{position:static;display:flex;overflow:auto;gap:4px;padding:7px}.nav .section{display:none}.nav button{width:auto;min-width:max-content;padding:9px 12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.campus{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.welcome h2{font-size:20px}.shell{padding:13px}.top{padding-bottom:14px}}
+@media(max-width:420px){.topright .pill{display:none}.metric strong{font-size:23px}.campus{gap:8px}.building{padding:12px;min-height:118px}}
+</style>
+</head>
+<body>
+<div id="authView" class="shell hidden">
+ <div class="panel auth">
+  <div class="brand"><div class="mark">⌘</div><div><h1>AI HEADQUARTERS</h1><p>THE LIVING CAMPUS</p></div></div>
+  <h2 style="margin-top:26px">ورود به مرکز فرماندهی</h2><p>با حساب مدیرعامل وارد شو. اطلاعات این محیط از دیتابیس مستقل توسعه خوانده می‌شود.</p>
+  <form id="loginForm">
+   <div class="formrow"><label>ایمیل</label><input id="email" type="email" autocomplete="username" required placeholder="you@example.com"></div>
+   <div class="formrow"><label>رمز عبور</label><input id="password" type="password" autocomplete="current-password" required placeholder="رمز حساب Supabase"></div>
+   <button class="btn primary" style="width:100%;margin-top:8px" type="submit">ورود امن</button>
+  </form><div id="authError" class="alert"></div>
+ </div>
+</div>
+<div id="appView" class="shell hidden">
+ <header class="top">
+  <div class="brand"><div class="mark">⌘</div><div><h1>AI HEADQUARTERS</h1><p>مرکز فرماندهی هوش مصنوعی · نسخه MVP</p></div></div>
+  <div class="topright"><span class="pill">● محیط آزمایشی</span><button class="btn ghost" id="refreshBtn">↻</button><button class="btn ghost" id="logoutBtn">خروج</button></div>
+ </header>
+ <div class="layout">
+  <nav class="nav" id="nav">
+   <button class="active" data-page="home">⌂ <span>مرکز فرماندهی</span></button>
+   <div class="section">مدیریت سازمان</div>
+   <button data-page="campus">▦ <span>شهر هوشمند</span></button>
+   <button data-page="projects">◫ <span>پروژه‌ها</span></button>
+   <button data-page="agents">♙ <span>کارکنان</span></button>
+   <button data-page="ideas">✧ <span>بانک ایده‌ها</span></button>
+   <button data-page="missions">◎ <span>مأموریت‌ها</span></button>
+   <div class="section">زیرساخت</div>
+   <button data-page="integrations">⌘ <span>اتصال‌ها</span></button>
+  </nav>
+  <main class="main">
+   <section id="page-home">
+    <div class="welcome"><div><h2 id="greeting">خوش آمدی، مدیرعامل</h2><p id="orgName">در حال دریافت اطلاعات سازمان…</p></div><span class="tag">LIVE DATA · DEMO ENV</span></div>
+    <div class="grid">
+     <div class="metric"><small>پروژه‌های فعال</small><strong id="mProjects">—</strong><em>از ظرفیت ۳ پروژه</em></div>
+     <div class="metric"><small>پروفایل کارکنان</small><strong id="mAgents">—</strong><em>تعریف‌شده در سازمان</em></div>
+     <div class="metric"><small>ایده‌های ثبت‌شده</small><strong id="mIdeas">—</strong><em>ورودی بانک ایده</em></div>
+     <div class="metric"><small>مأموریت‌های باز</small><strong id="mMissions">—</strong><em>در چرخه اجرا</em></div>
+    </div>
+    <div class="panel"><div class="panelhead"><h3>نقشه محوطه هوشمند</h3><span>برای ورود به هر ساختمان لمس کن</span></div><div class="campus" id="homeCampus"></div></div>
+    <div class="two">
+     <div class="panel"><div class="panelhead"><h3>پروژه‌های جاری</h3><button class="btn" data-go="projects">مشاهده همه</button></div><div id="homeProjects" class="rows"></div></div>
+     <div class="panel"><div class="panelhead"><h3>آخرین مأموریت‌ها</h3><button class="btn" data-go="missions">مشاهده همه</button></div><div id="homeMissions" class="rows"></div></div>
+    </div>
+   </section>
+   <section id="page-campus" class="hidden"><div class="welcome"><div><h2>شهر هوشمند</h2><p>ساختمان‌ها و دپارتمان‌های AI Headquarters</p></div></div><div class="campus" id="campusGrid"></div></section>
+   <section id="page-building" class="hidden"><button class="btn back" data-go="campus">← بازگشت به شهر</button><div class="welcome"><div><h2 id="buildingTitle">ساختمان</h2><p id="buildingDesc"></p></div></div><div class="panel"><div class="panelhead"><h3>اعضای این واحد</h3><span id="buildingCount"></span></div><div id="buildingAgents" class="rows"></div></div></section>
+   <section id="page-projects" class="hidden"><div class="welcome"><div><h2>پروژه‌ها</h2><p>سبد پروژه‌ها و ظرفیت سازمان</p></div><button class="btn primary" id="newProject">+ پروژه جدید</button></div><div class="notice">سقف پیش‌فرض سازمان ۳ پروژه فعال است. پروژه‌های متوقف، در انتظار و تکمیل‌شده ظرفیت فعال را مصرف نمی‌کنند.</div><div class="panel"><div id="projectList" class="rows"></div></div><div id="projectForm" class="panel hidden"><h3>ثبت پروژه</h3><form id="projectCreate"><div class="formrow"><label>نام پروژه</label><input name="name" required minlength="2"></div><div class="formrow"><label>خلاصه</label><textarea name="summary"></textarea></div><div class="formrow"><label>اولویت</label><select name="priority"><option value="high">بالا</option><option value="critical">بحرانی</option><option value="medium">متوسط</option><option value="low">پایین</option></select></div><button class="btn primary">ذخیره پروژه</button></form></div></section>
+   <section id="page-agents" class="hidden"><div class="welcome"><div><h2>کارکنان هوشمند</h2><p>پروفایل نقش‌ها و وضعیت عملیاتی</p></div></div><div class="notice">پروفایل‌های فعلی تعریف نقش هستند و هنوز به مدل، ابزار و اجرای خودکار متصل نشده‌اند؛ به همین دلیل وضعیت آن‌ها «در برنامه» است.</div><div class="panel"><div id="agentList" class="rows"></div></div></section>
+   <section id="page-ideas" class="hidden"><div class="welcome"><div><h2>بانک ایده‌ها</h2><p>هر ایده ثبت می‌شود؛ اجرا پس از ارزیابی و اولویت‌بندی</p></div><button class="btn primary" id="newIdea">+ ثبت ایده</button></div><div class="panel"><div id="ideaList" class="rows"></div></div><div id="ideaForm" class="panel hidden"><h3>ایده تازه</h3><form id="ideaCreate"><div class="formrow"><label>عنوان ایده</label><input name="title" required minlength="3"></div><div class="formrow"><label>مسئله‌ای که حل می‌کند</label><textarea name="problem"></textarea></div><div class="formrow"><label>راه‌حل پیشنهادی</label><textarea name="proposed_solution"></textarea></div><div class="formrow"><label>مخاطب هدف</label><input name="target_audience"></div><button class="btn primary">ثبت در بانک ایده</button></form></div></section>
+   <section id="page-missions" class="hidden"><div class="welcome"><div><h2>مأموریت‌ها</h2><p>هدف، خروجی، معیار پذیرش و سطح دسترسی</p></div><button class="btn primary" id="newMission">+ مأموریت جدید</button></div><div class="panel"><div id="missionList" class="rows"></div></div><div id="missionForm" class="panel hidden"><h3>تعریف مأموریت</h3><form id="missionCreate"><div class="formrow"><label>عنوان</label><input name="title" required minlength="3"></div><div class="formrow"><label>هدف</label><textarea name="objective" required></textarea></div><div class="formrow"><label>معیار پذیرش (هر خط یک معیار)</label><textarea name="criteria"></textarea></div><button class="btn primary">ثبت مأموریت</button></form></div></section>
+   <section id="page-integrations" class="hidden"><div class="welcome"><div><h2>اتصال‌ها</h2><p>وضعیت اتصال سرویس‌های بیرونی</p></div></div><div class="panel"><div id="integrationList" class="rows"></div></div><div class="notice" style="margin-top:12px">اتصال GitHub که در محیط ChatGPT برای بررسی مخازن در دسترس است، هنوز به این اپلیکیشن متصل نشده. Cloudflare نیز فعلاً اتصال ندارد. هیچ Secret در مرورگر ذخیره نشده است.</div></section>
+   <div id="globalError" class="alert"></div>
+  </main>
+ </div>
+ <div class="foot">AI HEADQUARTERS · LIVING CAMPUS · DEVELOPMENT ENVIRONMENT</div>
+</div>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+const SB_URL='https://mqsntdntffjxawayljyn.supabase.co';
+const SB_KEY='sb_publishable_a0FqkqCXo-dyfclFdwPaQg_5a-FD9lE';
+const ORG='225cbd32-6af1-4cd3-9b3f-9c0590748c22';
+const db=createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+let state={user:null,org:null,departments:[],projects:[],agents:[],ideas:[],missions:[],integrations:[],page:'home'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const statusFa=s=>({active:'فعال',backlog:'در صف',on_hold:'متوقف',waiting_approval:'در انتظار تأیید',completed:'تکمیل‌شده',archived:'بایگانی',planned:'در برنامه',available:'آماده',busy:'مشغول',paused:'متوقف',offline:'آفلاین',inbox:'ورودی',researching:'در حال بررسی',scored:'امتیازدهی‌شده',approved:'تأییدشده',rejected:'ردشده',converted:'تبدیل‌شده',parked:'پارک‌شده',draft:'پیش‌نویس',ready:'آماده',assigned:'واگذارشده',running:'در حال اجرا',review:'بازبینی',accepted:'پذیرفته‌شده',closed:'بسته',blocked:'مسدود',failed:'ناموفق',changes_requested:'نیازمند اصلاح',cancelled:'لغوشده',not_configured:'پیکربندی‌نشده',connected:'متصل',error:'خطا',disabled:'غیرفعال',stale:'قدیمی'}[s]||s);
+const statusClass=s=>['active','available','connected','completed','accepted'].includes(s)?'ok':['planned','not_configured','backlog','draft','ready'].includes(s)?'warn':'off';
+const buildingIcons={command:'⌘',strategy:'✧',engineering:'⚙',security:'⬡',research:'⌕',creative:'✦',finance_sales:'◈',qa_delivery:'✓'};
+function showPage(p){state.page=p;document.querySelectorAll('.main section').forEach(x=>x.classList.add('hidden'));$('page-'+p)?.classList.remove('hidden');document.querySelectorAll('#nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));}
+function row(title,sub,status,extra=''){return '<div class="item"><div><b>'+esc(title)+'</b><small>'+esc(sub||'')+'</small></div><div class="actions">'+extra+'<span class="status '+statusClass(status)+'">'+esc(statusFa(status))+'</span></div></div>'}
+function renderCampus(target){$(target).innerHTML=state.departments.map(d=>'<div class="building" data-dept="'+esc(d.id)+'"><span class="count">'+state.agents.filter(a=>a.department_id===d.id).length+' نفر</span><div class="ico">'+(buildingIcons[d.code]||'▦')+'</div><b>'+esc(d.name)+'</b><small>'+esc(d.description||'واحد تخصصی')+'</small></div>').join('');}
+function render(){
+ $('orgName').textContent=(state.org?.name||'AI Headquarters')+' · '+state.user.email;
+ $('mProjects').textContent=state.projects.filter(p=>p.status==='active').length;
+ $('mAgents').textContent=state.agents.length;
+ $('mIdeas').textContent=state.ideas.length;
+ $('mMissions').textContent=state.missions.filter(m=>!['closed','cancelled','accepted'].includes(m.status)).length;
+ renderCampus('homeCampus');renderCampus('campusGrid');
+ $('homeProjects').innerHTML=state.projects.slice(0,4).map(p=>row(p.name,p.summary,p.status)).join('')||'<div class="empty">هنوز پروژه‌ای ثبت نشده است.</div>';
+ $('homeMissions').innerHTML=state.missions.slice(0,4).map(m=>row(m.title,m.objective,m.status)).join('')||'<div class="empty">مأموریتی ثبت نشده است.</div>';
+ $('projectList').innerHTML=state.projects.map(p=>row(p.name,(p.summary||'')+' · اولویت '+p.priority,p.status)).join('')||'<div class="empty">هنوز پروژه‌ای نداریم.</div>';
+ $('agentList').innerHTML=state.agents.map(a=>row(a.name,a.title+' · '+(state.departments.find(d=>d.id===a.department_id)?.name||''),a.status,'<span class="tag">'+esc(a.permissions?.mode||'read_only')+'</span>')).join('')||'<div class="empty">پروفایل کارمندی موجود نیست.</div>';
+ $('ideaList').innerHTML=state.ideas.map(i=>row(i.title,i.problem||i.proposed_solution||'بدون توضیح',i.status,'<span class="tag">امتیاز '+(i.score??'—')+'</span>')).join('')||'<div class="empty">بانک ایده هنوز خالی است؛ اولین ایده را ثبت کن.</div>';
+ $('missionList').innerHTML=state.missions.map(m=>row(m.title,m.objective,m.status,'<span class="tag">'+esc(m.permission_level)+'</span>')).join('')||'<div class="empty">هنوز مأموریتی ثبت نشده است.</div>';
+ $('integrationList').innerHTML=state.integrations.map(i=>row(i.display_name,i.provider+' · دسترسی '+i.access_mode,i.status)).join('')||'<div class="empty">اتصالی تعریف نشده است.</div>';
+}
+async function loadAll(){
+ $('globalError').textContent='';
+ const tables=['organizations','departments','projects','agents','ideas','missions','integrations'];
+ const queries=await Promise.all([
+ db.from('organizations').select('id,name,slug,default_project_capacity').eq('id',ORG).single(),
+ db.from('departments').select('id,name,code,description,sort_order,status').eq('organization_id',ORG).order('sort_order'),
+ db.from('projects').select('id,name,slug,summary,status,priority,environment,created_at').eq('organization_id',ORG).order('created_at',{ascending:false}),
+ db.from('agents').select('id,name,slug,title,role_code,description,status,department_id,capabilities,permissions').eq('organization_id',ORG).order('name'),
+ db.from('ideas').select('id,title,problem,proposed_solution,status,score,created_at').eq('organization_id',ORG).order('created_at',{ascending:false}),
+ db.from('missions').select('id,title,objective,status,permission_level,risk_level,created_at').eq('organization_id',ORG).order('created_at',{ascending:false}),
+ db.from('integrations').select('id,provider,display_name,status,access_mode,config').eq('organization_id',ORG).order('provider')
+ ]);
+ const errors=queries.filter(q=>q.error);
+ if(errors.length){$('globalError').textContent='خطا در دریافت داده‌ها: '+errors.map(e=>e.error.message).join(' | ');return;}
+ [state.org,state.departments,state.projects,state.agents,state.ideas,state.missions,state.integrations]=queries.map(q=>q.data);
+ render();
+}
+async function openApp(user){state.user=user;$('authView').classList.add('hidden');$('appView').classList.remove('hidden');$('greeting').textContent='خوش آمدی، مدیرعامل';await loadAll();}
+async function init(){const {data:{session}}=await db.auth.getSession();if(session?.user)await openApp(session.user);else{$('appView').classList.add('hidden');$('authView').classList.remove('hidden');}}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('authError').textContent='';const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){$('authError').textContent='ورود ناموفق: '+error.message;return;}await openApp(data.user);});
+$('logoutBtn').onclick=async()=>{await db.auth.signOut();state.user=null;$('appView').classList.add('hidden');$('authView').classList.remove('hidden');};
+$('refreshBtn').onclick=loadAll;
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b)showPage(b.dataset.page);});
+document.body.addEventListener('click',e=>{const go=e.target.closest('[data-go]');if(go){showPage(go.dataset.go);return;}const building=e.target.closest('[data-dept]');if(building){const d=state.departments.find(x=>x.id===building.dataset.dept);if(!d)return;$('buildingTitle').textContent=d.name;$('buildingDesc').textContent=d.description||'';const people=state.agents.filter(a=>a.department_id===d.id);$('buildingCount').textContent=people.length+' پروفایل';$('buildingAgents').innerHTML=people.map(a=>row(a.name,a.title,a.status)).join('')||'<div class="empty">هنوز پروفایلی برای این واحد ثبت نشده.</div>';showPage('building');}});
+$('newProject').onclick=()=>$('projectForm').classList.toggle('hidden');
+$('newIdea').onclick=()=>$('ideaForm').classList.toggle('hidden');
+$('newMission').onclick=()=>$('missionForm').classList.toggle('hidden');
+$('projectCreate').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.target);const name=String(f.get('name')).trim();const slug=name.toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/g,'-').replace(/^-|-$/g,'')+'-'+Math.random().toString(36).slice(2,6);const {error}=await db.from('projects').insert({organization_id:ORG,name,slug,summary:String(f.get('summary')||''),priority:f.get('priority'),status:'backlog',environment:'demo',created_by:state.user.id});if(error){alert('ثبت پروژه ناموفق: '+error.message);return;}e.target.reset();$('projectForm').classList.add('hidden');await loadAll();});
+$('ideaCreate').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.target);const {error}=await db.from('ideas').insert({organization_id:ORG,title:String(f.get('title')).trim(),problem:String(f.get('problem')||''),proposed_solution:String(f.get('proposed_solution')||''),target_audience:String(f.get('target_audience')||''),source:'manual',status:'inbox',created_by:state.user.id});if(error){alert('ثبت ایده ناموفق: '+error.message);return;}e.target.reset();$('ideaForm').classList.add('hidden');await loadAll();});
+$('missionCreate').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.target);const criteria=String(f.get('criteria')||'').split('\n').map(x=>x.trim()).filter(Boolean);const {error}=await db.from('missions').insert({organization_id:ORG,title:String(f.get('title')).trim(),objective:String(f.get('objective')).trim(),acceptance_criteria:criteria,deliverables:[],status:'draft',risk_level:'low',permission_level:'read_only',created_by:state.user.id,stop_conditions:['نیاز به دسترسی خارج از محدوده توسعه','شکست کنترل دسترسی']});if(error){alert('ثبت مأموریت ناموفق: '+error.message);return;}e.target.reset();$('missionForm').classList.add('hidden');await loadAll();});
+db.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){ $('appView').classList.add('hidden');$('authView').classList.remove('hidden');}});
+init();
+</script>
+</body></html>
