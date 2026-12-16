@@ -109,7 +109,7 @@ async function loadAll(){
  db.from('agents').select('id,name,slug,title,role_code,description,status,department_id,capabilities,permissions').eq('organization_id',ORG).order('name'),
  db.from('ideas').select('id,title,problem,proposed_solution,status,score,created_at').eq('organization_id',ORG).order('created_at',{ascending:false}),
  db.from('missions').select('id,title,objective,status,permission_level,risk_level,created_at').eq('organization_id',ORG).order('created_at',{ascending:false}),
- db.from('integrations').select('id,provider,display_name,status,access_mode,config').eq('organization_id',ORG).order('provider')
+ db.from('integrations').select('id,provider,display_name,status,access_mode').eq('organization_id',ORG).order('provider')
  ]);
  const errors=queries.filter(q=>q.error);
  if(errors.length){$('globalError').textContent='خطا در دریافت داده‌ها: '+errors.map(e=>e.error.message).join(' | ');return;}
