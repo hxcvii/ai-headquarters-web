@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1220"><title>AI Headquarters | دفتر مرکزی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#090f1a;--panel:#111b2b;--panel2:#172438;--gold:#c8a66b;--text:#f2eee6;--muted:#a3afbf;--line:#2c3b50}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#26364d 0,transparent 55%),var(--bg);color:var(--text);font-family:Vazirmatn,sans-serif}
+header{height:68px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#0b1422eF;position:sticky;top:0;z-index:5;backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:39px;height:39px;border:1px solid var(--gold);border-radius:12px;display:grid;place-items:center;color:var(--gold);font-weight:800}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.4px}
+a,.action{color:var(--text);text-decoration:none;border:1px solid var(--line);background:var(--panel);padding:9px 13px;border-radius:10px;font:inherit;font-size:12px;cursor:pointer}
+main{max-width:1500px;margin:auto;padding:20px}.intro{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:6px 0 18px}.intro h1{font-size:clamp(22px,3vw,34px);margin:0}.intro p{color:var(--muted);font-size:13px;margin:5px 0 0}.status{color:#8ed2b0;font-size:11px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px}.viewport{min-width:0;position:relative;border:1px solid #35445a;border-radius:20px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#24344a,#0a1422 75%);min-height:690px}
+#scene{position:absolute;inset:0;touch-action:none}#scene canvas{display:block;width:100%;height:100%}
+.hint{position:absolute;bottom:14px;left:14px;padding:9px 12px;border-radius:10px;background:#0b1422d9;border:1px solid #39485d;color:#c3ceda;font-size:11px;pointer-events:none}
+.viewtools{position:absolute;top:14px;left:14px;display:flex;gap:7px;z-index:2}.viewtools button{background:#101b2bcc;border:1px solid #44546a;color:#eee;border-radius:9px;padding:8px 11px;font:inherit;font-size:11px;cursor:pointer}
+.side{background:linear-gradient(160deg,#142136,#0f1928);border:1px solid var(--line);border-radius:18px;padding:17px;min-height:690px}
+.side h2{font-size:17px;margin:0 0 5px}.side>p{font-size:12px;line-height:1.9;color:var(--muted);margin:0 0 14px}
+.room-list{display:grid;gap:7px}.room-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:right;padding:10px;border:1px solid #2c3b50;background:#101b2b;color:var(--text);border-radius:11px;font:inherit;cursor:pointer}.room-btn.active{border-color:var(--gold);background:#302a20}.room-btn span:first-child{font-size:19px;width:27px;text-align:center}.room-btn small{display:block;color:var(--muted);font-size:10px}
+.detail{margin-top:15px;padding:13px;border:1px solid #645339;background:#211f1b;border-radius:13px}.detail small{color:var(--gold)}.detail h3{margin:5px 0;font-size:15px}.detail p{font-size:11px;color:#c1c8d1;line-height:1.9;margin:0}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}.metric{background:#0d1726;border:1px solid #29394e;border-radius:10px;padding:9px;text-align:center}.metric b{display:block;color:var(--gold);font-size:18px}.metric span{font-size:9px;color:var(--muted)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px;color:var(--muted);font-size:10px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#76c3a2;margin-left:4px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.viewport{min-height:560px}.side{min-height:0}.room-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){header{padding:0 13px}.brand small{display:none}main{padding:12px}.intro{align-items:start;flex-direction:column}.viewport{min-height:470px}.room-list{grid-template-columns:1fr 1fr}.room-btn{padding:8px}.room-btn span:first-child{font-size:16px;width:20px}.hint{font-size:9px;max-width:75%}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">AI</div><div><b>AI Headquarters</b><small>THE LIVING CAMPUS · CENTRAL OFFICE</small></div></div><a href="./index.html">← بازگشت به داشبورد</a></header>
+<main>
+<div class="intro"><div><h1>دفتر مرکزی <span style="color:var(--gold)">AI Headquarters</span></h1><p>فضای کاری سه‌بعدی · طبقه نمونه · محیط نمایشی</p></div><div class="status">● محیط سه‌بعدی آماده است</div></div>
+<div class="layout">
+<section class="viewport"><div id="scene"></div><div class="viewtools"><button id="reset">بازنشانی زاویه</button><button id="zoomIn">＋</button><button id="zoomOut">−</button></div><div class="hint">برای چرخش بکشید · برای زوم از دو انگشت یا اسکرول استفاده کنید · برای انتخاب اتاق لمس کنید</div></section>
+<aside class="side"><h2>فضاهای دفتر</h2><p>برای مشاهده جزئیات هر فضا، روی اتاق در مدل یا نام آن در فهرست بزنید. تمام کارکنان این صحنه صرفاً مدل‌های نمایشی هستند.</p>
+<div class="room-list" id="roomList"></div>
+<div class="detail"><small>فضای انتخاب‌شده</small><h3 id="roomTitle">لابی و پذیرش مرکزی</h3><p id="roomDesc">ورودی اصلی دفتر با میز پذیرش، فضای انتظار و دید مستقیم به آتریوم.</p></div>
+<div class="metrics"><div class="metric"><b>۶</b><span>فضای مستقل</span></div><div class="metric"><b>۸</b><span>میز کار</span></div><div class="metric"><b>۷</b><span>شخصیت نمایشی</span></div></div>
+<div class="legend"><span><i class="dot"></i> اتاق قابل انتخاب</span><span>✦ شیشه هوشمند</span><span>✦ نور گرم معماری</span></div>
+</aside>
+</div>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/controls/OrbitControls.js';
+const host=document.getElementById('scene');
+const scene=new THREE.Scene();scene.background=new THREE.Color('#0b1524');scene.fog=new THREE.Fog('#0b1524',30,65);
+const camera=new THREE.PerspectiveCamera(38,1,.1,100);camera.position.set(19,19,21);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;host.appendChild(renderer.domElement);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.065;controls.maxPolarAngle=Math.PI*.48;controls.minDistance=12;controls.maxDistance=42;controls.target.set(0,.3,0);
+scene.add(new THREE.HemisphereLight('#dceaff','#202b3b',2.2));
+const key=new THREE.DirectionalLight('#fff0d6',3.3);key.position.set(-10,22,12);key.castShadow=true;key.shadow.mapSize.set(2048,2048);scene.add(key);
+const goldLight=new THREE.PointLight('#d6a75e',28,30);goldLight.position.set(1,5,1);scene.add(goldLight);
+const violet=new THREE.PointLight('#7764c7',15,24);violet.position.set(-8,4,-5);scene.add(violet);
+const root=new THREE.Group();scene.add(root);
+const mats={floor:new THREE.MeshStandardMaterial({color:'#777d83',roughness:.27,metalness:.18}),dark:new THREE.MeshStandardMaterial({color:'#172334',roughness:.38,metalness:.35}),gold:new THREE.MeshStandardMaterial({color:'#c6a36a',metalness:.65,roughness:.28}),glass:new THREE.MeshPhysicalMaterial({color:'#9cc6dc',roughness:.12,metalness:.12,transparent:true,opacity:.22,transmission:.25,thickness:.15}),wall:new THREE.MeshStandardMaterial({color:'#27374a',roughness:.55}),wood:new THREE.MeshStandardMaterial({color:'#74583c',roughness:.42}),fabric:new THREE.MeshStandardMaterial({color:'#303c50',roughness:.85}),screen:new THREE.MeshStandardMaterial({color:'#55a6c8',emissive:'#12384d',emissiveIntensity:1.3}),green:new THREE.MeshStandardMaterial({color:'#557b61',roughness:.8})};
+const rooms=[
+{id:'reception',name:'لابی و پذیرش',icon:'🏛️',desc:'ورودی اصلی دفتر؛ میز پذیرش سنگی، فضای انتظار، هویت بصری سازمان و مسیر دسترسی به بخش‌ها.',x:-6,z:4,w:7,d:5,color:'#8b795e'},
+{id:'workspace',name:'فضای کار تیمی',icon:'💻',desc:'فضای باز با میزهای کاری، نمایشگرهای بزرگ و ایستگاه‌های همکاری کارکنان.',x:1,z:4,w:8,d:5,color:'#647b8a'},
+{id:'meeting',name:'اتاق کنفرانس',icon:'🤝',desc:'اتاق جلسات شیشه‌ای با میز مرکزی، نمایشگر ارائه و صندلی‌های کنفرانس.',x:6,z:-3,w:7,d:5,color:'#89745a'},
+{id:'ceo',name:'اتاق مدیریت',icon:'👑',desc:'دفتر مدیرعامل با میز اختصاصی، کتابخانه، مبل مذاکره و چشم‌انداز آتریوم.',x:-6,z:-3,w:6,d:5,color:'#78624a'},
+{id:'server',name:'مرکز زیرساخت و سرور',icon:'🖥️',desc:'اتاق فنی کنترل‌شده با رک‌های سرور، نمایشگرهای پایش و نورپردازی آبی محدود.',x:1,z:-3,w:6,d:5,color:'#526a80'},
+{id:'lounge',name:'کافه و فضای استراحت',icon:'☕',desc:'فضای استراحت کارکنان با کاناپه، میزهای کوچک، گیاهان و کافه داخلی.',x:7,z:4,w:4,d:5,color:'#667b68'}
+];
+const selectable=[];
+function mesh(parent,geo,mat,pos,cast=true){const m=new THREE.Mesh(geo,mat);m.position.set(...pos);m.castShadow=cast;m.receiveShadow=true;parent.add(m);return m}
+function cube(parent,pos,size,mat){return mesh(parent,new THREE.BoxGeometry(...size),mat,pos)}
+function roomFloor(r){const f=cube(root,[r.x,.08,r.z],[r.w,.16,r.d],new THREE.MeshStandardMaterial({color:r.color,roughness:.35,metalness:.12}));f.userData.room=r.id;selectable.push(f);cube(root,[r.x,.19,r.z],[r.w-.12,.035,r.d-.12],mats.floor)}
+function glassWall(x,y,z,w,h,d){cube(root,[x,y,z],[w,h,d],mats.glass)}
+function desk(x,z,rot=0){const g=new THREE.Group();g.position.set(x,.34,z);g.rotation.y=rot;root.add(g);cube(g,[0,0,0],[1.55,.13,.78],mats.wood);cube(g,[-.62,-.2,0],[.09,.4,.68],mats.dark);cube(g,[.62,-.2,0],[.09,.4,.68],mats.dark);cube(g,[0,.38,-.2],[.62,.42,.08],mats.dark);cube(g,[0,.39,-.15],[.53,.31,.015],mats.screen,false);cube(g,[.25,.1,.15],[.42,.035,.28],mats.dark)}
+function chair(x,z){const g=new THREE.Group();g.position.set(x,.12,z);root.add(g);mesh(g,new THREE.CylinderGeometry(.28,.28,.12,16),mats.dark,[0,.2,0]);cube(g,[0,.52,-.18],[.5,.65,.12],mats.fabric);cube(g,[0,.24,0],[.52,.12,.48],mats.fabric)}
+function person(x,z,shirt='#b48b62'){const g=new THREE.Group();g.position.set(x,.16,z);root.add(g);mesh(g,new THREE.CylinderGeometry(.17,.22,.52,10),new THREE.MeshStandardMaterial({color:shirt}),[0,.43,0]);mesh(g,new THREE.SphereGeometry(.16,14,12),new THREE.MeshStandardMaterial({color:'#c99f7c'}),[0,.82,0]);cube(g,[0,.12,0],[.28,.22,.3],mats.dark)}
+function plant(x,z){mesh(root,new THREE.CylinderGeometry(.22,.28,.4,16),mats.dark,[x,.25,z]);for(let i=0;i<6;i++){const a=i*Math.PI/3;const leaf=mesh(root,new THREE.SphereGeometry(.22,10,8),mats.green,[x+Math.cos(a)*.22,.72+Math.sin(i)*.08,z+Math.sin(a)*.22]);leaf.scale.set(.65,1.5,.65)}}
+function label(text,x,z){const c=document.createElement('canvas');c.width=512;c.height=128;const ctx=c.getContext('2d');ctx.fillStyle='#101a29dd';ctx.beginPath();ctx.roundRect(6,6,500,116,22);ctx.fill();ctx.strokeStyle='#c8a66b';ctx.lineWidth=4;ctx.stroke();ctx.fillStyle='#f4e3c2';ctx.font='bold 42px Vazirmatn, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,256,66);const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;const sp=mesh(root,new THREE.PlaneGeometry(3.1,.75),new THREE.MeshBasicMaterial({map:tex,transparent:true,side:THREE.DoubleSide}),[x,.34,z],false);sp.rotation.x=-Math.PI/2}
+function build(){
+cube(root,[0,-.28,0],[22,.55,16],mats.dark);cube(root,[0,.015,0],[21.5,.12,15.5],mats.floor);
+for(const r of rooms){roomFloor(r);label(r.name,r.x,r.z)}
+// Exterior cutaway glass facade: rear and sides, front remains open for cutaway viewing
+glassWall(0,1.75,-7.7,21.3,3.2,.12);glassWall(-10.55,1.75,0,.12,3.2,15.3);glassWall(10.55,1.75,0,.12,3.2,15.3);
+const partitions=[[-2.5,1.45,-3, .08,2.7,5], [4,1.45,-3,.08,2.7,5],[-2.5,1.45,4,.08,2.7,5],[5,1.45,1,.08,2.7,2],[-6,1.45,0,6,2.7,.08],[1,1.45,0,8,2.7,.08],[6,1.45,0,7,2.7,.08]];
+for(const p of partitions)glassWall(...p);
+// metallic mullions and ceiling beams
+for(let x=-9;x<=9;x+=3)cube(root,[x,3.35,-7.68],[.07,3.4,.08],mats.gold);
+cube(root,[0,3.42,-7.7],[21.2,.1,.12],mats.gold);
+// furniture: reception
+cube(root,[-6, .48,4],[2.7,.85,.85],mats.dark);cube(root,[-6,.93,4],[2.72,.06,.88],mats.gold);
+for(let x of [-7.3,-4.7])plant(x,5.7);
+// executive
+desk(-6,-3,.1);chair(-6,-4.25);cube(root,[-8,-.01,-4],[1.2,.7,.5],mats.wood);plant(-8,-1.2);
+// meeting long table and chairs
+cube(root,[6,.48,-3],[4.5,.14,1.55],mats.wood);for(let x of [4.1,5.4,6.7,8]){chair(x,-4.15);chair(x,-1.85)}
+cube(root,[6,1.7,-5.35],[3.3,1.8,.12],mats.dark);cube(root,[6,1.72,-5.27],[3.05,1.5,.02],mats.screen,false);
+// server racks
+for(let x of [-.8,.6,2]){cube(root,[x,.95,-3],[.75,1.8,1.2],mats.dark);for(let y of [.35,.75,1.15,1.55])cube(root,[x,y,-2.37],[.48,.06,.025],mats.screen,false)}
+// open work area desks
+for(let [x,z] of [[-1.2,3],[1,3],[3.2,3],[-1.2,5],[1,5],[3.2,5]]){desk(x,z);chair(x,z+1.05);person(x-.25,z-.65,['#8d9fbd','#b88d69','#718d82'][Math.floor(Math.abs(x+z))%3])}
+// lounge couches and coffee table
+cube(root,[7,.42,3.1],[2.3,.55,.85],mats.fabric);cube(root,[7, .7,2.75],[2.3,.65,.16],mats.fabric);cube(root,[7, .32,4.5],[1.1,.12,.7],mats.wood);plant(8.7,5.6);
+// humans, decorative furniture, lighting
+person(-6,4.9,'#b58d69');person(6,-2.6,'#748cae');person(1,4.1,'#9b82b7');
+for(let [x,z] of [[-9,6.5],[-3,6.5],[4,6.5],[9,6.5],[-9,-6.5],[9,-6.5]])plant(x,z);
+const rug=cube(root,[0,-.04,0],[2.5,.035,1.4],new THREE.MeshStandardMaterial({color:'#26364a',roughness:1}));rug.material.side=THREE.DoubleSide;
+}
+build();
+const roomList=document.getElementById('roomList');let active='reception';
+roomList.innerHTML=rooms.map(r=>'<button class="room-btn" data-room="'+r.id+'"><span>'+r.icon+'</span><span>'+r.name+'<small>مشاهده فضا</small></span></button>').join('');
+function selectRoom(id){active=id;const r=rooms.find(x=>x.id===id);document.getElementById('roomTitle').textContent=r.name;document.getElementById('roomDesc').textContent=r.desc;document.querySelectorAll('.room-btn').forEach(b=>b.classList.toggle('active',b.dataset.room===id));selectable.forEach(m=>m.material.emissive.set(m.userData.room===id?'#4b3515':'#000000'));controls.target.set(r.x,.2,r.z);controls.update()}
+roomList.addEventListener('click',e=>{const b=e.target.closest('[data-room]');if(b)selectRoom(b.dataset.room)});
+const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();
+renderer.domElement.addEventListener('pointerup',e=>{const rect=renderer.domElement.getBoundingClientRect();ptr.x=(e.clientX-rect.left)/rect.width*2-1;ptr.y=-(e.clientY-rect.top)/rect.height*2+1;ray.setFromCamera(ptr,camera);const hit=ray.intersectObjects(selectable)[0];if(hit)selectRoom(hit.object.userData.room)});
+function resize(){const w=host.clientWidth,h=host.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}
+new ResizeObserver(resize).observe(host);resize();
+document.getElementById('reset').onclick=()=>{camera.position.set(19,19,21);controls.target.set(0,.3,0);controls.update()};
+document.getElementById('zoomIn').onclick=()=>{camera.position.multiplyScalar(.88);controls.update()};
+document.getElementById('zoomOut').onclick=()=>{camera.position.multiplyScalar(1.12);controls.update()};
+function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)}animate();
+selectRoom('reception');
+</script>
+</body></html>
