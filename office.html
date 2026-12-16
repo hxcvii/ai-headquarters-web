@@ -1,119 +1,123 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b1220"><title>AI Headquarters | دفتر مرکزی</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111713"><title>AI Headquarters — Central Campus</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#090f1a;--panel:#111b2b;--panel2:#172438;--gold:#c8a66b;--text:#f2eee6;--muted:#a3afbf;--line:#2c3b50}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#26364d 0,transparent 55%),var(--bg);color:var(--text);font-family:Vazirmatn,sans-serif}
-header{height:68px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#0b1422eF;position:sticky;top:0;z-index:5;backdrop-filter:blur(16px)}
-.brand{display:flex;align-items:center;gap:12px}.logo{width:39px;height:39px;border:1px solid var(--gold);border-radius:12px;display:grid;place-items:center;color:var(--gold);font-weight:800}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.4px}
-a,.action{color:var(--text);text-decoration:none;border:1px solid var(--line);background:var(--panel);padding:9px 13px;border-radius:10px;font:inherit;font-size:12px;cursor:pointer}
-main{max-width:1500px;margin:auto;padding:20px}.intro{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:6px 0 18px}.intro h1{font-size:clamp(22px,3vw,34px);margin:0}.intro p{color:var(--muted);font-size:13px;margin:5px 0 0}.status{color:#8ed2b0;font-size:11px}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px}.viewport{min-width:0;position:relative;border:1px solid #35445a;border-radius:20px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#24344a,#0a1422 75%);min-height:690px}
+:root{color-scheme:dark;--bg:#111713;--panel:#1a211d;--panel2:#222b25;--line:#364238;--gold:#c4a878;--ink:#f0eee7;--muted:#a3aca2;--green:#91b39b}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:Vazirmatn,sans-serif}body{background:radial-gradient(ellipse at 68% -25%,#3a493b 0,transparent 46%),#111713}
+button,a{font:inherit}button{cursor:pointer}
+.topbar{height:72px;padding:0 28px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff13;background:#121914eF;backdrop-filter:blur(18px);position:relative;z-index:4}
+.identity{display:flex;align-items:center;gap:13px}.monogram{width:39px;height:39px;border:1px solid #a68e63;border-radius:11px;display:grid;place-items:center;color:var(--gold);font:700 14px Georgia,serif;letter-spacing:-1px}.identity strong{font-size:14px;letter-spacing:.3px}.identity small{display:block;color:#9da99e;font-size:9px;letter-spacing:2px;direction:ltr;text-align:right}
+.topmeta{display:flex;align-items:center;gap:18px;color:var(--muted);font-size:11px}.live{display:flex;align-items:center;gap:7px}.live i{width:7px;height:7px;border-radius:50%;background:#83b294;box-shadow:0 0 12px #83b294}
+.back{color:#e5dfd1;text-decoration:none;border:1px solid #465044;border-radius:9px;padding:8px 13px;font-size:11px}
+.shell{max-width:1640px;margin:auto;padding:25px 28px 30px}.heading{display:flex;justify-content:space-between;align-items:end;margin:0 0 20px;gap:20px}.eyebrow{font-size:10px;color:var(--gold);letter-spacing:2.2px;direction:ltr;text-align:right}.heading h1{font-size:clamp(23px,3vw,34px);font-weight:600;letter-spacing:-.7px;margin:4px 0 3px}.heading p{margin:0;color:var(--muted);font-size:12px}.floor-tag{border:1px solid #53604e;background:#20291f;border-radius:9px;padding:9px 14px;font-size:11px;color:#d9d2c2;white-space:nowrap}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 316px;gap:16px;align-items:stretch}
+.visual{position:relative;min-width:0;height:min(75vh,790px);min-height:570px;border:1px solid #475347;border-radius:17px;overflow:hidden;background:radial-gradient(ellipse at 49% 42%,#53614f 0,#29372e 44%,#18221c 100%);box-shadow:0 24px 70px #0005,inset 0 1px #ffffff18}
+.visual:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#1019121c 0%,transparent 55%,#10191266 100%)}
 #scene{position:absolute;inset:0;touch-action:none}#scene canvas{display:block;width:100%;height:100%}
-.hint{position:absolute;bottom:14px;left:14px;padding:9px 12px;border-radius:10px;background:#0b1422d9;border:1px solid #39485d;color:#c3ceda;font-size:11px;pointer-events:none}
-.viewtools{position:absolute;top:14px;left:14px;display:flex;gap:7px;z-index:2}.viewtools button{background:#101b2bcc;border:1px solid #44546a;color:#eee;border-radius:9px;padding:8px 11px;font:inherit;font-size:11px;cursor:pointer}
-.side{background:linear-gradient(160deg,#142136,#0f1928);border:1px solid var(--line);border-radius:18px;padding:17px;min-height:690px}
-.side h2{font-size:17px;margin:0 0 5px}.side>p{font-size:12px;line-height:1.9;color:var(--muted);margin:0 0 14px}
-.room-list{display:grid;gap:7px}.room-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:right;padding:10px;border:1px solid #2c3b50;background:#101b2b;color:var(--text);border-radius:11px;font:inherit;cursor:pointer}.room-btn.active{border-color:var(--gold);background:#302a20}.room-btn span:first-child{font-size:19px;width:27px;text-align:center}.room-btn small{display:block;color:var(--muted);font-size:10px}
-.detail{margin-top:15px;padding:13px;border:1px solid #645339;background:#211f1b;border-radius:13px}.detail small{color:var(--gold)}.detail h3{margin:5px 0;font-size:15px}.detail p{font-size:11px;color:#c1c8d1;line-height:1.9;margin:0}
-.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}.metric{background:#0d1726;border:1px solid #29394e;border-radius:10px;padding:9px;text-align:center}.metric b{display:block;color:var(--gold);font-size:18px}.metric span{font-size:9px;color:var(--muted)}
-.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px;color:var(--muted);font-size:10px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#76c3a2;margin-left:4px}
-@media(max-width:900px){.layout{grid-template-columns:1fr}.viewport{min-height:560px}.side{min-height:0}.room-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){header{padding:0 13px}.brand small{display:none}main{padding:12px}.intro{align-items:start;flex-direction:column}.viewport{min-height:470px}.room-list{grid-template-columns:1fr 1fr}.room-btn{padding:8px}.room-btn span:first-child{font-size:16px;width:20px}.hint{font-size:9px;max-width:75%}}
+.scene-head{position:absolute;z-index:2;top:17px;right:18px;pointer-events:none}.scene-head span{display:block;font-size:9px;color:#d2c09b;letter-spacing:2px;direction:ltr;text-align:right}.scene-head b{font-size:13px;font-weight:500}
+.controls{position:absolute;z-index:3;top:15px;left:15px;display:flex;gap:6px}.controls button{height:35px;min-width:36px;border:1px solid #ffffff32;border-radius:8px;background:#172119c9;color:#eee9dd;font-size:12px;backdrop-filter:blur(8px)}.controls button:hover{border-color:var(--gold);color:var(--gold)}
+.scene-foot{position:absolute;z-index:2;bottom:15px;right:18px;left:18px;display:flex;justify-content:space-between;gap:10px;align-items:end;pointer-events:none}.scene-foot small{color:#d0d5c9a8;font-size:10px}.scale{display:flex;gap:6px;align-items:center;color:#c5cabb;font-size:9px;direction:ltr}.scale i{display:block;width:44px;height:1px;background:#d3c4a0}
+.panel{border:1px solid #3b473c;border-radius:16px;background:linear-gradient(155deg,#202a23,#171e19);padding:19px;display:flex;flex-direction:column;min-height:570px}
+.panel-kicker{font-size:9px;color:var(--gold);letter-spacing:2px;direction:ltr;text-align:right}.panel h2{font-size:17px;font-weight:600;margin:5px 0 2px}.panel-intro{font-size:11px;color:var(--muted);line-height:1.9;margin:0 0 17px}
+.section-label{font-size:9px;color:#9da89b;letter-spacing:1.3px;margin:0 0 9px;display:flex;justify-content:space-between}.section-label span:last-child{color:#d1bd95}
+.rooms{display:grid;gap:6px}.room{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:9px;text-align:right;padding:9px 10px;border:1px solid transparent;border-radius:10px;background:#ffffff06;color:#eee9df;transition:.18s}.room:hover{background:#ffffff0b;border-color:#53604e}.room.active{background:#3a3b2d;border-color:#a88f63;box-shadow:inset -2px 0 var(--gold)}.room-no{font:11px Georgia,serif;color:#bfa77c;direction:ltr}.room-name{font-size:11px;font-weight:500}.room-type{font-size:9px;color:#9da89d;display:block;margin-top:1px}.room-arrow{color:#8e9b8e;font-size:12px}
+.divider{height:1px;background:#ffffff13;margin:17px 0}
+.focus{border:1px solid #65573e;background:linear-gradient(130deg,#302c22,#22271f);border-radius:11px;padding:13px}.focus-top{display:flex;justify-content:space-between;align-items:center}.focus-top small{color:#d0b98e;font-size:9px;letter-spacing:1px}.focus-top span{font-size:9px;color:#a6b69f}.focus h3{font-size:14px;font-weight:600;margin:7px 0 4px}.focus p{font-size:10px;line-height:1.9;color:#c0c6b9;margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:auto;padding-top:16px}.stat{background:#10171280;border:1px solid #ffffff10;border-radius:9px;padding:10px 6px;text-align:center}.stat b{display:block;font:19px Georgia,serif;color:#d1b98e}.stat span{font-size:9px;color:#9da89d}
+.note{font-size:9px;line-height:1.8;color:#899589;margin-top:12px}
+@media(max-width:980px){.workspace{grid-template-columns:1fr}.visual{height:64vh;min-height:510px}.panel{min-height:0}.rooms{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{margin-top:0}}
+@media(max-width:600px){.topbar{height:60px;padding:0 14px}.identity small{display:none}.topmeta{gap:9px}.live{display:none}.back{font-size:10px;padding:7px 9px}.shell{padding:18px 12px 22px}.heading{align-items:start;flex-direction:column;margin-bottom:13px}.floor-tag{font-size:10px;padding:7px 10px}.visual{height:54vh;min-height:390px;border-radius:13px}.panel{padding:15px}.rooms{grid-template-columns:1fr 1fr}.room{grid-template-columns:25px 1fr auto;padding:8px 7px;gap:6px}.room-name{font-size:10px}.room-type{font-size:8px}.scene-head{top:12px;right:12px}.controls{top:10px;left:10px}.scene-foot{bottom:10px;right:12px;left:12px}.scene-foot small{font-size:8px}}
 </style>
 </head>
 <body>
-<header><div class="brand"><div class="logo">AI</div><div><b>AI Headquarters</b><small>THE LIVING CAMPUS · CENTRAL OFFICE</small></div></div><a href="./index.html">← بازگشت به داشبورد</a></header>
-<main>
-<div class="intro"><div><h1>دفتر مرکزی <span style="color:var(--gold)">AI Headquarters</span></h1><p>فضای کاری سه‌بعدی · طبقه نمونه · محیط نمایشی</p></div><div class="status">● محیط سه‌بعدی آماده است</div></div>
-<div class="layout">
-<section class="viewport"><div id="scene"></div><div class="viewtools"><button id="reset">بازنشانی زاویه</button><button id="zoomIn">＋</button><button id="zoomOut">−</button></div><div class="hint">برای چرخش بکشید · برای زوم از دو انگشت یا اسکرول استفاده کنید · برای انتخاب اتاق لمس کنید</div></section>
-<aside class="side"><h2>فضاهای دفتر</h2><p>برای مشاهده جزئیات هر فضا، روی اتاق در مدل یا نام آن در فهرست بزنید. تمام کارکنان این صحنه صرفاً مدل‌های نمایشی هستند.</p>
-<div class="room-list" id="roomList"></div>
-<div class="detail"><small>فضای انتخاب‌شده</small><h3 id="roomTitle">لابی و پذیرش مرکزی</h3><p id="roomDesc">ورودی اصلی دفتر با میز پذیرش، فضای انتظار و دید مستقیم به آتریوم.</p></div>
-<div class="metrics"><div class="metric"><b>۶</b><span>فضای مستقل</span></div><div class="metric"><b>۸</b><span>میز کار</span></div><div class="metric"><b>۷</b><span>شخصیت نمایشی</span></div></div>
-<div class="legend"><span><i class="dot"></i> اتاق قابل انتخاب</span><span>✦ شیشه هوشمند</span><span>✦ نور گرم معماری</span></div>
-</aside>
-</div>
-</main>
+<header class="topbar"><div class="identity"><div class="monogram">HQ</div><div><strong>AI HEADQUARTERS</strong><small>INTELLIGENT ORGANIZATION · CENTRAL CAMPUS</small></div></div><div class="topmeta"><span class="live"><i></i> محیط تعاملی</span><a class="back" href="./index.html">بازگشت به مرکز فرماندهی ↗</a></div></header>
+<main class="shell">
+<div class="heading"><div><div class="eyebrow">ARCHITECTURAL EXPERIENCE / 01</div><h1>مرکز فرماندهی هوشمند</h1><p>ساختمان مرکزی · طبقه عملیاتی · محیط سه‌بعدی تعاملی</p></div><div class="floor-tag">ساختمان مرکزی <span style="color:#c4a878">/</span> طبقه ۰۱</div></div>
+<div class="workspace">
+<section class="visual"><div id="scene"></div><div class="scene-head"><span>HQ / CAMPUS 01</span><b>نمای آتریوم و فضاهای عملیاتی</b></div><div class="controls"><button id="reset" title="نمای اولیه">⌂</button><button id="zoomIn" title="بزرگ‌نمایی">＋</button><button id="zoomOut" title="کوچک‌نمایی">−</button></div><div class="scene-foot"><small>مدل معماری مفهومی · انتخاب فضا با لمس یا کلیک</small><span class="scale"><i></i> 10 M</span></div></section>
+<aside class="panel"><div class="panel-kicker">CAMPUS DIRECTORY</div><h2>فضاهای سازمانی</h2><p class="panel-intro">هر بخش را انتخاب کنید تا موقعیت آن در ساختمان مشخص و اطلاعات عملکردی آن نمایش داده شود.</p><div class="section-label"><span>بخش‌های این طبقه</span><span>۰۶ فضا</span></div><div class="rooms" id="roomList"></div><div class="divider"></div><div class="focus"><div class="focus-top"><small>SELECTED DEPARTMENT</small><span>● فعال در نمای معماری</span></div><h3 id="roomTitle">لابی و پذیرش</h3><p id="roomDesc">ورودی رسمی مجموعه، پذیرش مهمانان و نقطه توزیع دسترسی به بخش‌های سازمان.</p></div><div class="stats"><div class="stat"><b>06</b><span>فضای سازمانی</span></div><div class="stat"><b>08</b><span>ایستگاه کاری</span></div><div class="stat"><b>01</b><span>طبقه نمونه</span></div></div><div class="note">این نسخه، مدل معماری نمایشی است. اتصال کارکنان هوش مصنوعی، مأموریت‌ها و داده‌های عملیاتی در لایه‌های بعدی انجام می‌شود.</div></aside>
+</div></main>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/controls/OrbitControls.js';
-const host=document.getElementById('scene');
-const scene=new THREE.Scene();scene.background=new THREE.Color('#0b1524');scene.fog=new THREE.Fog('#0b1524',30,65);
-const camera=new THREE.PerspectiveCamera(38,1,.1,100);camera.position.set(19,19,21);
-const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;host.appendChild(renderer.domElement);
-const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.065;controls.maxPolarAngle=Math.PI*.48;controls.minDistance=12;controls.maxDistance=42;controls.target.set(0,.3,0);
-scene.add(new THREE.HemisphereLight('#dceaff','#202b3b',2.2));
-const key=new THREE.DirectionalLight('#fff0d6',3.3);key.position.set(-10,22,12);key.castShadow=true;key.shadow.mapSize.set(2048,2048);scene.add(key);
-const goldLight=new THREE.PointLight('#d6a75e',28,30);goldLight.position.set(1,5,1);scene.add(goldLight);
-const violet=new THREE.PointLight('#7764c7',15,24);violet.position.set(-8,4,-5);scene.add(violet);
+const host=document.querySelector('#scene');
+const scene=new THREE.Scene();scene.background=new THREE.Color('#29372e');scene.fog=new THREE.Fog('#29372e',34,78);
+const camera=new THREE.PerspectiveCamera(34,1,.1,120);camera.position.set(22,20,25);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;host.appendChild(renderer.domElement);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.06;controls.minDistance=14;controls.maxDistance=43;controls.maxPolarAngle=Math.PI*.47;controls.target.set(0,.3,0);
+scene.add(new THREE.HemisphereLight('#f0eadb','#596458',2.05));
+const sun=new THREE.DirectionalLight('#fff0d4',3.4);sun.position.set(-12,24,16);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-22;sun.shadow.camera.right=22;sun.shadow.camera.top=22;sun.shadow.camera.bottom=-22;scene.add(sun);
+const fill=new THREE.DirectionalLight('#c2d3cb',1.25);fill.position.set(15,10,-10);scene.add(fill);
 const root=new THREE.Group();scene.add(root);
-const mats={floor:new THREE.MeshStandardMaterial({color:'#777d83',roughness:.27,metalness:.18}),dark:new THREE.MeshStandardMaterial({color:'#172334',roughness:.38,metalness:.35}),gold:new THREE.MeshStandardMaterial({color:'#c6a36a',metalness:.65,roughness:.28}),glass:new THREE.MeshPhysicalMaterial({color:'#9cc6dc',roughness:.12,metalness:.12,transparent:true,opacity:.22,transmission:.25,thickness:.15}),wall:new THREE.MeshStandardMaterial({color:'#27374a',roughness:.55}),wood:new THREE.MeshStandardMaterial({color:'#74583c',roughness:.42}),fabric:new THREE.MeshStandardMaterial({color:'#303c50',roughness:.85}),screen:new THREE.MeshStandardMaterial({color:'#55a6c8',emissive:'#12384d',emissiveIntensity:1.3}),green:new THREE.MeshStandardMaterial({color:'#557b61',roughness:.8})};
-const rooms=[
-{id:'reception',name:'لابی و پذیرش',icon:'🏛️',desc:'ورودی اصلی دفتر؛ میز پذیرش سنگی، فضای انتظار، هویت بصری سازمان و مسیر دسترسی به بخش‌ها.',x:-6,z:4,w:7,d:5,color:'#8b795e'},
-{id:'workspace',name:'فضای کار تیمی',icon:'💻',desc:'فضای باز با میزهای کاری، نمایشگرهای بزرگ و ایستگاه‌های همکاری کارکنان.',x:1,z:4,w:6.5,d:5,color:'#647b8a'},
-{id:'meeting',name:'اتاق کنفرانس',icon:'🤝',desc:'اتاق جلسات شیشه‌ای با میز مرکزی، نمایشگر ارائه و صندلی‌های کنفرانس.',x:7,z:-3,w:6.5,d:5,color:'#89745a'},
-{id:'ceo',name:'اتاق مدیریت',icon:'👑',desc:'دفتر مدیرعامل با میز اختصاصی، کتابخانه، مبل مذاکره و چشم‌انداز آتریوم.',x:-6,z:-3,w:6,d:5,color:'#78624a'},
-{id:'server',name:'مرکز زیرساخت و سرور',icon:'🖥️',desc:'اتاق فنی کنترل‌شده با رک‌های سرور، نمایشگرهای پایش و نورپردازی آبی محدود.',x:1,z:-3,w:6,d:5,color:'#526a80'},
-{id:'lounge',name:'کافه و فضای استراحت',icon:'☕',desc:'فضای استراحت کارکنان با کاناپه، میزهای کوچک، گیاهان و کافه داخلی.',x:7,z:4,w:4,d:5,color:'#667b68'}
+const mat=(color,roughness=.55,metalness=0,extra={})=>new THREE.MeshStandardMaterial({color,roughness,metalness,...extra});
+const M={concrete:mat('#9a9a8d',.8),stone:mat('#5a6258',.35,.2),dark:mat('#202923',.35,.35),bronze:mat('#b69b6b',.28,.72),oak:mat('#80664a',.42,.12),leather:mat('#4b5148',.8),fabric:mat('#777c6e',.9),leaf:mat('#526d54',.85),screen:mat('#263e43',.25,.25,{emissive:'#31565b',emissiveIntensity:.7}),glass:new THREE.MeshPhysicalMaterial({color:'#b8d0c4',roughness:.13,metalness:.1,transparent:true,opacity:.23,transmission:.22,thickness:.18}),white:mat('#d6d2c4',.35)};
+function box(parent,x,y,z,w,h,d,material,cast=true){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);o.position.set(x,y,z);o.castShadow=cast;o.receiveShadow=true;parent.add(o);return o}
+function cyl(parent,x,y,z,rt,rb,h,material){const o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,20),material);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
+function sphere(parent,x,y,z,r,material){const o=new THREE.Mesh(new THREE.SphereGeometry(r,14,12),material);o.position.set(x,y,z);o.castShadow=true;parent.add(o);return o}
+const roomData=[
+{id:'reception',n:'لابی و پذیرش',type:'ورودی و تشریفات',x:-7,z:4,w:7.4,d:6.1,color:'#8e8067',desc:'ورودی رسمی مجموعه با کانتر سنگی، فضای انتظار و دسترسی کنترل‌شده به آتریوم مرکزی.'},
+{id:'strategy',n:'استراتژی و مدیریت',type:'مدیریت ارشد',x:-7,z:-3.2,w:7.4,d:6,color:'#81725b',desc:'دفتر مدیریت و اتاق تصمیم‌گیری؛ فضایی آرام با میز جلسه اختصاصی و دید به قلب مجموعه.'},
+{id:'operations',n:'عملیات و تیم‌ها',type:'فضای کار باز',x:1,z:4,w:8,d:6.1,color:'#69796c',desc:'محیط همکاری تیمی با ایستگاه‌های کاری ماژولار، مسیرهای باز و دسترسی سریع به واحدها.'},
+{id:'technology',n:'فناوری و زیرساخت',type:'مرکز فنی',x:1,z:-3.2,w:8,d:6,color:'#566c70',desc:'اتاق زیرساخت با رک‌های شبکه، پایش سامانه‌ها و تجهیزات فنی در فضای کنترل‌شده.'},
+{id:'board',n:'اتاق هیئت‌مدیره',type:'جلسات راهبردی',x:8.6,z:-3.2,w:6.7,d:6,color:'#8c785b',desc:'اتاق کنفرانس رسمی با میز یکپارچه، نمایشگر ارائه و چیدمان جلسات مدیریتی.'},
+{id:'lounge',n:'لانژ و کافه',type:'رفاه کارکنان',x:8.6,z:4,w:6.7,d:6.1,color:'#6e7c68',desc:'فضای استراحت و تعامل غیررسمی با مبلمان نرم، میز کافه و پوشش گیاهی داخلی.'}
 ];
-const selectable=[];
-function mesh(parent,geo,mat,pos,cast=true){const m=new THREE.Mesh(geo,mat);m.position.set(...pos);m.castShadow=cast;m.receiveShadow=true;parent.add(m);return m}
-function cube(parent,pos,size,mat){return mesh(parent,new THREE.BoxGeometry(...size),mat,pos)}
-function roomFloor(r){const f=cube(root,[r.x,.08,r.z],[r.w,.16,r.d],new THREE.MeshStandardMaterial({color:r.color,roughness:.35,metalness:.12}));f.userData.room=r.id;selectable.push(f);cube(root,[r.x,.19,r.z],[r.w-.12,.035,r.d-.12],mats.floor)}
-function glassWall(x,y,z,w,h,d){cube(root,[x,y,z],[w,h,d],mats.glass)}
-function desk(x,z,rot=0){const g=new THREE.Group();g.position.set(x,.34,z);g.rotation.y=rot;root.add(g);cube(g,[0,0,0],[1.55,.13,.78],mats.wood);cube(g,[-.62,-.2,0],[.09,.4,.68],mats.dark);cube(g,[.62,-.2,0],[.09,.4,.68],mats.dark);cube(g,[0,.38,-.2],[.62,.42,.08],mats.dark);cube(g,[0,.39,-.15],[.53,.31,.015],mats.screen,false);cube(g,[.25,.1,.15],[.42,.035,.28],mats.dark)}
-function chair(x,z){const g=new THREE.Group();g.position.set(x,.12,z);root.add(g);mesh(g,new THREE.CylinderGeometry(.28,.28,.12,16),mats.dark,[0,.2,0]);cube(g,[0,.52,-.18],[.5,.65,.12],mats.fabric);cube(g,[0,.24,0],[.52,.12,.48],mats.fabric)}
-function person(x,z,shirt='#b48b62'){const g=new THREE.Group();g.position.set(x,.16,z);root.add(g);mesh(g,new THREE.CylinderGeometry(.17,.22,.52,10),new THREE.MeshStandardMaterial({color:shirt}),[0,.43,0]);mesh(g,new THREE.SphereGeometry(.16,14,12),new THREE.MeshStandardMaterial({color:'#c99f7c'}),[0,.82,0]);cube(g,[0,.12,0],[.28,.22,.3],mats.dark)}
-function plant(x,z){mesh(root,new THREE.CylinderGeometry(.22,.28,.4,16),mats.dark,[x,.25,z]);for(let i=0;i<6;i++){const a=i*Math.PI/3;const leaf=mesh(root,new THREE.SphereGeometry(.22,10,8),mats.green,[x+Math.cos(a)*.22,.72+Math.sin(i)*.08,z+Math.sin(a)*.22]);leaf.scale.set(.65,1.5,.65)}}
-function label(text,x,z){const c=document.createElement('canvas');c.width=512;c.height=128;const ctx=c.getContext('2d');ctx.fillStyle='#101a29dd';ctx.beginPath();ctx.roundRect(6,6,500,116,22);ctx.fill();ctx.strokeStyle='#c8a66b';ctx.lineWidth=4;ctx.stroke();ctx.fillStyle='#f4e3c2';ctx.font='bold 42px Vazirmatn, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,256,66);const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;const sp=mesh(root,new THREE.PlaneGeometry(3.1,.75),new THREE.MeshBasicMaterial({map:tex,transparent:true,side:THREE.DoubleSide}),[x,.34,z],false);sp.rotation.x=-Math.PI/2}
+const pickables=[];
+function floorRoom(r){const f=box(root,r.x,.12,r.z,r.w,.2,r.d,mat(r.color,.42,.12));f.userData.room=r.id;pickables.push(f);box(root,r.x,.225,r.z,r.w-.16,.025,r.d-.16,M.concrete,false)}
+function glass(x,y,z,w,h,d){return box(root,x,y,z,w,h,d,M.glass,false)}
+function frame(x,y,z,w,h,d){box(root,x,y,z,w,h,d,M.bronze,false)}
+function partition(x,z,w,d){glass(x,1.48,z,w,2.55,d);if(w>d){for(let xx=x-w/2+.5;xx<x+w/2;xx+=2.2)frame(xx,1.48,z,.045,2.55,d+.025)}else{for(let zz=z-d/2+.5;zz<z+d/2;zz+=2.2)frame(x,1.48,zz,w+.025,2.55,.045)}}
+function table(x,z,w=1.7,d=.8){box(root,x,.63,z,w,.12,d,M.oak);for(const dx of [-w*.42,w*.42])for(const dz of [-d*.36,d*.36])box(root,x+dx,.32,z+dz,.075,.58,.075,M.dark);box(root,x,.98,z-.16,.62,.48,.06,M.dark);box(root,x,1,z-.125,.54,.35,.018,M.screen,false)}
+function chair(x,z,rot=0){const g=new THREE.Group();g.position.set(x,.12,z);g.rotation.y=rot;root.add(g);cyl(g,0,.24,0,.26,.26,.12,M.dark);box(g,0,.52,-.16,.46,.58,.12,M.leather);box(g,0,.29,0,.48,.12,.46,M.leather);cyl(g,0,.08,0,.045,.045,.22,M.bronze)}
+function plant(x,z){cyl(root,x,.25,z,.28,.34,.45,M.dark);for(let i=0;i<7;i++){const a=i*Math.PI*2/7;const leaf=sphere(root,x+Math.cos(a)*.25,.72+(i%3)*.07,z+Math.sin(a)*.25,.22,M.leaf);leaf.scale.set(.55,1.65,.55)}}
+function sofa(x,z,w=2){box(root,x,.42,z,w,.55,.72,M.leather);box(root,x,.76,z-.28,w,.55,.16,M.leather);box(root,x-w/2+.1,.57,z,.16,.52,.78,M.leather);box(root,x+w/2-.1,.57,z,.16,.52,.78,M.leather)}
 function build(){
-cube(root,[0,-.28,0],[22,.55,16],mats.dark);cube(root,[0,.015,0],[21.5,.12,15.5],mats.floor);
-for(const r of rooms){roomFloor(r);label(r.name,r.x,r.z)}
-// Exterior cutaway glass facade: rear and sides, front remains open for cutaway viewing
-glassWall(0,1.75,-7.7,21.3,3.2,.12);glassWall(-10.55,1.75,0,.12,3.2,15.3);glassWall(10.55,1.75,0,.12,3.2,15.3);
-const partitions=[[-2.5,1.45,-3, .08,2.7,5], [4,1.45,-3,.08,2.7,5],[-2.5,1.45,4,.08,2.7,5],[5,1.45,1,.08,2.7,2],[-6,1.45,0,6,2.7,.08],[1,1.45,0,8,2.7,.08],[6,1.45,0,7,2.7,.08]];
-for(const p of partitions)glassWall(...p);
-// metallic mullions and ceiling beams
-for(let x=-9;x<=9;x+=3)cube(root,[x,3.35,-7.68],[.07,3.4,.08],mats.gold);
-cube(root,[0,3.42,-7.7],[21.2,.1,.12],mats.gold);
-// furniture: reception
-cube(root,[-6, .48,4],[2.7,.85,.85],mats.dark);cube(root,[-6,.93,4],[2.72,.06,.88],mats.gold);
-for(let x of [-7.3,-4.7])plant(x,5.7);
-// executive
-desk(-6,-3,.1);chair(-6,-4.25);cube(root,[-8,-.01,-4],[1.2,.7,.5],mats.wood);plant(-8,-1.2);
-// meeting long table and chairs
-cube(root,[6,.48,-3],[4.5,.14,1.55],mats.wood);for(let x of [4.1,5.4,6.7,8]){chair(x,-4.15);chair(x,-1.85)}
-cube(root,[6,1.7,-5.35],[3.3,1.8,.12],mats.dark);cube(root,[6,1.72,-5.27],[3.05,1.5,.02],mats.screen,false);
-// server racks
-for(let x of [-.8,.6,2]){cube(root,[x,.95,-3],[.75,1.8,1.2],mats.dark);for(let y of [.35,.75,1.15,1.55])cube(root,[x,y,-2.37],[.48,.06,.025],mats.screen,false)}
-// open work area desks
-for(let [x,z] of [[-1.2,3],[1,3],[3.2,3],[-1.2,5],[1,5],[3.2,5]]){desk(x,z);chair(x,z+1.05);person(x-.25,z-.65,['#8d9fbd','#b88d69','#718d82'][Math.floor(Math.abs(x+z))%3])}
-// lounge couches and coffee table
-cube(root,[7,.42,3.1],[2.3,.55,.85],mats.fabric);cube(root,[7, .7,2.75],[2.3,.65,.16],mats.fabric);cube(root,[7, .32,4.5],[1.1,.12,.7],mats.wood);plant(8.7,5.6);
-// humans, decorative furniture, lighting
-person(-6,4.9,'#b58d69');person(6,-2.6,'#748cae');person(1,4.1,'#9b82b7');
-for(let [x,z] of [[-9,6.5],[-3,6.5],[4,6.5],[9,6.5],[-9,-6.5],[9,-6.5]])plant(x,z);
-const rug=cube(root,[0,-.04,0],[2.5,.035,1.4],new THREE.MeshStandardMaterial({color:'#26364a',roughness:1}));rug.material.side=THREE.DoubleSide;
+box(root,0,-.32,0,26,.55,20,M.dark);box(root,0,-.015,0,25.5,.12,19.5,M.stone);
+for(const r of roomData)floorRoom(r);
+// Perimeter glazing and bronze structural mullions
+glass(0,1.65,-9.72,25.4,3.15,.12);glass(-12.72,1.65,0,.12,3.15,19.4);glass(12.72,1.65,0,.12,3.15,19.4);
+for(let x=-11;x<=11;x+=2.75){frame(x,1.65,-9.78,.07,3.2,.09);frame(x,3.25,-9.78,2.75,.07,.09)}
+for(let z=-8;z<=8;z+=2.7){frame(-12.78,1.65,z,.09,3.2,.07);frame(12.78,1.65,z,.09,3.2,.07)}
+// Interior glass walls with generous door openings
+partition(-3,0, .08,18.7);partition(5.2,0,.08,18.7);partition(-7,0,7.3,.08);partition(1,0,8,.08);partition(8.6,0,6.6,.08);
+partition(-3,-3.2, .08,6);partition(5.2,-3.2,.08,6);partition(-3,4,.08,6);partition(5.2,4,.08,6);
+// Executive suite
+table(-7,-3.2,2.1,1);chair(-7,-4.25);sofa(-8.1,-1.7,1.7);box(root,-5.5,.65,-5.4,1.6,.12,.55,M.oak);plant(-9.8,-1.2);
+// Reception counter, waiting furniture, feature wall
+box(root,-7,.62,4,3.4,.9,.95,M.dark);box(root,-7,1.1,4,3.42,.07,.98,M.bronze);sofa(-7,6.1,2.2);box(root,-7,.35,5.1,1.1,.12,.7,M.oak);plant(-10,6.5);plant(-4,6.5);
+// Team benches, chairs, workstations
+for(const [x,z] of [[-.8,2.8],[1.8,2.8],[4.3,2.8],[-.8,5.3],[1.8,5.3],[4.3,5.3]]){table(x,z,1.65,.78);chair(x,z+1,Math.PI)}
+// Tech racks, status panels
+for(const x of [-1.4,.8,3]){box(root,x,1.05,-3.2,.86,1.95,1.1,M.dark);for(let y=.45;y<1.85;y+=.34){box(root,x,y,-2.62,.55,.045,.025,M.screen,false);sphere(root,x+.3,y,-2.58,.035,M.green)}}
+box(root,1,2.2,-5.7,4.4,1.25,.12,M.dark);box(root,1,2.2,-5.62,4.15,1.02,.025,M.screen,false);
+// Boardroom
+box(root,8.6,.58,-3.2,4.4,.14,1.65,M.oak);for(let x of [6.9,8.1,9.3,10.4]){chair(x,-4.35);chair(x,-2.05)}box(root,8.6,1.7,-5.65,3.5,1.9,.12,M.dark);box(root,8.6,1.72,-5.56,3.22,1.6,.025,M.screen,false);
+// Lounge and coffee bar
+sofa(8.6,3.1,2.7);sofa(8.6,5.5,2.7);box(root,8.6,.4,4.3,1.3,.13,.8,M.oak);box(root,10.6,.68,6.4,2.2,.85,.7,M.dark);box(root,10.6,1.13,6.4,2.2,.08,.72,M.bronze);plant(11.2,2);plant(6.1,6.7);
+// Ceiling canopy beams and light slots; open front for cutaway
+for(let x=-11;x<=11;x+=5.5){box(root,x,3.32,-5.8,.12,.12,7.8,M.bronze,false)}
+for(let z of [-8,-.1,8])box(root,0,3.32,z,25,.12,.12,M.bronze,false);
+for(let [x,z] of [[-7,1],[1,1],[8.6,1],[-7,-6],[1,-6],[8.6,-6]]){cyl(root,x,3.08,z,.13,.13,.04,M.bronze)}
+// Architectural plinth
+box(root,0,-.67,0,27,.16,21,M.dark);
 }
 build();
-const roomList=document.getElementById('roomList');let active='reception';
-roomList.innerHTML=rooms.map(r=>'<button class="room-btn" data-room="'+r.id+'"><span>'+r.icon+'</span><span>'+r.name+'<small>مشاهده فضا</small></span></button>').join('');
-function selectRoom(id){active=id;const r=rooms.find(x=>x.id===id);document.getElementById('roomTitle').textContent=r.name;document.getElementById('roomDesc').textContent=r.desc;document.querySelectorAll('.room-btn').forEach(b=>b.classList.toggle('active',b.dataset.room===id));selectable.forEach(m=>m.material.emissive.set(m.userData.room===id?'#4b3515':'#000000'));controls.target.set(r.x,.2,r.z);controls.update()}
-roomList.addEventListener('click',e=>{const b=e.target.closest('[data-room]');if(b)selectRoom(b.dataset.room)});
-const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();
-renderer.domElement.addEventListener('pointerup',e=>{const rect=renderer.domElement.getBoundingClientRect();ptr.x=(e.clientX-rect.left)/rect.width*2-1;ptr.y=-(e.clientY-rect.top)/rect.height*2+1;ray.setFromCamera(ptr,camera);const hit=ray.intersectObjects(selectable)[0];if(hit)selectRoom(hit.object.userData.room)});
-function resize(){const w=host.clientWidth,h=host.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}
+const list=document.querySelector('#roomList');let active='reception';
+list.innerHTML=roomData.map((r,i)=>'<button class="room" data-room="'+r.id+'"><span class="room-no">0'+(i+1)+'</span><span><span class="room-name">'+r.n+'</span><span class="room-type">'+r.type+'</span></span><span class="room-arrow">↙</span></button>').join('');
+function selectRoom(id){active=id;const r=roomData.find(x=>x.id===id);document.querySelector('#roomTitle').textContent=r.n;document.querySelector('#roomDesc').textContent=r.desc;document.querySelectorAll('.room').forEach(b=>b.classList.toggle('active',b.dataset.room===id));pickables.forEach(o=>{o.material.emissive=new THREE.Color(o.userData.room===id?'#4b3820':'#000000');o.material.emissiveIntensity=o.userData.room===id?.42:0});controls.target.set(r.x,.2,r.z);controls.update()}
+list.addEventListener('click',e=>{const b=e.target.closest('[data-room]');if(b)selectRoom(b.dataset.room)});
+const ray=new THREE.Raycaster(),pointer=new THREE.Vector2();let down=null;
+renderer.domElement.addEventListener('pointerdown',e=>down={x:e.clientX,y:e.clientY});
+renderer.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down.x,e.clientY-down.y)>6)return;const rect=renderer.domElement.getBoundingClientRect();pointer.x=(e.clientX-rect.left)/rect.width*2-1;pointer.y=-(e.clientY-rect.top)/rect.height*2+1;ray.setFromCamera(pointer,camera);const hit=ray.intersectObjects(pickables)[0];if(hit)selectRoom(hit.object.userData.room)});
+function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}
 new ResizeObserver(resize).observe(host);resize();
-document.getElementById('reset').onclick=()=>{camera.position.set(19,19,21);controls.target.set(0,.3,0);controls.update()};
-document.getElementById('zoomIn').onclick=()=>{camera.position.multiplyScalar(.88);controls.update()};
-document.getElementById('zoomOut').onclick=()=>{camera.position.multiplyScalar(1.12);controls.update()};
-function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)}animate();
-selectRoom('reception');
+document.querySelector('#reset').onclick=()=>{camera.position.set(22,20,25);controls.target.set(0,.3,0);controls.update()};
+document.querySelector('#zoomIn').onclick=()=>{camera.position.multiplyScalar(.88);controls.update()};
+document.querySelector('#zoomOut').onclick=()=>{camera.position.multiplyScalar(1.12);controls.update()};
+function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)}animate();selectRoom('reception');
 </script>
 </body></html>
