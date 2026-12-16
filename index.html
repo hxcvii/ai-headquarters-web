@@ -127,7 +127,7 @@ $("signin").onclick=async()=>{const email=$("email").value.trim(),password=$("pa
 $("logout").onclick=async()=>{await db.auth.signOut();$("app").classList.add("hidden");$("login").classList.remove("hidden");$("logout").classList.add("hidden")};
 db.auth.getSession().then(({data})=>{if(data.session)showApp(data.session.user)});
 </script>
-<script type="module">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js"}}</script><script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js';
 import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/controls/OrbitControls.js';
 (()=>{
