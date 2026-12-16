@@ -27,7 +27,7 @@ import * as THREE from 'three';
 import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/controls/OrbitControls.js';
 const host=document.querySelector('#stage');
 const scene=new THREE.Scene();scene.background=new THREE.Color('#101c25');scene.fog=new THREE.Fog('#101c25',48,105);
-const camera=new THREE.PerspectiveCamera( thirty=34,1,.1,180);camera.position.set(31,25,34);
+const camera=new THREE.PerspectiveCamera(34,1,.1,180);camera.position.set(31,25,34);
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;host.appendChild(renderer.domElement);
 const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.055;controls.minDistance=18;controls.maxDistance=72;controls.maxPolarAngle=Math.PI*.48;controls.target.set(0,8,0);
 scene.add(new THREE.HemisphereLight('#d9e8ed','#34434a',1.45));
