@@ -25,6 +25,26 @@
 .city-switch{display:flex;gap:8px}.city-switch button{border:1px solid var(--line);background:#201e19;color:#eee1cc;padding:8px 12px;border-radius:9px;cursor:pointer}.city-switch button.active{border-color:var(--gold);color:var(--gold)}
 .city-list{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.city-list.show{display:grid}.city-map.hide{display:none}
 @media(max-width:600px){.city-map{min-height:560px;padding:20px 8px}.city-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 10px}.city-building{min-height:120px}.city-plaza{grid-column:1/-1;grid-row:auto}.city-list{grid-template-columns:1fr}}
+
+/* Interactive 3D headquarters — phase 1 */
+.hq3d-launch{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 0;padding:16px;border:1px solid #6c5838;border-radius:16px;background:linear-gradient(120deg,#29251e,#17191e)}
+.hq3d-launch p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.hq3d-panel{display:none;margin-top:14px;border:1px solid #51432d;border-radius:18px;overflow:hidden;background:#0b111c}
+.hq3d-panel.open{display:block}
+.hq3d-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:13px 15px;background:#111a29;border-bottom:1px solid #293447}
+.hq3d-head strong{color:#f0d7aa}.hq3d-head small{display:block;color:#9daabd;font-size:11px}
+.hq3d-actions{display:flex;gap:7px;flex-wrap:wrap}.hq3d-actions button,.hq3d-floor{border:1px solid #40506a;background:#172337;color:#e8edf5;border-radius:9px;padding:8px 11px;cursor:pointer}
+.hq3d-actions button:hover,.hq3d-floor.active{border-color:#c7a46a;color:#f2d9a8}
+.hq3d-layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;min-height:570px}
+#hq3dCanvas{position:relative;min-width:0;min-height:570px;background:radial-gradient(ellipse at 50% 45%,#1d2b40,#0a1220 70%);touch-action:none}
+#hq3dCanvas canvas{display:block;width:100%;height:100%;outline:none}
+.hq3d-side{padding:16px;background:#111a29;border-right:1px solid #293447;color:#e9edf4}
+.hq3d-side h3{margin:8px 0 5px;font-size:17px}.hq3d-side p{font-size:12px;color:#aab6c8;line-height:1.9}
+.hq3d-floorlist{display:grid;gap:7px;margin:12px 0}.hq3d-floor{width:100%;text-align:right;font-size:12px}.hq3d-floor:disabled{opacity:.55;cursor:not-allowed}
+.hq3d-roominfo{padding:12px;border:1px solid #3c4b60;border-radius:12px;background:#172337;margin-top:12px}
+.hq3d-legend{display:flex;gap:12px;flex-wrap:wrap;color:#aab6c8;font-size:11px;margin-top:12px}
+.hq3d-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#c7a46a;margin-left:5px}
+@media(max-width:760px){.hq3d-layout{grid-template-columns:1fr}.hq3d-side{border-right:0;border-top:1px solid #293447;display:grid;grid-template-columns:1fr 1fr;gap:8px}.hq3d-side>h3,.hq3d-side>p,.hq3d-floorlist,.hq3d-roominfo,.hq3d-legend{grid-column:1/-1}#hq3dCanvas{min-height:430px}.hq3d-layout{min-height:0}}
 </style></head><body><main class="wrap"><header class="top"><div class="brand"><div class="logo">HQ</div><div><b>AI Headquarters</b><div class="muted">THE LIVING CAMPUS · نسخه آزمایشی</div></div></div><button id="logout" class="btn alt hidden">خروج</button></header>
 <section id="login" class="login"><div class="logo">HQ</div><h2>ورود به مرکز فرماندهی</h2><p class="muted">با حساب مدیرعامل وارد فضای کاری خود شوید.</p><div class="notice">اتصال امن به Supabase فعال است. اطلاعات ورود فقط برای احراز هویت استفاده می‌شود.</div><label>ایمیل</label><input id="email" type="email" autocomplete="username" placeholder="name@example.com"><label>رمز عبور</label><input id="password" type="password" autocomplete="current-password" placeholder="••••••••"><button id="signin" class="btn" style="width:100%">ورود امن</button><p id="loginmsg" class="muted"></p></section>
 <section id="app" class="hidden"><div class="hero"><div class="muted">خوش آمدید، مدیرعامل</div><h1>مرکز فرماندهی <span class="gold">AI HQ</span></h1><p class="muted">از ایده تا اجرا؛ تمام واحدها در یک فضای کاری.</p></div><div class="toolbar" id="toolbar"><button class="active" data-view="home">نمای کلی</button><button data-view="projects">پروژه‌ها</button><button data-view="agents">کارکنان هوشمند</button><button data-view="missions">مأموریت‌ها</button><button data-view="ideas">بانک ایده‌ها</button></div><div class="grid"><div class="card"><div class="muted">پروژه‌ها</div><div class="metric" id="projects">—</div></div><div class="card"><div class="muted">پروفایل عامل‌ها</div><div class="metric" id="agents">—</div></div><div class="card"><div class="muted">ایده‌ها</div><div class="metric" id="ideas">—</div></div><div class="card"><div class="muted">مأموریت‌ها</div><div class="metric" id="missions">—</div></div></div><div class="section"><h2>محوطه سازمانی <span class="gold">· ساختمان‌ها</span></h2><div class="city-shell">
@@ -32,7 +52,9 @@
 <div class="city-map" id="cityMap"><div class="city-grid" id="campus"><div class="city-plaza"><b>🏛️ میدان فرماندهی</b><small>قلب تپنده AI Headquarters</small></div></div></div>
 <div class="city-list" id="cityList"></div>
 <div class="city-detail" id="cityDetail"><div class="detail-head"><div><div class="muted">ساختمان انتخاب‌شده</div><div class="detail-title" id="detailTitle"></div><div class="muted" id="detailDesc"></div></div><button id="closeDetail" class="btn alt">بستن</button></div><div class="tag" id="detailCount"></div><h3 style="font-size:15px;margin:14px 0 8px">کارکنان این واحد</h3><div class="detail-members" id="detailMembers"></div></div>
-</div></div><div class="section"><h2>نمای کلی داده‌ها</h2><div id="data" class="list"><div class="item muted">در حال دریافت اطلاعات…</div></div></div><section id="workspaceView" class="view hidden"><div class="viewhead"><div><h2 id="viewTitle">پروژه‌ها</h2><p id="viewHint" class="muted">اطلاعات زنده از پایگاه داده با رعایت RLS</p></div><button id="refreshView" class="btn alt">بروزرسانی</button></div><div id="viewList" class="list"><div class="item muted">یک بخش را انتخاب کنید.</div></div></section><div class="foot">AI Headquarters · محیط DEMO · دسترسی داده‌ها توسط Supabase Auth و RLS کنترل می‌شود.</div></section></main>
+</div>
+<div class="hq3d-launch"><div><b>ورود به ساختمان اصلی</b><p>نمونه تعاملی سه‌بعدی · فاز اول: یک طبقه کامل</p></div><button id="hq3dOpen" class="btn">ورود به ساختمان سه‌بعدی ↗</button></div>
+<section id="hq3dPanel" class="hq3d-panel" aria-label="محیط سه‌بعدی ساختمان"><div class="hq3d-head"><div><strong>AI Headquarters · ساختمان مرکزی</strong><small>طبقه نمونه: کنترل کیفیت و تحویل · داده‌های نمایشی</small></div><div class="hq3d-actions"><button id="hq3dReset">بازنشانی زاویه</button><button id="hq3dExit">خروج از ساختمان</button></div></div><div class="hq3d-layout"><div id="hq3dCanvas" aria-label="نمای سه‌بعدی قابل چرخش ساختمان"></div><aside class="hq3d-side"><h3>طبقات ساختمان</h3><p>در این مرحله یک طبقه به‌صورت کامل نمونه‌سازی شده است؛ طبقات دیگر در مراحل بعد اضافه می‌شوند.</p><div class="hq3d-floorlist"><button class="hq3d-floor active" disabled>۸ · مدیریت ارشد</button><button class="hq3d-floor" disabled>۷ · استراتژی و محصول</button><button class="hq3d-floor" disabled>۶ · مهندسی و توسعه</button><button class="hq3d-floor" disabled>۵ · امنیت و زیرساخت</button><button class="hq3d-floor" disabled>۴ · تحقیقات بازار</button><button class="hq3d-floor" disabled>۳ · خلاقیت و رسانه</button><button class="hq3d-floor" disabled>۲ · مالی و فروش</button><button class="hq3d-floor active" id="hq3dCurrentFloor">۱ · کنترل کیفیت و تحویل</button></div><div class="hq3d-roominfo"><b id="hq3dRoomTitle">یک اتاق را انتخاب کنید</b><p id="hq3dRoomDesc">برای مشاهده جزئیات، روی فضای هر اتاق در مدل سه‌بعدی ضربه بزنید.</p></div><div class="hq3d-legend"><span><i class="hq3d-dot"></i> اتاق قابل انتخاب</span><span>لمس و کشیدن: چرخش</span><span>دو انگشت: زوم</span></div></aside></div></section></div><div class="section"><h2>نمای کلی داده‌ها</h2><div id="data" class="list"><div class="item muted">در حال دریافت اطلاعات…</div></div></div><section id="workspaceView" class="view hidden"><div class="viewhead"><div><h2 id="viewTitle">پروژه‌ها</h2><p id="viewHint" class="muted">اطلاعات زنده از پایگاه داده با رعایت RLS</p></div><button id="refreshView" class="btn alt">بروزرسانی</button></div><div id="viewList" class="list"><div class="item muted">یک بخش را انتخاب کنید.</div></div></section><div class="foot">AI Headquarters · محیط DEMO · دسترسی داده‌ها توسط Supabase Auth و RLS کنترل می‌شود.</div></section></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 const SUPABASE_URL="https://mqsntdntffjxawayljyn.supabase.co";
 const SUPABASE_KEY="sb_publishable_a0FqkqCXo-dyfclFdwPaQg_5a-FD9lE";
@@ -104,4 +126,60 @@ $("refreshView").onclick=()=>loadView(currentView);
 $("signin").onclick=async()=>{const email=$("email").value.trim(),password=$("password").value;$("loginmsg").textContent="در حال ورود…";const {data,error}=await db.auth.signInWithPassword({email,password});if(error){$("loginmsg").textContent="ورود ناموفق: "+error.message;return}showApp(data.user)};
 $("logout").onclick=async()=>{await db.auth.signOut();$("app").classList.add("hidden");$("login").classList.remove("hidden");$("logout").classList.add("hidden")};
 db.auth.getSession().then(({data})=>{if(data.session)showApp(data.session.user)});
+</script>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js';
+import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/controls/OrbitControls.js';
+(()=>{
+const panel=document.getElementById('hq3dPanel'),open=document.getElementById('hq3dOpen'),exit=document.getElementById('hq3dExit'),reset=document.getElementById('hq3dReset'),host=document.getElementById('hq3dCanvas');
+if(!panel||!host)return;
+let renderer,scene,camera,controls,raf,initialized=false;const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2(),roomMeshes=[];
+const roomInfo={
+ reception:{title:'پذیرش و کنترل ورودی',desc:'نقطه ورود به واحد؛ ثبت درخواست‌ها، بررسی اولیه و هدایت کارها.'},
+ qa:{title:'آزمایشگاه کنترل کیفیت',desc:'بررسی خروجی پروژه‌ها، اجرای سناریوهای تست و ثبت اشکالات.'},
+ meeting:{title:'اتاق بررسی و بازبینی',desc:'جلسات بازبینی، بررسی شواهد و تصمیم‌گیری درباره تحویل.'},
+ delivery:{title:'مرکز تحویل و انتشار',desc:'آماده‌سازی بسته تحویل، کنترل نهایی و ثبت نتیجه انتشار.'},
+ focus:{title:'فضای تمرکز تیم',desc:'میزهای کاری برای تحلیل، مستندسازی و پیگیری اصلاحات.'}
+};
+function mat(color,roughness=.65,metalness=.08,transparent=false,opacity=1){return new THREE.MeshStandardMaterial({color,roughness,metalness,transparent,opacity})}
+function box(parent,name,pos,size,material){const m=new THREE.Mesh(new THREE.BoxGeometry(...size),material);m.position.set(...pos);m.name=name;parent.add(m);return m}
+function labelTexture(text){const c=document.createElement('canvas');c.width=512;c.height=128;const x=c.getContext('2d');x.fillStyle='rgba(10,18,30,.82)';x.roundRect(4,4,504,120,18);x.fill();x.strokeStyle='#c7a46a';x.lineWidth=4;x.stroke();x.fillStyle='#f3dfb9';x.font='bold 42px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(text,256,66);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+function addLabel(parent,text,x,z){const m=new THREE.Mesh(new THREE.PlaneGeometry(3.2,.8),new THREE.MeshBasicMaterial({map:labelTexture(text),transparent:true,side:THREE.DoubleSide}));m.rotation.x=-Math.PI/2;m.position.set(x,.16,z);parent.add(m)}
+function desk(parent,x,z,rotation=0){const g=new THREE.Group();g.position.set(x,.24,z);g.rotation.y=rotation;parent.add(g);box(g,'desk',[0,0,0],[1.45,.12,.72],mat('#765b3e'));box(g,'leg1',[-.58,-.17,-.25],[.08,.38,.08],mat('#3b4656'));box(g,'leg2',[.58,-.17,-.25],[.08,.38,.08],mat('#3b4656'));box(g,'monitor',[0,.38,-.2],[.52,.38,.07],mat('#15263c',.3,.25));box(g,'screen',[0,.39,-.158],[.44,.29,.012],mat('#4b9dc0',.3,.2));return g}
+function person(parent,x,z,color='#d0a36d'){const g=new THREE.Group();g.position.set(x,.12,z);parent.add(g);const body=new THREE.Mesh(new THREE.CylinderGeometry(.13,.17,.48,8),mat(color));body.position.y=.35;g.add(body);const head=new THREE.Mesh(new THREE.SphereGeometry(.14,12,10),mat('#d7b18b'));head.position.y=.68;g.add(head);const legs=box(g,'legs',[0,.08,0],[.22,.16,.2],mat('#303c50'));return g}
+function room(parent,id,title,x,z,w,d,color){const floor=box(parent,'room:'+id,[x,.04,z],[w,.08,d],mat(color));floor.userData.roomId=id;roomMeshes.push(floor);const wall=mat('#9fc4d8',.22,.12,true,.23);box(parent,'glass-back',[x,.62,z-d/2],[w,.95,.055],wall);box(parent,'glass-left',[x-w/2,.62,z],[.055,.95,d],wall);box(parent,'glass-right',[x+w/2,.62,z],[.055,.95,d],wall);addLabel(parent,title,x,z);return floor}
+function build(){
+scene=new THREE.Scene();scene.background=new THREE.Color('#0a1220');scene.fog=new THREE.Fog('#0a1220',22,48);
+camera=new THREE.PerspectiveCamera(42,host.clientWidth/host.clientHeight,.1,100);camera.position.set(17,17,19);
+renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));renderer.setSize(host.clientWidth,host.clientHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;host.appendChild(renderer.domElement);
+controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.07;controls.maxPolarAngle=Math.PI*.48;controls.minDistance=10;controls.maxDistance=32;controls.target.set(0,0,0);
+scene.add(new THREE.HemisphereLight('#dbe9ff','#253044',2));const key=new THREE.DirectionalLight('#fff0d4',3.2);key.position.set(-8,15,10);key.castShadow=true;scene.add(key);const fill=new THREE.PointLight('#7963b9',18,24);fill.position.set(7,6,-5);scene.add(fill);
+const building=new THREE.Group();scene.add(building);
+box(building,'foundation',[0,-.22,0],[16,.42,11],mat('#28374a',.5,.3));
+box(building,'floor',[0,.02,0],[15.6,.12,10.6],mat('#b4b8bb',.75,.05));
+const edge=mat('#a9c9d8',.25,.25,true,.32);
+box(building,'back-wall',[0,1.15,-5.2],[15.5,2.25,.12],edge);box(building,'left-wall',[-7.7,1.15,0],[.12,2.25,10.4],edge);
+box(building,'right-wall',[7.7,1.15,0],[.12,2.25,10.4],edge);
+const partition=mat('#9cc6dc',.2,.12,true,.25);
+room(building,'reception','پذیرش',-5.0,-3.0,4.4,3.4,'#596a78');
+room(building,'qa','آزمایشگاه QA',-.1,-3.0,5.2,3.4,'#4e6476');
+room(building,'meeting','اتاق بازبینی',5.0,-3.0,4.4,3.4,'#74634e');
+room(building,'delivery','مرکز تحویل',-4.9,2.1,4.6,4.8,'#5b665d');
+room(building,'focus','فضای تمرکز تیم',1.0,2.1,7.0,4.8,'#536475');
+desk(building,-5.4,-2.8);desk(building,-.8,-2.9);desk(building,.8,-2.9);desk(building,4.7,-2.9);desk(building,-5.2,1.5);desk(building,-3.9,2.8);desk(building,.2,1.6);desk(building,2.3,2.7);desk(building,4.2,1.5);
+person(building,-5.6,-1.7,'#b88e61');person(building,-1.3,-1.8,'#668f9c');person(building,1.1,-1.7,'#9b83b9');person(building,4.5,-1.8,'#c27b61');person(building,-4.8,3.4,'#779a7b');person(building,1.8,3.6,'#b88e61');person(building,3.8,3.2,'#7795b9');
+for(let i=-1;i<=1;i++){box(building,'ceiling-beam',[i*5,2.28,0],[.12,.12,10.4],mat('#d3b77f',.3,.5))}
+const border=box(building,'outer-frame',[0,2.35,0],[15.9,.12,10.9],mat('#c7a46a',.28,.6));border.position.y=2.35;
+const grid=new THREE.GridHelper(40,40,'#263b53','#1a2a3c');grid.position.y=-.45;scene.add(grid);
+const ambient=new THREE.Mesh(new THREE.PlaneGeometry(40,40),mat('#111d2b'));ambient.rotation.x=-Math.PI/2;ambient.position.y=-.48;scene.add(ambient);
+renderer.domElement.addEventListener('pointerdown',onPick);
+window.addEventListener('resize',resize);initialized=true;animate();
+}
+function onPick(e){const r=renderer.domElement.getBoundingClientRect();pointer.x=((e.clientX-r.left)/r.width)*2-1;pointer.y=-((e.clientY-r.top)/r.height)*2+1;raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(roomMeshes,false);if(hits.length){const id=hits[0].object.userData.roomId,info=roomInfo[id];document.getElementById('hq3dRoomTitle').textContent=info.title;document.getElementById('hq3dRoomDesc').textContent=info.desc;roomMeshes.forEach(m=>m.material.color.set(m.userData.roomId===id?'#c5a36d':({'reception':'#596a78','qa':'#4e6476','meeting':'#74634e','delivery':'#5b665d','focus':'#536475'}[m.userData.roomId])))}}
+function resize(){if(!renderer||!camera)return;const w=host.clientWidth,h=host.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}
+function animate(){raf=requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)}
+function show(){panel.classList.add('open');if(!initialized){build()}else resize();setTimeout(resize,80);panel.scrollIntoView({behavior:'smooth',block:'start'})}
+function hide(){panel.classList.remove('open');if(raf)cancelAnimationFrame(raf);if(renderer){renderer.dispose();renderer.domElement.remove()}renderer=null;initialized=false;scene=null;controls=null}
+open.addEventListener('click',show);exit.addEventListener('click',hide);reset.addEventListener('click',()=>{if(!camera||!controls)return;camera.position.set(17,17,19);controls.target.set(0,0,0);controls.update()});
+})();
 </script></body></html>
