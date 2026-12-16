@@ -2,122 +2,136 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111713"><title>AI Headquarters — Central Campus</title>
+<meta name="theme-color" content="#090e13"><title>AI Headquarters — Architectural Campus</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#111713;--panel:#1a211d;--panel2:#222b25;--line:#364238;--gold:#c4a878;--ink:#f0eee7;--muted:#a3aca2;--green:#91b39b}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:Vazirmatn,sans-serif}body{background:radial-gradient(ellipse at 68% -25%,#3a493b 0,transparent 46%),#111713}
-button,a{font:inherit}button{cursor:pointer}
-.topbar{height:72px;padding:0 28px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff13;background:#121914eF;backdrop-filter:blur(18px);position:relative;z-index:4}
-.identity{display:flex;align-items:center;gap:13px}.monogram{width:39px;height:39px;border:1px solid #a68e63;border-radius:11px;display:grid;place-items:center;color:var(--gold);font:700 14px Georgia,serif;letter-spacing:-1px}.identity strong{font-size:14px;letter-spacing:.3px}.identity small{display:block;color:#9da99e;font-size:9px;letter-spacing:2px;direction:ltr;text-align:right}
-.topmeta{display:flex;align-items:center;gap:18px;color:var(--muted);font-size:11px}.live{display:flex;align-items:center;gap:7px}.live i{width:7px;height:7px;border-radius:50%;background:#83b294;box-shadow:0 0 12px #83b294}
-.back{color:#e5dfd1;text-decoration:none;border:1px solid #465044;border-radius:9px;padding:8px 13px;font-size:11px}
-.shell{max-width:1640px;margin:auto;padding:25px 28px 30px}.heading{display:flex;justify-content:space-between;align-items:end;margin:0 0 20px;gap:20px}.eyebrow{font-size:10px;color:var(--gold);letter-spacing:2.2px;direction:ltr;text-align:right}.heading h1{font-size:clamp(23px,3vw,34px);font-weight:600;letter-spacing:-.7px;margin:4px 0 3px}.heading p{margin:0;color:var(--muted);font-size:12px}.floor-tag{border:1px solid #53604e;background:#20291f;border-radius:9px;padding:9px 14px;font-size:11px;color:#d9d2c2;white-space:nowrap}
-.workspace{display:grid;grid-template-columns:minmax(0,1fr) 316px;gap:16px;align-items:stretch}
-.visual{position:relative;min-width:0;height:min(75vh,790px);min-height:570px;border:1px solid #475347;border-radius:17px;overflow:hidden;background:radial-gradient(ellipse at 49% 42%,#53614f 0,#29372e 44%,#18221c 100%);box-shadow:0 24px 70px #0005,inset 0 1px #ffffff18}
-.visual:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#1019121c 0%,transparent 55%,#10191266 100%)}
-#scene{position:absolute;inset:0;touch-action:none}#scene canvas{display:block;width:100%;height:100%}
-.scene-head{position:absolute;z-index:2;top:17px;right:18px;pointer-events:none}.scene-head span{display:block;font-size:9px;color:#d2c09b;letter-spacing:2px;direction:ltr;text-align:right}.scene-head b{font-size:13px;font-weight:500}
-.controls{position:absolute;z-index:3;top:15px;left:15px;display:flex;gap:6px}.controls button{height:35px;min-width:36px;border:1px solid #ffffff32;border-radius:8px;background:#172119c9;color:#eee9dd;font-size:12px;backdrop-filter:blur(8px)}.controls button:hover{border-color:var(--gold);color:var(--gold)}
-.scene-foot{position:absolute;z-index:2;bottom:15px;right:18px;left:18px;display:flex;justify-content:space-between;gap:10px;align-items:end;pointer-events:none}.scene-foot small{color:#d0d5c9a8;font-size:10px}.scale{display:flex;gap:6px;align-items:center;color:#c5cabb;font-size:9px;direction:ltr}.scale i{display:block;width:44px;height:1px;background:#d3c4a0}
-.panel{border:1px solid #3b473c;border-radius:16px;background:linear-gradient(155deg,#202a23,#171e19);padding:19px;display:flex;flex-direction:column;min-height:570px}
-.panel-kicker{font-size:9px;color:var(--gold);letter-spacing:2px;direction:ltr;text-align:right}.panel h2{font-size:17px;font-weight:600;margin:5px 0 2px}.panel-intro{font-size:11px;color:var(--muted);line-height:1.9;margin:0 0 17px}
-.section-label{font-size:9px;color:#9da89b;letter-spacing:1.3px;margin:0 0 9px;display:flex;justify-content:space-between}.section-label span:last-child{color:#d1bd95}
-.rooms{display:grid;gap:6px}.room{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:9px;text-align:right;padding:9px 10px;border:1px solid transparent;border-radius:10px;background:#ffffff06;color:#eee9df;transition:.18s}.room:hover{background:#ffffff0b;border-color:#53604e}.room.active{background:#3a3b2d;border-color:#a88f63;box-shadow:inset -2px 0 var(--gold)}.room-no{font:11px Georgia,serif;color:#bfa77c;direction:ltr}.room-name{font-size:11px;font-weight:500}.room-type{font-size:9px;color:#9da89d;display:block;margin-top:1px}.room-arrow{color:#8e9b8e;font-size:12px}
-.divider{height:1px;background:#ffffff13;margin:17px 0}
-.focus{border:1px solid #65573e;background:linear-gradient(130deg,#302c22,#22271f);border-radius:11px;padding:13px}.focus-top{display:flex;justify-content:space-between;align-items:center}.focus-top small{color:#d0b98e;font-size:9px;letter-spacing:1px}.focus-top span{font-size:9px;color:#a6b69f}.focus h3{font-size:14px;font-weight:600;margin:7px 0 4px}.focus p{font-size:10px;line-height:1.9;color:#c0c6b9;margin:0}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:auto;padding-top:16px}.stat{background:#10171280;border:1px solid #ffffff10;border-radius:9px;padding:10px 6px;text-align:center}.stat b{display:block;font:19px Georgia,serif;color:#d1b98e}.stat span{font-size:9px;color:#9da89d}
-.note{font-size:9px;line-height:1.8;color:#899589;margin-top:12px}
-@media(max-width:980px){.workspace{grid-template-columns:1fr}.visual{height:64vh;min-height:510px}.panel{min-height:0}.rooms{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{margin-top:0}}
-@media(max-width:600px){.topbar{height:60px;padding:0 14px}.identity small{display:none}.topmeta{gap:9px}.live{display:none}.back{font-size:10px;padding:7px 9px}.shell{padding:18px 12px 22px}.heading{align-items:start;flex-direction:column;margin-bottom:13px}.floor-tag{font-size:10px;padding:7px 10px}.visual{height:54vh;min-height:390px;border-radius:13px}.panel{padding:15px}.rooms{grid-template-columns:1fr 1fr}.room{grid-template-columns:25px 1fr auto;padding:8px 7px;gap:6px}.room-name{font-size:10px}.room-type{font-size:8px}.scene-head{top:12px;right:12px}.controls{top:10px;left:10px}.scene-foot{bottom:10px;right:12px;left:12px}.scene-foot small{font-size:8px}}
+:root{color-scheme:dark;--bg:#090e13;--panel:#111a22;--line:#263744;--gold:#c8aa79;--ink:#f2f0e9;--muted:#91a0a9;--cyan:#83b8c2}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:Vazirmatn,sans-serif}body{background:radial-gradient(ellipse at 50% -35%,#304653 0,transparent 58%),#090e13}button,a{font:inherit}button{cursor:pointer}
+header{height:68px;padding:0 30px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12;background:#091017d9;backdrop-filter:blur(20px);position:relative;z-index:5}
+.brand{display:flex;align-items:center;gap:12px}.sigil{width:37px;height:37px;border:1px solid #bca071;display:grid;place-items:center;color:var(--gold);font:700 13px Georgia;border-radius:10px;box-shadow:inset 0 0 18px #c8aa7918}.brand b{font-size:13px;letter-spacing:1.6px;direction:ltr;display:block}.brand small{font-size:9px;color:#85949b;letter-spacing:1.7px;direction:ltr;display:block;margin-top:2px}.headright{display:flex;gap:17px;align-items:center;font-size:10px;color:var(--muted)}.live{display:flex;align-items:center;gap:7px}.live i{width:6px;height:6px;border-radius:50%;background:#83bca2;box-shadow:0 0 12px #83bca2}.back{color:#d8d1c2;text-decoration:none;border:1px solid #3a4b54;padding:8px 12px;border-radius:8px}
+main{max-width:1700px;margin:auto;padding:25px 30px 34px}.intro{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:18px}.eyebrow{font-size:9px;letter-spacing:2.5px;color:var(--gold);direction:ltr;text-align:right}.intro h1{font-size:clamp(23px,3vw,34px);font-weight:500;margin:5px 0 3px;letter-spacing:-.7px}.intro p{font-size:11px;color:var(--muted);margin:0}.status{border:1px solid #3c5159;background:#101c23;border-radius:9px;padding:9px 13px;font-size:10px;color:#c5d0ce;white-space:nowrap}.status em{font-style:normal;color:var(--cyan);margin-left:7px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:15px}.viewport{height:min(76vh,820px);min-height:590px;position:relative;overflow:hidden;border:1px solid #344650;border-radius:17px;background:linear-gradient(145deg,#172832,#0a1219 72%);box-shadow:0 28px 90px #0008,inset 0 1px #ffffff18}#stage{position:absolute;inset:0;touch-action:none}#stage canvas{display:block;width:100%;height:100%}.vignette{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#07101940,transparent 23%,transparent 72%,#071019a6)}.sceneTitle{position:absolute;top:19px;right:21px;z-index:2;pointer-events:none}.sceneTitle small{display:block;direction:ltr;text-align:right;color:#c6a878;font-size:9px;letter-spacing:2.4px}.sceneTitle b{font-size:12px;font-weight:500;color:#e5e5dc}.tools{position:absolute;top:16px;left:16px;display:flex;gap:6px;z-index:3}.tools button{width:37px;height:36px;border:1px solid #ffffff2a;border-radius:9px;background:#0b1720c9;color:#e8e7df;backdrop-filter:blur(12px)}.tools button:hover{border-color:var(--gold);color:var(--gold)}.legend{position:absolute;bottom:17px;right:20px;left:20px;display:flex;justify-content:space-between;align-items:end;z-index:2;pointer-events:none}.legend small{font-size:9px;color:#aab8bb}.legend span{font-size:9px;color:#c9b58e;letter-spacing:1px;direction:ltr}
+.panel{border:1px solid #293b46;border-radius:16px;background:linear-gradient(155deg,#14212a,#0d151c);padding:19px;display:flex;flex-direction:column;min-height:590px}.kicker{font-size:9px;color:var(--gold);letter-spacing:2px;direction:ltr;text-align:right}.panel h2{font-size:17px;font-weight:500;margin:6px 0 4px}.sub{font-size:10px;color:var(--muted);line-height:2;margin:0 0 16px}.label{display:flex;justify-content:space-between;font-size:9px;color:#93a4aa;margin-bottom:9px}.label b{color:#c6ad7e;font-weight:500}.floors{display:grid;gap:5px}.floor{display:grid;grid-template-columns:30px 1fr 16px;gap:8px;align-items:center;text-align:right;padding:8px 9px;border:1px solid transparent;border-radius:9px;background:#ffffff06;color:#e8e8e0}.floor:hover{background:#ffffff0b;border-color:#53636b}.floor.active{background:#26343a;border-color:#b89a6b;box-shadow:inset -2px 0 var(--gold)}.num{font:11px Georgia;color:#c6a878;direction:ltr}.fname{font-size:10px;font-weight:500}.ftype{display:block;font-size:8px;color:#91a1a5;margin-top:1px}.chev{color:#82949a;font-size:12px}.rule{height:1px;background:#ffffff15;margin:15px 0}.detail{border:1px solid #66583f;background:linear-gradient(135deg,#2b2b26,#19242a);border-radius:11px;padding:13px}.detailhead{display:flex;justify-content:space-between;align-items:center}.detailhead small{font-size:8px;color:#d4b98b;letter-spacing:1px}.detailhead span{font-size:8px;color:#8fb4a6}.detail h3{font-size:14px;font-weight:500;margin:7px 0 4px}.detail p{font-size:9px;color:#b9c3c0;line-height:2;margin:0}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:auto;padding-top:15px}.metric{border:1px solid #ffffff12;background:#081118a8;border-radius:9px;padding:10px 4px;text-align:center}.metric b{font:18px Georgia;color:#d0b486;display:block}.metric span{font-size:8px;color:#93a1a4}.footnote{font-size:8px;color:#75858b;line-height:1.9;margin-top:11px}
+@media(max-width:980px){.layout{grid-template-columns:1fr}.viewport{height:66vh;min-height:500px}.panel{min-height:0}.floors{grid-template-columns:repeat(2,minmax(0,1fr))}.metrics{margin-top:0}}
+@media(max-width:600px){header{height:58px;padding:0 13px}.brand small{display:none}.brand b{font-size:11px}.headright{gap:8px}.live{display:none}.back{font-size:9px;padding:7px 9px}main{padding:17px 11px 22px}.intro{align-items:start;flex-direction:column;margin-bottom:12px}.intro h1{font-size:22px}.status{font-size:9px;padding:7px 10px}.viewport{height:55vh;min-height:390px;border-radius:12px}.panel{padding:14px}.floors{gap:4px}.floor{padding:7px 6px;grid-template-columns:25px 1fr 12px;gap:5px}.fname{font-size:9px}.ftype{font-size:7px}.sceneTitle{top:12px;right:12px}.tools{top:9px;left:9px}.tools button{width:33px;height:32px}.legend{bottom:11px;right:12px;left:12px}}
 </style>
 </head>
 <body>
-<header class="topbar"><div class="identity"><div class="monogram">HQ</div><div><strong>AI HEADQUARTERS</strong><small>INTELLIGENT ORGANIZATION · CENTRAL CAMPUS</small></div></div><div class="topmeta"><span class="live"><i></i> محیط تعاملی</span><a class="back" href="./index.html">بازگشت به مرکز فرماندهی ↗</a></div></header>
-<main class="shell">
-<div class="heading"><div><div class="eyebrow">ARCHITECTURAL EXPERIENCE / 01</div><h1>مرکز فرماندهی هوشمند</h1><p>ساختمان مرکزی · طبقه عملیاتی · محیط سه‌بعدی تعاملی</p></div><div class="floor-tag">ساختمان مرکزی <span style="color:#c4a878">/</span> طبقه ۰۱</div></div>
-<div class="workspace">
-<section class="visual"><div id="scene"></div><div class="scene-head"><span>HQ / CAMPUS 01</span><b>نمای آتریوم و فضاهای عملیاتی</b></div><div class="controls"><button id="reset" title="نمای اولیه">⌂</button><button id="zoomIn" title="بزرگ‌نمایی">＋</button><button id="zoomOut" title="کوچک‌نمایی">−</button></div><div class="scene-foot"><small>مدل معماری مفهومی · انتخاب فضا با لمس یا کلیک</small><span class="scale"><i></i> 10 M</span></div></section>
-<aside class="panel"><div class="panel-kicker">CAMPUS DIRECTORY</div><h2>فضاهای سازمانی</h2><p class="panel-intro">هر بخش را انتخاب کنید تا موقعیت آن در ساختمان مشخص و اطلاعات عملکردی آن نمایش داده شود.</p><div class="section-label"><span>بخش‌های این طبقه</span><span>۰۶ فضا</span></div><div class="rooms" id="roomList"></div><div class="divider"></div><div class="focus"><div class="focus-top"><small>SELECTED DEPARTMENT</small><span>● فعال در نمای معماری</span></div><h3 id="roomTitle">لابی و پذیرش</h3><p id="roomDesc">ورودی رسمی مجموعه، پذیرش مهمانان و نقطه توزیع دسترسی به بخش‌های سازمان.</p></div><div class="stats"><div class="stat"><b>06</b><span>فضای سازمانی</span></div><div class="stat"><b>08</b><span>ایستگاه کاری</span></div><div class="stat"><b>01</b><span>طبقه نمونه</span></div></div><div class="note">این نسخه، مدل معماری نمایشی است. اتصال کارکنان هوش مصنوعی، مأموریت‌ها و داده‌های عملیاتی در لایه‌های بعدی انجام می‌شود.</div></aside>
-</div></main>
+<header><div class="brand"><div class="sigil">HQ</div><div><b>AI HEADQUARTERS</b><small>INTELLIGENT ORGANIZATION · CENTRAL CAMPUS</small></div></div><div class="headright"><span class="live"><i></i> نمای معماری تعاملی</span><a class="back" href="./index.html">مرکز فرماندهی ↗</a></div></header>
+<main><section class="intro"><div><div class="eyebrow">CAMPUS ARCHITECTURE / CONCEPT 03</div><h1>ستاد مرکزی سازمان هوشمند</h1><p>ساختمان مرکزی · هشت طبقه تخصصی · تجربه معماری تعاملی</p></div><div class="status"><em>●</em> مدل مفهومی در حال توسعه</div></section>
+<div class="layout"><section class="viewport"><div id="stage"></div><div class="vignette"></div><div class="sceneTitle"><small>HQ / TOWER 01</small><b>ساختمان مرکزی · نمای برشی معماری</b></div><div class="tools"><button id="home" title="نمای کلی">⌂</button><button id="plus" title="بزرگ‌نمایی">＋</button><button id="minus" title="کوچک‌نمایی">−</button></div><div class="legend"><small>برای چرخش بکشید · برای انتخاب طبقه لمس کنید</small><span>08 LEVELS&nbsp; / &nbsp;HQ-01</span></div></section>
+<aside class="panel"><div class="kicker">BUILDING DIRECTORY</div><h2>ساختار ساختمان</h2><p class="sub">ساختمان مرکزی به هشت واحد تخصصی تقسیم شده است. هر طبقه را انتخاب کنید تا موقعیت و مأموریت آن در نمای معماری مشخص شود.</p><div class="label"><span>طبقات سازمان</span><b>۰۸ طبقه</b></div><div class="floors" id="floorList"></div><div class="rule"></div><div class="detail"><div class="detailhead"><small>SELECTED DIVISION</small><span>● مشخص‌شده در مدل</span></div><h3 id="floorTitle">مدیریت ارشد</h3><p id="floorDesc">مرکز تصمیم‌گیری، راهبری کل سازمان و نظارت بر عملکرد واحدهای تخصصی.</p></div><div class="metrics"><div class="metric"><b>08</b><span>طبقه تخصصی</span></div><div class="metric"><b>01</b><span>برج مرکزی</span></div><div class="metric"><b>360°</b><span>نمای آزاد</span></div></div><div class="footnote">این نسخه، پوسته معماری و ساختار طبقات را به‌صورت نمایشی پیاده‌سازی می‌کند. فضاهای داخلی جزئی، کارکنان و داده‌های زنده در مراحل بعدی اضافه می‌شوند.</div></aside></div></main>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/controls/OrbitControls.js';
-const host=document.querySelector('#scene');
-const scene=new THREE.Scene();scene.background=new THREE.Color('#29372e');scene.fog=new THREE.Fog('#29372e',34,78);
-const camera=new THREE.PerspectiveCamera(34,1,.1,120);camera.position.set(22,20,25);
-const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;host.appendChild(renderer.domElement);
-const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.06;controls.minDistance=14;controls.maxDistance=43;controls.maxPolarAngle=Math.PI*.47;controls.target.set(0,.3,0);
-scene.add(new THREE.HemisphereLight('#f0eadb','#596458',2.05));
-const sun=new THREE.DirectionalLight('#fff0d4',3.4);sun.position.set(-12,24,16);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-22;sun.shadow.camera.right=22;sun.shadow.camera.top=22;sun.shadow.camera.bottom=-22;scene.add(sun);
-const fill=new THREE.DirectionalLight('#c2d3cb',1.25);fill.position.set(15,10,-10);scene.add(fill);
+const host=document.querySelector('#stage');
+const scene=new THREE.Scene();scene.background=new THREE.Color('#101c25');scene.fog=new THREE.Fog('#101c25',48,105);
+const camera=new THREE.PerspectiveCamera( thirty=34,1,.1,180);camera.position.set(31,25,34);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;host.appendChild(renderer.domElement);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.055;controls.minDistance=18;controls.maxDistance=72;controls.maxPolarAngle=Math.PI*.48;controls.target.set(0,8,0);
+scene.add(new THREE.HemisphereLight('#d9e8ed','#34434a',1.45));
+const key=new THREE.DirectionalLight('#ffe4bd',3.1);key.position.set(-25,38,24);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.camera.left=-35;key.shadow.camera.right=35;key.shadow.camera.top=40;key.shadow.camera.bottom=-35;scene.add(key);
+const fill=new THREE.DirectionalLight('#8bb5cb',1.5);fill.position.set(25,20,-28);scene.add(fill);
+const glow=new THREE.PointLight('#d4ad76',65,38,2);glow.position.set(0,14,0);scene.add(glow);
 const root=new THREE.Group();scene.add(root);
-const mat=(color,roughness=.55,metalness=0,extra={})=>new THREE.MeshStandardMaterial({color,roughness,metalness,...extra});
-const M={concrete:mat('#9a9a8d',.8),stone:mat('#5a6258',.35,.2),dark:mat('#202923',.35,.35),bronze:mat('#b69b6b',.28,.72),oak:mat('#80664a',.42,.12),leather:mat('#4b5148',.8),fabric:mat('#777c6e',.9),leaf:mat('#526d54',.85),screen:mat('#263e43',.25,.25,{emissive:'#31565b',emissiveIntensity:.7}),glass:new THREE.MeshPhysicalMaterial({color:'#b8d0c4',roughness:.13,metalness:.1,transparent:true,opacity:.23,transmission:.22,thickness:.18}),white:mat('#d6d2c4',.35)};
-function box(parent,x,y,z,w,h,d,material,cast=true){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);o.position.set(x,y,z);o.castShadow=cast;o.receiveShadow=true;parent.add(o);return o}
-function cyl(parent,x,y,z,rt,rb,h,material){const o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,20),material);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
-function sphere(parent,x,y,z,r,material){const o=new THREE.Mesh(new THREE.SphereGeometry(r,14,12),material);o.position.set(x,y,z);o.castShadow=true;parent.add(o);return o}
-const roomData=[
-{id:'reception',n:'لابی و پذیرش',type:'ورودی و تشریفات',x:-7,z:4,w:7.4,d:6.1,color:'#8e8067',desc:'ورودی رسمی مجموعه با کانتر سنگی، فضای انتظار و دسترسی کنترل‌شده به آتریوم مرکزی.'},
-{id:'strategy',n:'استراتژی و مدیریت',type:'مدیریت ارشد',x:-7,z:-3.2,w:7.4,d:6,color:'#81725b',desc:'دفتر مدیریت و اتاق تصمیم‌گیری؛ فضایی آرام با میز جلسه اختصاصی و دید به قلب مجموعه.'},
-{id:'operations',n:'عملیات و تیم‌ها',type:'فضای کار باز',x:1,z:4,w:8,d:6.1,color:'#69796c',desc:'محیط همکاری تیمی با ایستگاه‌های کاری ماژولار، مسیرهای باز و دسترسی سریع به واحدها.'},
-{id:'technology',n:'فناوری و زیرساخت',type:'مرکز فنی',x:1,z:-3.2,w:8,d:6,color:'#566c70',desc:'اتاق زیرساخت با رک‌های شبکه، پایش سامانه‌ها و تجهیزات فنی در فضای کنترل‌شده.'},
-{id:'board',n:'اتاق هیئت‌مدیره',type:'جلسات راهبردی',x:8.6,z:-3.2,w:6.7,d:6,color:'#8c785b',desc:'اتاق کنفرانس رسمی با میز یکپارچه، نمایشگر ارائه و چیدمان جلسات مدیریتی.'},
-{id:'lounge',n:'لانژ و کافه',type:'رفاه کارکنان',x:8.6,z:4,w:6.7,d:6.1,color:'#6e7c68',desc:'فضای استراحت و تعامل غیررسمی با مبلمان نرم، میز کافه و پوشش گیاهی داخلی.'}
+const material=(c,r=.5,m=0,e=null)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m,emissive:e||'#000000',emissiveIntensity:e?.22:0});
+const stone=material('#555f62',.78,.18),dark=material('#17232a',.35,.42),bronze=material('#b79a6c',.28,.78),glass=new THREE.MeshPhysicalMaterial({color:'#8db7c2',roughness:.12,metalness:.18,transparent:true,opacity:.32,transmission:.22,thickness:.25,side:THREE.DoubleSide}),floorMat=material('#34434a',.55,.3),warm=material('#d4b987',.34,.3,'#c39d61'),white=material('#b9c4c4',.42,.12),green=material('#314d43',.8);
+function mesh(parent,geo,mat,x,y,z,cast=true){const o=new THREE.Mesh(geo,mat);o.position.set(x,y,z);o.castShadow=cast;o.receiveShadow=true;parent.add(o);return o}
+function cube(parent,x,y,z,w,h,d,mat,cast=true){return mesh(parent,new THREE.BoxGeometry(w,h,d),mat,x,y,z,cast)}
+function cylinder(parent,x,y,z,r,h,mat,n=24){return mesh(parent,new THREE.CylinderGeometry(r,r,h,n),mat,x,y,z)}
+function sphere(parent,x,y,z,r,mat){return mesh(parent,new THREE.SphereGeometry(r,12,10),mat,x,y,z)}
+const floors=[
+{id:8,name:'مدیریت ارشد',type:'راهبری و تصمیم‌گیری',desc:'مرکز تصمیم‌گیری، راهبری کل سازمان و نظارت بر عملکرد واحدهای تخصصی.',y:26.6},
+{id:7,name:'استراتژی و توسعه محصول',type:'چشم‌انداز و محصول',desc:'تعیین مسیر محصول، اولویت‌بندی ابتکارها و توسعه فرصت‌های جدید.',y:23.1},
+{id:6,name:'مهندسی و توسعه نرم‌افزار',type:'مهندسی و ساخت',desc:'طراحی سامانه‌ها، توسعه نرم‌افزار و تبدیل ایده‌ها به قابلیت‌های اجرایی.',y:19.6},
+{id:5,name:'امنیت و زیرساخت',type:'پایداری و حفاظت',desc:'امنیت اطلاعات، زیرساخت فنی، پایش سرویس‌ها و تداوم عملیات.',y:16.1},
+{id:4,name:'تحقیقات و تحلیل بازار',type:'هوشمندی بازار',desc:'تحلیل داده، شناخت بازار، تحقیق رقبا و استخراج فرصت‌های رشد.',y:12.6},
+{id:3,name:'خلاقیت و رسانه',type:'محتوا و ارتباطات',desc:'هویت برند، تولید محتوا، طراحی تجربه و ارتباطات سازمانی.',y:9.1},
+{id:2,name:'مالی و فروش',type:'رشد و منابع',desc:'مدیریت مالی، فروش، درآمد، بودجه و روابط تجاری.',y:5.6},
+{id:1,name:'کنترل کیفیت و تحویل',type:'عملیات و کیفیت',desc:'کنترل کیفیت خروجی‌ها، ارزیابی نهایی و تحویل قابل اتکا به مشتری.',y:2.1}
 ];
-const pickables=[];
-function floorRoom(r){const f=box(root,r.x,.12,r.z,r.w,.2,r.d,mat(r.color,.42,.12));f.userData.room=r.id;pickables.push(f);box(root,r.x,.225,r.z,r.w-.16,.025,r.d-.16,M.concrete,false)}
-function glass(x,y,z,w,h,d){return box(root,x,y,z,w,h,d,M.glass,false)}
-function frame(x,y,z,w,h,d){box(root,x,y,z,w,h,d,M.bronze,false)}
-function partition(x,z,w,d){glass(x,1.48,z,w,2.55,d);if(w>d){for(let xx=x-w/2+.5;xx<x+w/2;xx+=2.2)frame(xx,1.48,z,.045,2.55,d+.025)}else{for(let zz=z-d/2+.5;zz<z+d/2;zz+=2.2)frame(x,1.48,zz,w+.025,2.55,.045)}}
-function table(x,z,w=1.7,d=.8){box(root,x,.63,z,w,.12,d,M.oak);for(const dx of [-w*.42,w*.42])for(const dz of [-d*.36,d*.36])box(root,x+dx,.32,z+dz,.075,.58,.075,M.dark);box(root,x,.98,z-.16,.62,.48,.06,M.dark);box(root,x,1,z-.125,.54,.35,.018,M.screen,false)}
-function chair(x,z,rot=0){const g=new THREE.Group();g.position.set(x,.12,z);g.rotation.y=rot;root.add(g);cyl(g,0,.24,0,.26,.26,.12,M.dark);box(g,0,.52,-.16,.46,.58,.12,M.leather);box(g,0,.29,0,.48,.12,.46,M.leather);cyl(g,0,.08,0,.045,.045,.22,M.bronze)}
-function plant(x,z){cyl(root,x,.25,z,.28,.34,.45,M.dark);for(let i=0;i<7;i++){const a=i*Math.PI*2/7;const leaf=sphere(root,x+Math.cos(a)*.25,.72+(i%3)*.07,z+Math.sin(a)*.25,.22,M.leaf);leaf.scale.set(.55,1.65,.55)}}
-function sofa(x,z,w=2){box(root,x,.42,z,w,.55,.72,M.leather);box(root,x,.76,z-.28,w,.55,.16,M.leather);box(root,x-w/2+.1,.57,z,.16,.52,.78,M.leather);box(root,x+w/2-.1,.57,z,.16,.52,.78,M.leather)}
-function build(){
-box(root,0,-.32,0,26,.55,20,M.dark);box(root,0,-.015,0,25.5,.12,19.5,M.stone);
-for(const r of roomData)floorRoom(r);
-// Perimeter glazing and bronze structural mullions
-glass(0,1.65,-9.72,25.4,3.15,.12);glass(-12.72,1.65,0,.12,3.15,19.4);glass(12.72,1.65,0,.12,3.15,19.4);
-for(let x=-11;x<=11;x+=2.75){frame(x,1.65,-9.78,.07,3.2,.09);frame(x,3.25,-9.78,2.75,.07,.09)}
-for(let z=-8;z<=8;z+=2.7){frame(-12.78,1.65,z,.09,3.2,.07);frame(12.78,1.65,z,.09,3.2,.07)}
-// Interior glass walls with generous door openings
-partition(-3,0, .08,18.7);partition(5.2,0,.08,18.7);partition(-7,0,7.3,.08);partition(1,0,8,.08);partition(8.6,0,6.6,.08);
-partition(-3,-3.2, .08,6);partition(5.2,-3.2,.08,6);partition(-3,4,.08,6);partition(5.2,4,.08,6);
-// Executive suite
-table(-7,-3.2,2.1,1);chair(-7,-4.25);sofa(-8.1,-1.7,1.7);box(root,-5.5,.65,-5.4,1.6,.12,.55,M.oak);plant(-9.8,-1.2);
-// Reception counter, waiting furniture, feature wall
-box(root,-7,.62,4,3.4,.9,.95,M.dark);box(root,-7,1.1,4,3.42,.07,.98,M.bronze);sofa(-7,6.1,2.2);box(root,-7,.35,5.1,1.1,.12,.7,M.oak);plant(-10,6.5);plant(-4,6.5);
-// Team benches, chairs, workstations
-for(const [x,z] of [[-.8,2.8],[1.8,2.8],[4.3,2.8],[-.8,5.3],[1.8,5.3],[4.3,5.3]]){table(x,z,1.65,.78);chair(x,z+1,Math.PI)}
-// Tech racks, status panels
-for(const x of [-1.4,.8,3]){box(root,x,1.05,-3.2,.86,1.95,1.1,M.dark);for(let y=.45;y<1.85;y+=.34){box(root,x,y,-2.62,.55,.045,.025,M.screen,false);sphere(root,x+.3,y,-2.58,.035,M.green)}}
-box(root,1,2.2,-5.7,4.4,1.25,.12,M.dark);box(root,1,2.2,-5.62,4.15,1.02,.025,M.screen,false);
-// Boardroom
-box(root,8.6,.58,-3.2,4.4,.14,1.65,M.oak);for(let x of [6.9,8.1,9.3,10.4]){chair(x,-4.35);chair(x,-2.05)}box(root,8.6,1.7,-5.65,3.5,1.9,.12,M.dark);box(root,8.6,1.72,-5.56,3.22,1.6,.025,M.screen,false);
-// Lounge and coffee bar
-sofa(8.6,3.1,2.7);sofa(8.6,5.5,2.7);box(root,8.6,.4,4.3,1.3,.13,.8,M.oak);box(root,10.6,.68,6.4,2.2,.85,.7,M.dark);box(root,10.6,1.13,6.4,2.2,.08,.72,M.bronze);plant(11.2,2);plant(6.1,6.7);
-// Ceiling canopy beams and light slots; open front for cutaway
-for(let x=-11;x<=11;x+=5.5){box(root,x,3.32,-5.8,.12,.12,7.8,M.bronze,false)}
-for(let z of [-8,-.1,8])box(root,0,3.32,z,25,.12,.12,M.bronze,false);
-for(let [x,z] of [[-7,1],[1,1],[8.6,1],[-7,-6],[1,-6],[8.6,-6]]){cyl(root,x,3.08,z,.13,.13,.04,M.bronze)}
-// Architectural plinth
-box(root,0,-.67,0,27,.16,21,M.dark);
+const floorObjects=[];
+function addFloor(f){
+ const g=new THREE.Group();g.position.y=f.y;root.add(g);g.userData.floor=f.id;
+ cube(g,0,0,0,17.4,.34,13.2,floorMat);
+ cube(g,0,.2,0,17.05,.08,12.85,material('#78817d',.5,.18),false);
+ // warm interior light strips and abstract furniture silhouettes
+ cube(g,-4.8,.72,-2.8,4.1,.09,1.05,material('#665544',.42,.2),false);
+ cube(g,3.8,.72,2.4,4.2,.09,1.0,material('#665544',.42,.2),false);
+ for(let x=-6.2;x<=6.2;x+=2.05){cube(g,x,.39,-5.7,.045,.045,.045,bronze,false);cube(g,x,.39,5.7,.045,.045,.045,bronze,false)}
+ const band=cube(g,0,.35,0,17.55,.07,13.35,bronze,false);band.material=bronze;
+ floorObjects.push(g);
 }
-build();
-const list=document.querySelector('#roomList');let active='reception';
-list.innerHTML=roomData.map((r,i)=>'<button class="room" data-room="'+r.id+'"><span class="room-no">0'+(i+1)+'</span><span><span class="room-name">'+r.n+'</span><span class="room-type">'+r.type+'</span></span><span class="room-arrow">↙</span></button>').join('');
-function selectRoom(id){active=id;const r=roomData.find(x=>x.id===id);document.querySelector('#roomTitle').textContent=r.n;document.querySelector('#roomDesc').textContent=r.desc;document.querySelectorAll('.room').forEach(b=>b.classList.toggle('active',b.dataset.room===id));pickables.forEach(o=>{o.material.emissive=new THREE.Color(o.userData.room===id?'#4b3820':'#000000');o.material.emissiveIntensity=o.userData.room===id?.42:0});controls.target.set(r.x,.2,r.z);controls.update()}
-list.addEventListener('click',e=>{const b=e.target.closest('[data-room]');if(b)selectRoom(b.dataset.room)});
-const ray=new THREE.Raycaster(),pointer=new THREE.Vector2();let down=null;
-renderer.domElement.addEventListener('pointerdown',e=>down={x:e.clientX,y:e.clientY});
-renderer.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down.x,e.clientY-down.y)>6)return;const rect=renderer.domElement.getBoundingClientRect();pointer.x=(e.clientX-rect.left)/rect.width*2-1;pointer.y=-(e.clientY-rect.top)/rect.height*2+1;ray.setFromCamera(pointer,camera);const hit=ray.intersectObjects(pickables)[0];if(hit)selectRoom(hit.object.userData.room)});
+floors.forEach(addFloor);
+// Structural core, podium and tower frame
+cube(root,0,14.1,-.15,5.1,29,4.3,dark);
+cube(root,0,14.2,-.15,4.65,28.5,3.9,material('#27353b',.48,.3));
+for(let y=1.5;y<28.5;y+=3.5){
+ // facade floor slabs and illuminated soffit
+ cube(root,0,y,0,18.1,.16,13.8,bronze,false);
+ cube(root,0,y+.12,0,17.7,.08,13.45,material('#202e34',.45,.3),false);
+ // front and side curtain-wall panes, segmented
+ for(let x=-8.1;x<=8.1;x+=2.7){
+   cube(root,x,y+1.55,6.65,2.48,2.78,.11,glass,false);
+   cube(root,x,y+1.55,-6.65,2.48,2.78,.11,glass,false);
+   cube(root,x,y+1.55,6.73,.045,2.82,.05,bronze,false);
+ }
+ for(let z=-5.4;z<=5.4;z+=2.7){
+   cube(root,8.65,y+1.55,z,.11,2.78,2.48,glass,false);
+   cube(root,-8.65,y+1.55,z,.11,2.78,2.48,glass,false);
+ }
+ // vertical mullions
+ for(let x=-8.4;x<=8.4;x+=2.7)cube(root,x,y+1.55,6.76,.055,2.85,.07,bronze,false);
+}
+// Open architectural section on front-right: expose selected interior floors
+cube(root,8.68,14.4,0,.16,28.5,13.3,dark);
+for(let y=1.5;y<28.5;y+=3.5){cube(root,8.8,y+1.5,0,.12,2.9,12.8,glass,false)}
+// signature crown and cantilevered roof
+cube(root,0,29.3,0,19.5,.55,15.2,dark);
+cube(root,0,29.68,0,18.9,.12,14.7,bronze,false);
+cube(root,0,30.5,0,13.5,1.3,9.5,glass,false);
+for(let x=-6;x<=6;x+=2)cube(root,x,30.5,0,.08,1.4,9.7,bronze,false);
+// podium / public arrival hall
+cube(root,0,.1,0,22,.55,18,dark);
+cube(root,0,.43,0,21.5,.12,17.5,stone,false);
+cube(root,0,2.0,8.25,18.5,3.1,.18,glass,false);
+for(let x=-8;x<=8;x+=2)cube(root,x,2,8.38,.06,3.15,.06,bronze,false);
+cube(root,0,3.65,0,22,.18,18,bronze,false);
+// entrance canopy and stairs
+cube(root,0,4.0,11.0,12,.28,4.2,dark);
+for(let i=0;i<5;i++)cube(root,0,.22+i*.28,12.4+i*.48,9,.2,.55,stone,false);
+// central atrium lightwell
+cube(root,-5,14.2,0,.14,27.5,8.5,glass,false);
+cube(root,-5,14.2,0,.08,27.8,.08,bronze,false);
+// ground plane, reflecting pool, paths and landscape
+cube(root,0,-.55,0,75,.3,65,material('#111d22',.85,.08),false);
+const water=new THREE.MeshPhysicalMaterial({color:'#294954',roughness:.13,metalness:.35,transparent:true,opacity:.86});
+cube(root,-18,-.34,4,12,.12,28,water,false);
+for(let i=0;i<9;i++){cube(root,-18,-.26,-8+i*3,11,.025,.035,material('#83b7c0',.18,.4,'#315a62'),false)}
+// Arrival plaza stone bands
+for(let z=14;z<28;z+=2.5)cube(root,0,-.31,z,25,.035,.045,bronze,false);
+for(let x=-28;x<=28;x+=7)cube(root,x,-.3,19,.045,.04,17,stone,false);
+// stylized landscape trees with layered canopies
+function tree(x,z,s=1){cylinder(root,x,1.1*s,z,.18*s,2.2*s,material('#51463a',.9));for(let i=0;i<3;i++){const c=sphere(root,x+(i-1)*.25*s,2.3*s+i*.55*s,z,.9*s,green);c.scale.set(1,.9,1)}}
+for(const [x,z,s] of [[-25,-10,1.2],[-25,3,1],[-25,17,1.1],[24,-12,1.2],[24,3,1],[24,17,1.15],[-14,-23,.9],[14,-23,.9]])tree(x,z,s);
+// Exterior light bollards
+for(let x=-12;x<=12;x+=4){cylinder(root,x,.65,18,.11,1.3,dark,12);sphere(root,x,1.34,18,.14,warm)}
+// glowing floor markers
+for(const f of floors){const marker=cube(root,9.05,f.y,0,.13,.14,1.4,warm,false);marker.userData.floor=f.id;floorObjects.push(marker)}
+const pickables=[];
+root.traverse(o=>{if(o.isMesh && (o.parent.userData.floor || o.userData.floor))pickables.push(o)});
+const list=document.querySelector('#floorList');let active=8;
+list.innerHTML=floors.map(f=>'<button class="floor" data-floor="'+f.id+'"><span class="num">0'+f.id+'</span><span><span class="fname">'+f.name+'</span><span class="ftype">'+f.type+'</span></span><span class="chev">↙</span></button>').join('');
+function selectFloor(id){active=id;const f=floors.find(x=>x.id===id);document.querySelector('#floorTitle').textContent=f.name;document.querySelector('#floorDesc').textContent=f.desc;document.querySelectorAll('.floor').forEach(b=>b.classList.toggle('active',Number(b.dataset.floor)===id));floorObjects.forEach(g=>{if(g.userData.floor===id){g.traverse(o=>{if(o.isMesh&&o.material===floorMat)o.material=material('#8a7959',.45,.2,'#765d37')})}});controls.target.set(0,f.y,0);controls.update()}
+list.addEventListener('click',e=>{const b=e.target.closest('[data-floor]');if(b)selectFloor(Number(b.dataset.floor))});
+const ray=new THREE.Raycaster(),pointer=new THREE.Vector2();
+renderer.domElement.addEventListener('click',e=>{const r=renderer.domElement.getBoundingClientRect();pointer.x=(e.clientX-r.left)/r.width*2-1;pointer.y=-(e.clientY-r.top)/r.height*2+1;ray.setFromCamera(pointer,camera);const hit=ray.intersectObjects(pickables,true)[0];if(hit){let o=hit.object;while(o&&o.userData.floor===undefined)o=o.parent;if(o&&o.userData.floor)selectFloor(o.userData.floor)}});
 function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}
 new ResizeObserver(resize).observe(host);resize();
-document.querySelector('#reset').onclick=()=>{camera.position.set(22,20,25);controls.target.set(0,.3,0);controls.update()};
-document.querySelector('#zoomIn').onclick=()=>{camera.position.multiplyScalar(.88);controls.update()};
-document.querySelector('#zoomOut').onclick=()=>{camera.position.multiplyScalar(1.12);controls.update()};
-function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)}animate();selectRoom('reception');
+document.querySelector('#home').onclick=()=>{camera.position.set(31,25,34);controls.target.set(0,8,0);controls.update()};
+document.querySelector('#plus').onclick=()=>{camera.position.multiplyScalar(.88);controls.update()};
+document.querySelector('#minus').onclick=()=>{camera.position.multiplyScalar(1.12);controls.update()};
+function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)}animate();selectFloor(8);
 </script>
 </body></html>
