@@ -111,6 +111,7 @@
 </div>
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { projectNext, missionNext, ideaNext } from './src/domain/workflow.js';
 const SB_URL='https://mqsntdntffjxawayljyn.supabase.co';
 const SB_KEY='sb_publishable_a0FqkqCXo-dyfclFdwPaQg_5a-FD9lE';
 const ORG='225cbd32-6af1-4cd3-9b3f-9c0590748c22';
@@ -124,9 +125,7 @@ const canManage=()=>['owner','admin','manager'].includes(state.role);
 const statusFa=s=>({active:'فعال',backlog:'در صف',on_hold:'متوقف',waiting_approval:'در انتظار تأیید',completed:'تکمیل‌شده',archived:'بایگانی',planned:'در برنامه',available:'آماده',busy:'مشغول',paused:'متوقف',offline:'آفلاین',inbox:'ورودی',researching:'در حال بررسی',scored:'امتیازدهی‌شده',approved:'تأییدشده',rejected:'ردشده',converted:'تبدیل‌شده',parked:'پارک‌شده',draft:'پیش‌نویس',ready:'آماده تخصیص',assigned:'واگذارشده',running:'در حال اجرا',review:'بازبینی',accepted:'پذیرفته‌شده',closed:'بسته',blocked:'مسدود',failed:'ناموفق',changes_requested:'نیازمند اصلاح',cancelled:'لغوشده',not_configured:'پیکربندی‌نشده',connected:'متصل',error:'خطا',disabled:'غیرفعال',stale:'قدیمی',queued:'در صف اجرا',succeeded:'موفق',timed_out:'پایان مهلت'}[s]||s);
 const statusClass=s=>['active','available','connected','completed','accepted','succeeded'].includes(s)?'ok':['planned','not_configured','backlog','draft','ready','inbox','queued'].includes(s)?'warn':'off';
 const buildingIcons={command:'⌘',strategy:'✧',engineering:'⚙',security:'⬡',research:'⌕',creative:'✦',finance_sales:'◈',qa_delivery:'✓'};
-const projectNext={backlog:['active','on_hold','archived'],active:['on_hold','waiting_approval','completed'],on_hold:['active','archived'],waiting_approval:['active','on_hold','completed'],completed:['archived'],archived:[]};
-const missionNext={draft:['ready','cancelled'],ready:['blocked','cancelled'],assigned:['ready','blocked','cancelled'],blocked:['ready','cancelled'],review:['accepted','changes_requested'],changes_requested:['ready','cancelled'],accepted:['closed'],closed:[],running:[],failed:[],cancelled:[]};
-const ideaNext={inbox:['researching','scored','rejected','parked'],researching:['scored','rejected','parked'],scored:['approved','rejected','parked'],approved:['rejected','parked'],rejected:[],parked:[],converted:[]};
+// Domain state transitions are imported from src/domain/workflow.js.
 function notify(message,isError=false){const el=$('globalError');el.textContent=message;el.style.color=isError?'var(--red)':'var(--green)';window.scrollTo({top:0,behavior:'smooth'});}
 function showPage(p){state.page=p;document.querySelectorAll('.main section').forEach(x=>x.classList.add('hidden'));$('page-'+p)?.classList.remove('hidden');document.querySelectorAll('#nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));}
 function row(title,sub,status,extra=''){return '<div class="item"><div><b>'+esc(title)+'</b><small>'+esc(sub||'')+'</small></div><div class="actions">'+extra+'<span class="status '+statusClass(status)+'">'+esc(statusFa(status))+'</span></div></div>';}
