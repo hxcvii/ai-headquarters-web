@@ -82,6 +82,73 @@ const floorSpaces={
 1:["آزمایشگاه کنترل","میز بازرسی","اتاق تحویل"]
 };
 
+
+// Architectural fit-out v2: real room envelopes, thresholds, acoustic finishes and lighting layers.
+const wallCore=mat('#343d37',.82,.12), acoustic=mat('#655b4b',.88,.04), trim=mat('#b69a6b',.28,.72);
+const lightLine=mat('#f3d9a5',.25,.25,'#f0c77d'), floorStone=mat('#555b53',.68,.16), carpet=mat('#303a34',.96,.02);
+function buildInteriorArchitecture(g,fy,f){
+  // Three distinct zones around a legible central circulation spine.
+  box(g,-5.45,fy+.235,0,5.35,.025,12.9,carpet,false);
+  box(g,5.45,fy+.235,0,5.35,.025,12.9,carpet,false);
+  box(g,0,fy+.236,0,4.8,.026,12.9,floorStone,false);
+  // Double-height-feeling glazed room dividers with open, framed door thresholds.
+  for(const x of [-2.72,2.72]){
+    for(const [z1,z2] of [[-6.45,-2.05],[-.55,6.45]]){
+      const len=z2-z1,mid=(z1+z2)/2;
+      box(g,x,fy+.82,mid,.16,1.16,len,wallCore,false);
+      box(g,x,fy+2.02,mid,.105,1.18,len,glass,false);
+      box(g,x,fy+.28,mid,.2,.12,len,trim,false);
+      box(g,x,fy+2.63,mid,.16,.08,len,trim,false);
+      for(const z of [z1,z2])box(g,x,fy+1.55,z,.13,2.65,.13,trim,false);
+    }
+    // Door jambs and header leave a clear 1.5 m opening in the circulation spine.
+    for(const z of [-2.05,-.55])box(g,x,fy+1.42,z,.19,2.4,.16,trim,false);
+    box(g,x,fy+2.62,-1.3,.2,.14,1.5,trim,false);
+    // Open door leaf parked against the wall, with a visible metal handle.
+    const leaf=new THREE.Group();leaf.position.set(x,fy+.24,-1.3);leaf.rotation.y=x<0?-.95:.95;g.add(leaf);
+    box(leaf,0,1.05,.56,.075,2.1,1.12,wood,false);
+    sphere(leaf,x<0?.08:-.08,1.08,1.02,.055,bronze);
+  }
+  // Acoustic privacy walls at the rear of each wing; the central openings stay clear.
+  for(const x of [-5.45,5.45]){
+    box(g,x,fy+.82,1.85,5.2,1.12,.14,wallCore,false);
+    box(g,x,fy+1.98,1.85,5.2,1.18,.08,glass,false);
+    for(let k=0;k<11;k++)box(g,x-2.35+k*.47,fy+.84,1.765,.035,.9,.025,acoustic,false);
+    box(g,x,fy+2.61,1.85,5.25,.09,.16,trim,false);
+    // Door opening is visually marked by bronze jambs at each wing entrance.
+    for(const dx of [-.78,.78])box(g,x+dx,fy+1.35,1.85,.1,2.25,.12,trim,false);
+    box(g,x,fy+2.48,1.85,1.65,.12,.14,trim,false);
+  }
+  // Ceiling is articulated as floating soffit bands, not a solid lid, so the model remains readable.
+  for(const x of [-7.9,-2.95,2.95,7.9]){
+    box(g,x,fy+3.18,0,.18,.12,13.2,dark,false);
+    box(g,x,fy+3.105,0,.045,.025,11.8,lightLine,false);
+  }
+  for(const z of [-6.2,6.2])box(g,0,fy+3.18,z,16.0,.12,.16,dark,false);
+  // Recessed linear luminaires and small downlights add scale and warm interior contrast.
+  for(const z of [-4.7,-1.0,3.7]){
+    for(const x of [-5.5,0,5.5]){
+      box(g,x,fy+3.02,z,1.65,.045,.12,lightLine,false);
+      cyl(g,x-.62,fy+3.0,z,.075,.035,bronze,12);
+      cyl(g,x+.62,fy+3.0,z,.075,.035,bronze,12);
+    }
+  }
+  // Column wraps, skirting, and subtle floor wayfinding at the shared lift lobby.
+  for(const x of [-8.55,8.55]){
+    box(g,x,fy+1.55,-5.9,.28,2.65,.28,dark,false);
+    box(g,x,fy+1.55,5.9,.28,2.65,.28,dark,false);
+    box(g,x,fy+.34,0,.12,.18,12.7,trim,false);
+  }
+  box(g,0,fy+.255,-.15,4.25,.035,.09,trim,false);
+  // Raised service core markers visually distinguish vertical circulation from work zones.
+  box(g,0,fy+.34,-.15,3.85,.12,3.45,mat('#77705e',.48,.24),false);
+  for(const x of [-1.25,1.25]){
+    box(g,x,fy+1.25,-2.02,.92,1.65,.12,trim,false);
+    box(g,x,fy+1.25,-1.94,.7,1.42,.045,dark,false);
+    box(g,x,fy+2.12,-1.91,.42,.025,.025,lightLine,false);
+  }
+}
+
 const floorGroups=[];
 const roomCatalog={
 8:[["اتاق هیئت‌مدیره",-4.9,-.2],["سالن تصمیم‌گیری",0,3.0],["لانژ اجرایی",5.2,-3.0]],
@@ -106,8 +173,8 @@ for(const f of floors){
  const deck=box(g,0,f.y+.15,0,18.1,.12,13.8,slab,false);deck.userData.floor=f.id;pickables.push(deck);
  // Floor-specific architectural fit-out: furniture, lighting and functional zones
  const fy=f.y;
- const desk=(x,z,w=1.55)=>{box(g,x,fy+.66,z,w,.12,.72,wood);box(g,x,fy+.35,z,.08,.62,.08,bronze,false);box(g,x,fy+.35,z+w/2-.08,.08,.62,.08,bronze,false);box(g,x,fy+1.15,z-.12,.62,.38,.045,dark,false)};
- const chair=(x,z)=>{cyl(g,x,fy+.48,z,.25,.12,dark,16);cyl(g,x,fy+.78,z,.055,.55,bronze,12);box(g,x,fy+.98,z-.2,.48,.48,.1,dark,false)};
+ const desk=(x,z,w=1.55)=>{box(g,x,fy+.68,z,w,.13,.78,wood);for(const dx of [-w*.42,w*.42])for(const dz of [-.28,.28])box(g,x+dx,fy+.36,z+dz,.065,.62,.065,bronze,false);box(g,x,fy+1.17,z-.13,.68,.42,.055,dark,false);box(g,x,fy+1.4,z-.13,.52,.025,.035,lightLine,false)};
+ const chair=(x,z)=>{cyl(g,x,fy+.52,z,.29,.16,dark,20);cyl(g,x,fy+.82,z,.065,.52,bronze,12);box(g,x,fy+1.08,z-.22,.52,.58,.13,dark,false);for(const dx of [-.31,.31])box(g,x+dx,fy+.78,z,.055,.36,.055,bronze,false)};
  const meeting=(x,z,w=3.4,d=1.5)=>{box(g,x,fy+.62,z,w,.16,d,wood);for(let dx of [-w*.32,w*.32])for(let dz of [-d*.3,d*.3])chair(x+dx,z+dz)};
  const planter=(x,z)=>{cyl(g,x,fy+.38,z,.36,.55,mat('#414b43',.8),18);cyl(g,x,fy+.95,z,.055,.9,wood,10);for(let a=0;a<5;a++){const leaf=sphere(g,x+Math.cos(a*1.25)*.35,fy+1.28+Math.sin(a*2)*.12,z+Math.sin(a*1.25)*.35,.27,green);leaf.scale.set(.55,1.35,.55)}};
  const partition=(x,z,w,h=2.25)=>{const p=box(g,x,fy+.22+h/2,z,w,h,.07,glass,false);p.material=glass};
@@ -161,9 +228,8 @@ for(const f of floors){
    box(g,-5.1,fy+.62,2.0,4.2,.16,2.5,wood);for(let x of [-6.2,-4.0])box(g,x,fy+1.2,2.0,.75,.9,.08,mat('#3c4d45',.4,.2),false);
    meeting(5.2,3.0,3.0,1.3);screen(5.2,5.6,3.6);
  }
- // Glazed room dividers with generous openings to suggest real circulation between work zones
- for(const z of [-3.35,3.35]){box(g,0,fy+1.34,z,.075,2.65,4.0,glass,false);for(const zz of [z-2,z+2])box(g,0,fy+1.34,zz,.11,2.72,.09,bronze,false)}
- for(const x of [-4.35,4.35]){box(g,x,fy+1.34,0,4.0,2.65,.075,glass,false);for(const xx of [x-2,x+2])box(g,xx,fy+1.34,0,.09,2.72,.11,bronze,false)}
+ // Department-specific architectural envelope and interior lighting.
+ buildInteriorArchitecture(g,fy,f);
  // selected-floor luminous edge
  const edge=box(g,9.34,f.y+.15,0,.09,.13,13.5,warm,false);edge.userData.floor=f.id;pickables.push(edge);g.userData.edge=edge;
  floorGroups.push(g);
