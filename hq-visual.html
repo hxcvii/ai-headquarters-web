@@ -111,13 +111,17 @@ function buildInteriorArchitecture(g,fy,f){
   }
   // Acoustic privacy walls at the rear of each wing; the central openings stay clear.
   for(const x of [-5.45,5.45]){
-    box(g,x,fy+.82,1.85,5.2,1.12,.14,wallCore,false);
-    box(g,x,fy+1.98,1.85,5.2,1.18,.08,glass,false);
-    for(let k=0;k<11;k++)box(g,x-2.35+k*.47,fy+.84,1.765,.035,.9,.025,acoustic,false);
-    box(g,x,fy+2.61,1.85,5.25,.09,.16,trim,false);
-    // Door opening is visually marked by bronze jambs at each wing entrance.
-    for(const dx of [-.78,.78])box(g,x+dx,fy+1.35,1.85,.1,2.25,.12,trim,false);
-    box(g,x,fy+2.48,1.85,1.65,.12,.14,trim,false);
+    // Split each cross-wall into two acoustic/glazed wings, leaving a genuine open doorway.
+    for(const side of [-1,1]){
+      const segmentX=x+side*1.72;
+      box(g,segmentX,fy+.82,1.85,1.76,1.12,.14,wallCore,false);
+      box(g,segmentX,fy+1.98,1.85,1.76,1.18,.08,glass,false);
+      for(let k=0;k<4;k++)box(g,segmentX- .72+k*.48,fy+.84,1.765,.035,.9,.025,acoustic,false);
+      box(g,segmentX,fy+2.61,1.85,1.8,.09,.16,trim,false);
+    }
+    // Bronze jambs and header frame the unobstructed 1.65 m doorway.
+    for(const dx of [-.825,.825])box(g,x+dx,fy+1.35,1.85,.1,2.25,.12,trim,false);
+    box(g,x,fy+2.48,1.85,1.75,.12,.14,trim,false);
   }
   // Ceiling is articulated as floating soffit bands, not a solid lid, so the model remains readable.
   for(const x of [-7.9,-2.95,2.95,7.9]){
