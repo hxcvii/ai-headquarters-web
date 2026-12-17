@@ -183,9 +183,9 @@ begin
   end if;
 
   if p_next_status = 'active' then
+    perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(v_org::text, 0));
     select o.default_project_capacity into v_capacity
-      from public.organizations as o where o.id = v_org
-      for update;
+      from public.organizations as o where o.id = v_org;
     select pg_catalog.count(*)::integer into v_active_count
       from public.projects as p
      where p.organization_id = v_org and p.status = 'active' and p.id <> p_project_id;
@@ -246,12 +246,12 @@ begin
   select a.status, a.max_active_missions
     into v_agent_status, v_limit
     from public.agents as a
-   where a.id = p_agent_id and a.organization_id = v_org
-   for update;
+   where a.id = p_agent_id and a.organization_id = v_org;
 
   if not found then
     raise exception 'agent_not_found_in_organization' using errcode = '23503';
   end if;
+  perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(p_agent_id::text, 0));
   if v_agent_status not in ('planned','available') then
     raise exception 'agent_not_available_for_assignment' using errcode = '22023';
   end if;
