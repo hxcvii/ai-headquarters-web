@@ -91,7 +91,7 @@
      <div class="formrow"><label>پروژه مرتبط</label><select name="project_id" id="missionProject"><option value="">بدون پروژه</option></select></div>
      <div class="formrow"><label>ایده مرتبط</label><select name="idea_id" id="missionIdea"><option value="">بدون ایده</option></select></div>
      <div class="formrow"><label>سطح ریسک</label><select name="risk_level"><option value="low">پایین</option><option value="medium">متوسط</option><option value="high">بالا</option><option value="critical">بحرانی</option></select></div>
-     <div class="formrow"><label>سطح دسترسی</label><select name="permission_level"><option value="read_only">فقط‌خواندنی</option><option value="sandbox_write">نوشتن در محیط آزمایشی</option><option value="external_write">نوشتن بیرونی</option></select></div>
+     <div class="formrow"><label>سطح دسترسی</label><select name="permission_level"><option value="read_only">فقط‌خواندنی</option><option value="sandbox_write">نوشتن در محیط آزمایشی</option></select></div>
     </div>
     <div class="formrow"><label>معیار پذیرش (هر خط یک معیار)</label><textarea name="criteria"></textarea></div>
     <div class="formrow"><label>خروجی‌های مورد انتظار (هر خط یک مورد)</label><textarea name="deliverables"></textarea></div>
@@ -204,7 +204,7 @@ async function openApp(user){state.user=user;$('authView').classList.add('hidden
 async function init(){const {data:{session}}=await db.auth.getSession();if(session?.user)await openApp(session.user);else{$('appView').classList.add('hidden');$('authView').classList.remove('hidden');}}
 async function requireManager(){if(!canManage()){notify('این عملیات فقط برای مالک، مدیر یا مدیر اجرایی سازمان مجاز است.',true);return false;}return true;}
 async function rpc(name,args,success){if(!await requireManager())return;const {data,error}=await db.rpc(name,args);if(error){notify('عملیات انجام نشد: '+error.message+' · اگر تابع تازه اضافه شده، SQL همراه نسخه را هنوز اجرا نکرده‌ایم.',true);return false;}notify(success);await loadAll();return data;}
-async function createAudit(action,type,id,details){const error=await writeAudit(action,type,id,details);if(error)notify('عملیات ذخیره شد، اما ثبت تاریخچه با خطا روبه‌رو شد: '+error.message,true);}
+async function createAudit(action,type,id,details){return await writeAudit(action,type,id,details);}
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('authError').textContent='';const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){$('authError').textContent='ورود ناموفق: '+error.message;return;}await openApp(data.user);});
 $('logoutBtn').onclick=async()=>{await db.auth.signOut();state.user=null;$('appView').classList.add('hidden');$('authView').classList.remove('hidden');};
 $('refreshBtn').onclick=loadAll;
@@ -224,17 +224,16 @@ document.addEventListener('submit',async e=>{
  const form=e.target;if(!(form instanceof HTMLFormElement))return;
  if(form.id==='projectCreate'){
   e.preventDefault();if(!await requireManager())return;
-  const f=new FormData(form),name=String(f.get('name')).trim(),active=state.projects.filter(p=>p.status==='active').length,cap=state.org.default_project_capacity;
-  if(active>=cap){notify('ظرفیت پروژه فعال پر شده است؛ ابتدا یک پروژه را متوقف یا تکمیل کن.',true);return;}
+  const f=new FormData(form),name=String(f.get('name')).trim();
   const payload={organization_id:ORG,name,slug:slugFor(name),summary:String(f.get('summary')||''),priority:String(f.get('priority')),owner_agent_id:String(f.get('owner_agent_id')||'')||null,status:'backlog',environment:'demo',created_by:state.user.id};
   const {data,error}=await db.from('projects').insert(payload).select('id').single();if(error){notify('ثبت پروژه ناموفق: '+error.message,true);return;}
-  await createAudit('project.created','project',data.id,{name,priority:payload.priority});form.reset();$('projectForm').classList.add('hidden');await loadAll();return;
+  const auditError=await createAudit('project.created','project',data.id,{name,priority:payload.priority});form.reset();$('projectForm').classList.add('hidden');await loadAll();if(auditError)notify('پروژه ثبت شد، اما ثبت تاریخچه ناموفق بود: '+auditError.message,true);return;
  }
  if(form.id==='ideaCreate'){
   e.preventDefault();if(!await requireManager())return;
   const f=new FormData(form),payload={organization_id:ORG,title:String(f.get('title')).trim(),problem:String(f.get('problem')||''),proposed_solution:String(f.get('proposed_solution')||''),target_audience:String(f.get('target_audience')||''),source:'manual',status:'inbox',created_by:state.user.id};
   const {data,error}=await db.from('ideas').insert(payload).select('id').single();if(error){notify('ثبت ایده ناموفق: '+error.message,true);return;}
-  await createAudit('idea.created','idea',data.id,{title:payload.title});form.reset();$('ideaForm').classList.add('hidden');await loadAll();return;
+  const auditError=await createAudit('idea.created','idea',data.id,{title:payload.title});form.reset();$('ideaForm').classList.add('hidden');await loadAll();if(auditError)notify('ایده ثبت شد، اما ثبت تاریخچه ناموفق بود: '+auditError.message,true);return;
  }
  if(form.id==='missionCreate'){
   e.preventDefault();if(!await requireManager())return;
@@ -243,7 +242,7 @@ document.addEventListener('submit',async e=>{
   const due=String(f.get('due_at')||'');
   const payload={organization_id:ORG,title:String(f.get('title')).trim(),objective:String(f.get('objective')).trim(),scope:String(f.get('scope')||''),project_id:String(f.get('project_id')||'')||null,idea_id:String(f.get('idea_id')||'')||null,acceptance_criteria:criteria,deliverables,risk_level:String(f.get('risk_level')),permission_level:String(f.get('permission_level')),status:'draft',created_by:state.user.id,stop_conditions:stops,due_at:due?new Date(due).toISOString():null};
   const {data,error}=await db.from('missions').insert(payload).select('id').single();if(error){notify('ثبت مأموریت ناموفق: '+error.message,true);return;}
-  await createAudit('mission.created','mission',data.id,{title:payload.title,risk_level:payload.risk_level,permission_level:payload.permission_level});form.reset();$('missionForm').classList.add('hidden');await loadAll();return;
+  const auditError=await createAudit('mission.created','mission',data.id,{title:payload.title,risk_level:payload.risk_level,permission_level:payload.permission_level});form.reset();$('missionForm').classList.add('hidden');await loadAll();if(auditError)notify('مأموریت ثبت شد، اما ثبت تاریخچه ناموفق بود: '+auditError.message,true);return;
  }
  if(form.dataset.form==='idea-review'){
   e.preventDefault();if(!await requireManager())return;
