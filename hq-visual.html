@@ -63,6 +63,7 @@ const floors=[
 const floorGroups=[];
 const glassMeshes=[];
 const pickables=[];
+const cutPanels=[];
 const floorMat=mat('#3b4840',.5,.28);
 for(const f of floors){
  const g=new THREE.Group();g.userData.floor=f.id;root.add(g);
@@ -77,7 +78,7 @@ for(const f of floors){
  // partition ribs
  for(let z=-5.4;z<=5.4;z+=3.6)box(g,-7.9,f.y+.8,z,.08,1.3,2.1,glass,false);
  // selected-floor luminous edge
- const edge=box(g,9.34,f.y+.15,0,.09,.13,13.5,warm,false);edge.userData.floor=f.id;pickables.push(edge);
+ const edge=box(g,9.34,f.y+.15,0,.09,.13,13.5,warm,false);edge.userData.floor=f.id;pickables.push(edge);g.userData.edge=edge;
  floorGroups.push(g);
 }
 // Structural core and vertical circulation
@@ -85,16 +86,13 @@ box(root,0,14.65,-.3,4.7,29.3,4.1,dark);
 box(root,0,14.65,-.3,4.35,29.0,3.8,mat('#293831',.48,.35));
 for(let y=1.2;y<29;y+=3.5){
  // facade curtain wall: north, east and west, leaving a deliberate cutaway to camera
- for(let x=-8.2;x<=8.2;x+=2.72){const p=box(root,x,y+1.55,6.83,2.48,2.8,.1,glass,false);glassMeshes.push(p);box(root,x,y+1.55,6.91,.045,2.85,.055,bronze,false)}
+ for(let x=-8.2;x<=8.2;x+=2.72){const p=box(root,x,y+1.55,6.83,2.48,2.8,.1,glass,false);glassMeshes.push(p);cutPanels.push(p);box(root,x,y+1.55,6.91,.045,2.85,.055,bronze,false)}
  for(let z=-5.5;z<=5.5;z+=2.75){glassMeshes.push(box(root,8.95,y+1.55,z,.1,2.8,2.48,glass,false));glassMeshes.push(box(root,-8.95,y+1.55,z,.1,2.8,2.48,glass,false))}
  // dark horizontal shadow gaps
  box(root,0,y+.04,0,18.9,.08,14.5,dark,false);
 }
 // Partial front-side glazing panels can be hidden for cutaway mode
-const cutPanels=[];
-for(let y=1.3;y<29;y+=3.5){
- for(let x=-8.2;x<=8.2;x+=2.72){const p=box(root,x,y+1.55,-6.83,2.48,2.8,.1,glass,false);cutPanels.push(p);box(root,x,y+1.55,-6.91,.045,2.85,.055,bronze,false)}
-}
+
 // Crown / executive sky lounge
 box(root,0,29.9,0,19.5,.55,15.2,dark);box(root,0,30.23,0,19,.1,14.8,bronze,false);
 box(root,0,31.0,0,13.4,1.35,9.2,glass,false);
@@ -127,16 +125,18 @@ for(let y=1.2;y<29;y+=3.5)for(let x=-8.4;x<=8.4;x+=2.72)box(root,x,y+1.55,6.99,.
 // floor picker
 const list=document.querySelector('#floorList');let active=8;let cutaway=true;
 list.innerHTML=floors.map(f=>'<button class="floor" data-floor="'+f.id+'"><span class="floor-no">0'+f.id+'</span><span><span class="floor-name">'+f.name+'</span><span class="floor-type">'+f.type+'</span></span><span class="floor-arrow">↙</span></button>').join('');
-function selectFloor(id){active=id;const f=floors.find(v=>v.id===id);document.querySelector('#floorTitle').textContent=f.name;document.querySelector('#floorDesc').textContent=f.desc;document.querySelectorAll('.floor').forEach(b=>b.classList.toggle('active',Number(b.dataset.floor)===id));floorGroups.forEach(g=>{const chosen=g.userData.floor===id;g.children.forEach(o=>{if(o.material===floorMat)o.material.color.set(chosen?'#9b8159':'#3b4840')})});controls.target.set(0,f.y,0);controls.update()}
+function selectFloor(id){active=id;const f=floors.find(v=>v.id===id);document.querySelector('#floorTitle').textContent=f.name;document.querySelector('#floorDesc').textContent=f.desc;document.querySelectorAll('.floor').forEach(b=>b.classList.toggle('active',Number(b.dataset.floor)===id));floorGroups.forEach(g=>{const chosen=g.userData.floor===id;const edge=g.userData.edge;if(edge){edge.material=chosen?mat('#f0d39a',.24,.42,'#d7aa62'):warm;edge.scale.z=chosen?1.08:1}});controls.target.set(0,f.y,0);controls.update()}
 list.addEventListener('click',e=>{const b=e.target.closest('[data-floor]');if(b)selectFloor(Number(b.dataset.floor))});
-const ray=new THREE.Raycaster(),pointer=new THREE.Vector2();
-renderer.domElement.addEventListener('pointerup',e=>{if(e.pointerType==='touch'&&e.target!==renderer.domElement)return;const r=renderer.domElement.getBoundingClientRect();pointer.x=(e.clientX-r.left)/r.width*2-1;pointer.y=-(e.clientY-r.top)/r.height*2+1;ray.setFromCamera(pointer,camera);const hit=ray.intersectObjects(pickables,true)[0];if(hit)selectFloor(hit.object.userData.floor)});
+const ray=new THREE.Raycaster(),pointer=new THREE.Vector2();let downX=0,downY=0;
+renderer.domElement.addEventListener('pointerdown',e=>{downX=e.clientX;downY=e.clientY});
+renderer.domElement.addEventListener('pointerup',e=>{if(Math.hypot(e.clientX-downX,e.clientY-downY)>7)return;const r=renderer.domElement.getBoundingClientRect();pointer.x=(e.clientX-r.left)/r.width*2-1;pointer.y=-(e.clientY-r.top)/r.height*2+1;ray.setFromCamera(pointer,camera);const hit=ray.intersectObjects(pickables,true)[0];if(hit)selectFloor(hit.object.userData.floor)});
 function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}
-new ResizeObserver(resize).observe(host);resize();
+if('ResizeObserver' in window)new ResizeObserver(resize).observe(host);else window.addEventListener('resize',resize);resize();
 document.querySelector('#reset').onclick=()=>{camera.position.copy(homePos);controls.target.set(0,13,0);controls.update()};
 document.querySelector('#zoomIn').onclick=()=>{camera.position.sub(controls.target).multiplyScalar(.88).add(controls.target);controls.update()};
 document.querySelector('#zoomOut').onclick=()=>{camera.position.sub(controls.target).multiplyScalar(1.12).add(controls.target);controls.update()};
 document.querySelector('#cutaway').onclick=e=>{cutaway=!cutaway;cutPanels.forEach(o=>o.visible=!cutaway);e.currentTarget.classList.toggle('active',cutaway)};
+cutPanels.forEach(o=>o.visible=!cutaway);
 function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)}animate();selectFloor(8);
 </script>
 </body></html>
