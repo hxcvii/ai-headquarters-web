@@ -23,10 +23,10 @@ main{max-width:1760px;margin:auto;padding:28px clamp(14px,3vw,48px) 36px}.headin
 <body>
 <header class="topbar"><div class="brand"><div class="monogram">HQ</div><div><strong>AI HEADQUARTERS</strong><small>INTELLIGENT ORGANIZATION · CENTRAL CAMPUS</small></div></div><div class="top-actions"><span class="live"><i></i> تجربه معماری تعاملی</span><a class="back" href="./index.html">مرکز فرماندهی ↗</a></div></header>
 <main>
-<section class="heading"><div><div class="eyebrow">ARCHITECTURAL EXPERIENCE / CONCEPT 04</div><h1>ستاد مرکزی سازمان هوشمند</h1><p>برج مرکزی · هشت طبقه تخصصی · نمای معماری برشی و قابل کاوش</p></div><div class="concept"><b>●</b> مدل مفهومی معماری · نسخه چهارم</div></section>
+<section class="heading"><div><div class="eyebrow">ARCHITECTURAL EXPERIENCE / CONCEPT 04</div><h1>ستاد مرکزی سازمان هوشمند</h1><p>برج مرکزی · هشت طبقه با چیدمان داخلی تخصصی · نمای معماری برشی</p></div><div class="concept"><b>●</b> مدل مفهومی معماری · نسخه چهارم</div></section>
 <div class="workspace">
 <section class="viewport"><div id="scene"></div><div class="scene-label"><small>HQ / TOWER 01</small><b>مرکز عملیات و راهبری سازمان</b></div><div class="scene-tools"><button id="reset" title="بازگشت به نمای اصلی">⌂</button><button id="zoomIn" title="بزرگ‌نمایی">＋</button><button id="zoomOut" title="کوچک‌نمایی">−</button><button id="cutaway" class="active" title="تغییر حالت نما">◫</button></div><div class="scene-foot"><small>چرخش: کشیدن · جابه‌جایی: دو انگشت · انتخاب طبقه: لمس مدل</small><span>08 FLOORS / HQ-01</span></div></section>
-<aside class="side"><div class="side-kicker">BUILDING DIRECTORY</div><h2>ساختار ساختمان</h2><p class="side-intro">برج مرکزی به هشت واحد تخصصی تقسیم شده است. هر طبقه را انتخاب کنید تا در مدل معماری برجسته شود و شرح مأموریت آن را ببینید.</p><div class="directory-head"><span>طبقات سازمان</span><b>۰۸ / ۰۸</b></div><div class="floor-list" id="floorList"></div><div class="separator"></div><div class="selected-card"><div class="selected-meta"><small>SELECTED DIVISION</small><span>● انتخاب‌شده در مدل</span></div><h3 id="floorTitle">مدیریت ارشد</h3><p id="floorDesc">مرکز تصمیم‌گیری، راهبری کل سازمان و نظارت بر عملکرد واحدهای تخصصی.</p></div><div class="unit-stats"><div class="stat"><b>08</b><span>طبقه تخصصی</span></div><div class="stat"><b>01</b><span>برج مرکزی</span></div><div class="stat"><b>360°</b><span>نمای آزاد</span></div></div><div class="side-note">این نسخه، تجربه بصری معماری و ساختار طبقات را ارائه می‌کند. اتصال فضاهای داخلی، کارکنان هوشمند و داده‌های زنده در فازهای بعدی انجام می‌شود.</div></aside>
+<aside class="side"><div class="side-kicker">BUILDING DIRECTORY</div><h2>ساختار ساختمان</h2><p class="side-intro">برج مرکزی به هشت واحد تخصصی تقسیم شده است. هر طبقه را انتخاب کنید تا در مدل معماری برجسته شود و شرح مأموریت آن را ببینید.</p><div class="directory-head"><span>طبقات سازمان</span><b>۰۸ / ۰۸</b></div><div class="floor-list" id="floorList"></div><div class="separator"></div><div class="selected-card"><div class="selected-meta"><small>SELECTED DIVISION</small><span>● انتخاب‌شده در مدل</span></div><h3 id="floorTitle">مدیریت ارشد</h3><p id="floorDesc">مرکز تصمیم‌گیری، راهبری کل سازمان و نظارت بر عملکرد واحدهای تخصصی.</p></div><div class="unit-stats"><div class="stat"><b>08</b><span>طبقه تخصصی</span></div><div class="stat"><b>01</b><span>برج مرکزی</span></div><div class="stat"><b>360°</b><span>نمای آزاد</span></div></div><div class="side-note">چیدمان داخلی هر طبقه بر اساس کارکرد همان واحد طراحی مفهومی شده است. این مدل هنوز به کارکنان هوشمند، مأموریت‌های واقعی یا داده زنده متصل نیست.</div></aside>
 </div>
 <div class="bottom-grid"><div class="info-tile"><div class="tile-icon">01</div><div><b>معماری یکپارچه و ماژولار</b><small>هسته مرکزی، هشت طبقه تخصصی و پوسته شیشه‌ای چندلایه</small></div></div><div class="info-tile"><div class="tile-icon">02</div><div><b>نمای برشی تعاملی</b><small>مشاهده ساختار داخلی و انتخاب مستقل هر طبقه</small></div></div><div class="info-tile"><div class="tile-icon">03</div><div><b>کنترل دوربین آزاد</b><small>چرخش، زوم و بازگشت به نمای معماری</small></div></div></div>
 </main>
@@ -69,14 +69,63 @@ for(const f of floors){
  const g=new THREE.Group();g.userData.floor=f.id;root.add(g);
  box(g,0,f.y,0,18.6,.24,14.2,bronze,false);
  const deck=box(g,0,f.y+.15,0,18.1,.12,13.8,slab,false);deck.userData.floor=f.id;pickables.push(deck);
- // interior work zones and core
- box(g,-4.8,f.y+.55,-2.8,4.0,.62,1.05,wood);
- box(g,3.8,f.y+.55,2.4,4.1,.62,1.0,wood);
- box(g,0,f.y+.9,-.15,4.4,1.45,3.6,dark);
- // desk clusters, small architectural furniture
- for(let x=-7.2;x<=6.5;x+=3.5){box(g,x,f.y+.42,-4.9,1.25,.12,.65,interior,false);box(g,x,f.y+.23,-4.9,.08,.42,.08,bronze,false)}
- // partition ribs
- for(let z=-5.4;z<=5.4;z+=3.6)box(g,-7.9,f.y+.8,z,.08,1.3,2.1,glass,false);
+ // Floor-specific architectural fit-out: furniture, lighting and functional zones
+ const fy=f.y;
+ const desk=(x,z,w=1.55)=>{box(g,x,fy+.66,z,w,.12,.72,wood);box(g,x,fy+.35,z,.08,.62,.08,bronze,false);box(g,x,fy+.35,z+w/2-.08,.08,.62,.08,bronze,false);box(g,x,fy+1.15,z-.12,.62,.38,.045,dark,false)};
+ const chair=(x,z)=>{cyl(g,x,fy+.48,z,.25,.12,dark,16);cyl(g,x,fy+.78,z,.055,.55,bronze,12);box(g,x,fy+.98,z-.2,.48,.48,.1,dark,false)};
+ const meeting=(x,z,w=3.4,d=1.5)=>{box(g,x,fy+.62,z,w,.16,d,wood);for(let dx of [-w*.32,w*.32])for(let dz of [-d*.3,d*.3])chair(x+dx,z+dz)};
+ const planter=(x,z)=>{cyl(g,x,fy+.38,z,.36,.55,mat('#414b43',.8),18);cyl(g,x,fy+.95,z,.055,.9,wood,10);for(let a=0;a<5;a++){const leaf=sphere(g,x+Math.cos(a*1.25)*.35,fy+1.28+Math.sin(a*2)*.12,z+Math.sin(a*1.25)*.35,.27,green);leaf.scale.set(.55,1.35,.55)}};
+ const partition=(x,z,w,h=2.25)=>{const p=box(g,x,fy+.22+h/2,z,w,h,.07,glass,false);p.material=glass};
+ const screen=(x,z,w=2.5)=>{box(g,x,fy+1.55,z,w,1.05,.08,dark,false);box(g,x,fy+1.56,z+.055,w-.12,.88,.025,mat('#283c39',.3,.25,'#4e8d7a'),false);};
+ // Shared lift lobby and circulation markers
+ box(g,0,fy+.62,-.15,4.15,.12,3.8,mat('#5b5549',.5,.28),false);
+ for(let x of [-1.25,1.25]){box(g,x,fy+1.22,-2.05,.85,1.15,.09,bronze,false);box(g,x,fy+1.22,-1.99,.64,.92,.035,dark,false)}
+ // Every department gets its own recognizable planning language
+ if(f.id===8){
+   meeting(g,-4.9,fy,3.6,1.65); // executive boardroom table
+   for(let x of [-6.5,-4.9,-3.3])for(let z of [-1.0,1.0])chair(g,x,z);
+   screen(g,-4.9,3.0,3.6);partition(g,-4.9,4.4,5.2);
+   // executive lounge
+   box(g,5.2,fy+.48,-3.8,3.5,.62,.9,wood);box(g,5.2,fy+.88,-4.12,3.5,.16,.16,interior,false);
+   box(g,5.2,fy+.48,-2.3,1.2,.15,1.0,wood);planter(g,7.3,1.7);planter(g,3.3,-5.1);
+ }else if(f.id===7){
+   meeting(g,-5.2,-4.2,3.2,1.4);screen(g,-5.2,-5.1,3.1);
+   // product strategy collaboration wall and prototype island
+   for(let x of [3.7,5.5,7.1])desk(g,x,-4.4,1.25);
+   box(g,5.3,fy+.55,1.6,4.4,.16,2.2,wood);for(let x of [3.9,5.3,6.7])box(g,x,fy+1.0,1.6,.65,.65,.08,mat('#42534b',.4,.3),false);
+   screen(g,5.3,3.4,4.2);planter(g,7.4,-5.1);
+ }else if(f.id===6){
+   // engineering bullpen: paired workstations and acoustic booths
+   for(let x of [-7,-4.8,4.5,6.8]){desk(g,x,-4.4,1.35);chair(g,x,-3.25);desk(g,x,4.5,1.35);chair(g,x,3.35)}
+   for(let x of [-6,-3.7,4.1,6.4])screen(g,x,-4.7,1.2);
+   partition(g,0,5.8,2.2);box(g,0,fy+.6,5.0,2.0,.12,1.1,wood);
+ }else if(f.id===5){
+   // secure infrastructure room: enclosed server racks, monitoring desk
+   for(let x of [-6.7,-5.0,-3.3,3.5,5.2,6.9]){box(g,x,fy+1.28,-4.3,.82,2.05,.82,mat('#202b2a',.32,.68));for(let j=0;j<4;j++){box(g,x,fy+.58+j*.42,-3.87,.55,.035,.025,warm,false);box(g,x+.24,fy+.58+j*.42,-3.84,.045,.045,.03,mat('#79a99a',.25,.3,'#4c9d84'),false)}}
+   partition(g,0,-4.2,2.4);for(let x of [-5.8,-3.8,3.8,5.8])desk(g,x,4.2,1.35);
+   screen(g,0,5.8,4.2);
+ }else if(f.id===4){
+   // research and analytics: central data review table and display wall
+   meeting(g,-5.2,3.6,3.6,1.6);screen(g,-5.2,5.6,4.0);
+   for(let x of [3.8,5.6,7.2]){desk(g,x,-4.3,1.25);chair(g,x,-3.2)}
+   screen(g,5.4,3.4,4.8);partition(g,5.4,5.0,5.2);
+ }else if(f.id===3){
+   // media studio: camera stage, cyc wall and edit desks
+   box(g,-5.0,fy+.12,1.4,5.2,.18,4.3,mat('#292e2c',.4,.15),false);
+   box(g,-5.0,fy+1.45,-.75,4.8,2.5,.14,mat('#424944',.82),false);
+   for(let x of [-6.4,-3.6]){cyl(g,x,fy+1.35,3.8,.22,.35,dark,16);box(g,x,fy+2.0,3.8,.13,1.0,.13,bronze,false);box(g,x,fy+2.48,3.8,.52,.36,.36,dark,false)}
+   for(let x of [3.8,5.5,7.1]){desk(g,x,-4.5,1.25);chair(g,x,-3.35);screen(g,x,-5.0,1.2)}
+   partition(g,5.2,0,2.1);planter(g,7.4,4.8);
+ }else if(f.id===2){
+   // finance and sales: individual work bays with a private review table
+   for(let x of [-7,-5,4.2,6.2]){desk(g,x,-4.4,1.35);chair(g,x,-3.25);desk(g,x,4.3,1.35);chair(g,x,3.2)}
+   meeting(g,5.2,0,2.6,1.2);screen(g,-5.2,5.8,3.5);planter(g,7.4,-5.2);
+ }else{
+   // quality assurance: test benches, inspection island and delivery review
+   for(let x of [-6.5,-4.3,4.3,6.5]){box(g,x,fy+.62,-4.2,1.7,.14,1.2,interior);box(g,x,fy+1.15,-4.2,.65,.82,.08,dark,false);chair(g,x, -2.7)}
+   box(g,-5.1,fy+.62,2.0,4.2,.16,2.5,wood);for(let x of [-6.2,-4.0])box(g,x,fy+1.2,2.0,.75,.9,.08,mat('#3c4d45',.4,.2),false);
+   meeting(g,5.2,3.0,3.0,1.3);screen(g,5.2,5.6,3.6);
+ }
  // selected-floor luminous edge
  const edge=box(g,9.34,f.y+.15,0,.09,.13,13.5,warm,false);edge.userData.floor=f.id;pickables.push(edge);g.userData.edge=edge;
  floorGroups.push(g);
@@ -125,7 +174,7 @@ for(let y=1.2;y<29;y+=3.5)for(let x=-8.4;x<=8.4;x+=2.72)box(root,x,y+1.55,6.99,.
 // floor picker
 const list=document.querySelector('#floorList');let active=8;let cutaway=true;
 list.innerHTML=floors.map(f=>'<button class="floor" data-floor="'+f.id+'"><span class="floor-no">0'+f.id+'</span><span><span class="floor-name">'+f.name+'</span><span class="floor-type">'+f.type+'</span></span><span class="floor-arrow">↙</span></button>').join('');
-function selectFloor(id){active=id;const f=floors.find(v=>v.id===id);document.querySelector('#floorTitle').textContent=f.name;document.querySelector('#floorDesc').textContent=f.desc;document.querySelectorAll('.floor').forEach(b=>b.classList.toggle('active',Number(b.dataset.floor)===id));floorGroups.forEach(g=>{const chosen=g.userData.floor===id;const edge=g.userData.edge;if(edge){edge.material=chosen?mat('#f0d39a',.24,.42,'#d7aa62'):warm;edge.scale.z=chosen?1.08:1}});controls.target.set(0,f.y,0);controls.update()}
+function selectFloor(id){active=id;const f=floors.find(v=>v.id===id);document.querySelector('#floorTitle').textContent=f.name;document.querySelector('#floorDesc').textContent=f.desc;document.querySelectorAll('.floor').forEach(b=>b.classList.toggle('active',Number(b.dataset.floor)===id));floorGroups.forEach(g=>{const chosen=g.userData.floor===id;const edge=g.userData.edge;if(edge){edge.material=chosen?mat('#f0d39a',.24,.42,'#d7aa62'):warm;edge.scale.z=chosen?1.08:1}});controls.target.set(0,f.y,0);const offset=new THREE.Vector3(19,8,22);camera.position.copy(controls.target).add(offset);controls.update()}
 list.addEventListener('click',e=>{const b=e.target.closest('[data-floor]');if(b)selectFloor(Number(b.dataset.floor))});
 const ray=new THREE.Raycaster(),pointer=new THREE.Vector2();let downX=0,downY=0;
 renderer.domElement.addEventListener('pointerdown',e=>{downX=e.clientX;downY=e.clientY});
