@@ -48,7 +48,7 @@
 <div id="appView" class="shell hidden">
  <header class="top">
   <div class="brand"><div class="mark">⌘</div><div><h1>AI HEADQUARTERS</h1><p>مرکز فرماندهی هوش مصنوعی · نسخه MVP</p></div></div>
-  <div class="topright"><span class="pill">● محیط آزمایشی</span><button class="btn ghost" id="refreshBtn">↻</button><button class="btn ghost" id="logoutBtn">خروج</button></div>
+  <div class="topright"><span class="pill">● حالت فقط‌خواندنی</span><button class="btn ghost" id="refreshBtn">↻</button><button class="btn ghost" id="logoutBtn">خروج</button></div>
  </header>
  <div class="layout">
   <nav class="nav" id="nav">
@@ -64,6 +64,7 @@
    <button data-page="integrations">⌘ <span>اتصال‌ها</span></button>
   </nav>
   <main class="main">
+   <div class="notice" id="safeModeNotice">حالت امن فعال است: این نسخه فقط داده‌ها را می‌خواند. ثبت، تغییر وضعیت، تخصیص و تبدیل اطلاعات تا اتصال دیتابیس توسعه و نصب RPCها مسدود است.</div>
    <section id="page-home">
     <div class="welcome"><div><h2 id="greeting">خوش آمدی، مدیرعامل</h2><p id="orgName">در حال دریافت اطلاعات سازمان…</p></div><span class="tag">LIVE DATA · DEMO ENV</span></div>
     <div class="grid">
@@ -113,6 +114,8 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 const SB_URL='https://mqsntdntffjxawayljyn.supabase.co';
 const SB_KEY='sb_publishable_a0FqkqCXo-dyfclFdwPaQg_5a-FD9lE';
 const ORG='225cbd32-6af1-4cd3-9b3f-9c0590748c22';
+// Safe default: writes remain blocked until a dedicated Supabase development branch is connected and its RPCs are installed.
+const WORKFLOW_WRITES_ENABLED=false;
 const db=createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 let state={user:null,org:null,role:'viewer',departments:[],projects:[],agents:[],ideas:[],missions:[],missionRuns:[],integrations:[],audit:[],page:'home'};
 const $=id=>document.getElementById(id);
@@ -202,7 +205,7 @@ async function loadAll(){
 }
 async function openApp(user){state.user=user;$('authView').classList.add('hidden');$('appView').classList.remove('hidden');$('greeting').textContent='خوش آمدی، مدیرعامل';await loadAll();}
 async function init(){const {data:{session}}=await db.auth.getSession();if(session?.user)await openApp(session.user);else{$('appView').classList.add('hidden');$('authView').classList.remove('hidden');}}
-async function requireManager(){if(!canManage()){notify('این عملیات فقط برای مالک، مدیر یا مدیر اجرایی سازمان مجاز است.',true);return false;}return true;}
+async function requireManager(){if(!WORKFLOW_WRITES_ENABLED){notify('حالت امن فقط‌خواندنی فعال است؛ برای جلوگیری از تغییر ناخواسته در دیتابیس اصلی، هیچ عملیات نوشتنی انجام نمی‌شود.',true);return false;}if(!canManage()){notify('این عملیات فقط برای مالک، مدیر یا مدیر اجرایی سازمان مجاز است.',true);return false;}return true;}
 async function rpc(name,args,success){if(!await requireManager())return;const {data,error}=await db.rpc(name,args);if(error){notify('عملیات انجام نشد: '+error.message+' · اگر تابع تازه اضافه شده، SQL همراه نسخه را هنوز اجرا نکرده‌ایم.',true);return false;}notify(success);await loadAll();return data;}
 async function createAudit(action,type,id,details){return await writeAudit(action,type,id,details);}
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('authError').textContent='';const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){$('authError').textContent='ورود ناموفق: '+error.message;return;}await openApp(data.user);});
