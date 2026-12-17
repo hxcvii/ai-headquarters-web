@@ -19,5 +19,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Test domain workflow state machine
+        run: node --test tests/*.test.mjs
       - name: Validate pages, scripts, links and safety gates
         run: node scripts/validate.mjs
