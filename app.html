@@ -168,7 +168,7 @@ function render(){
  $('mIdeas').textContent=state.ideas.length;
  $('mMissions').textContent=state.missions.filter(m=>!['closed','cancelled','accepted'].includes(m.status)).length;
  const active=state.projects.filter(p=>p.status==='active').length, cap=state.org?.default_project_capacity??0;
- const capNote=document.querySelector('#page-projects .notice');if(capNote)capNote.textContent='ظرفیت پروژه فعال: '+active+' از '+cap+'. پروژه‌های متوقف، در انتظار و تکمیل‌شده ظرفیت فعال را مصرف نمی‌کنند.';
+ const capNote=document.querySelector('#page-projects .notice');if(capNote)capNote.textContent='پروژه‌های فعال: '+active+' · سقف پایه سازمان: '+cap+'. محدودیت‌های اختصاصی سازمان، دپارتمان یا عامل نیز در دیتابیس اعمال می‌شوند.';
  renderCampus('homeCampus');renderCampus('campusGrid');renderSelects();
  $('homeProjects').innerHTML=state.projects.slice(0,4).map(p=>row(p.name,p.summary,p.status)).join('')||'<div class="empty">هنوز پروژه‌ای ثبت نشده است.</div>';
  $('homeMissions').innerHTML=state.missions.slice(0,4).map(m=>row(m.title,m.objective,m.status)).join('')||'<div class="empty">مأموریتی ثبت نشده است.</div>';
