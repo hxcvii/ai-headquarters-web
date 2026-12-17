@@ -61,6 +61,8 @@ if (index.includes('href="./hq-office.html"') && index.includes('href="./app.htm
 }
 
 const office = readFileSync(resolve(root, "hq-office.html"), "utf8");
+if (existsSync(resolve(root, "src/data/demo-organization.js")) && office.includes("./src/data/demo-organization.js")) pass("3D demo data is isolated in a dedicated provider module");
+else fail("Demo data isolation", "Expected hq-office.html to import src/data/demo-organization.js");
 if (/new\s+THREE\.WebGLRenderer/.test(office) && /id=["']scene["']/.test(office)) {
   pass("3D headquarters uses a real WebGL renderer");
 } else {
