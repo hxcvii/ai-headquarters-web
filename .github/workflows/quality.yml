@@ -8,10 +8,6 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: quality-check
-  cancel-in-progress: true
-
 jobs:
   validate:
     name: Static product checks
