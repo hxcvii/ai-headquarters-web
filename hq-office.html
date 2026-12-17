@@ -97,43 +97,8 @@
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/controls/OrbitControls.js';
+import { departments, employees, missionSamples, statusColors } from './src/data/demo-organization.js';
 
-const departments=[
- {id:'executive',name:'مدیریت ارشد',en:'Executive Office',icon:'♛',accent:'#d8b574',desc:'راهبری سازمان، تصمیم‌گیری و پایش عملکرد کلان.',room:'دفتر مدیرعامل'},
- {id:'strategy',name:'استراتژی و توسعه محصول',en:'Strategy & Product',icon:'⌖',accent:'#9b8cff',desc:'تحلیل فرصت‌ها، طراحی محصول و تدوین نقشه راه.',room:'اتاق استراتژی'},
- {id:'engineering',name:'مهندسی و توسعه نرم‌افزار',en:'Engineering & Development',icon:'⌘',accent:'#58a8ff',desc:'معماری نرم‌افزار، توسعه محصول و مهندسی سیستم.',room:'لابراتوار مهندسی'},
- {id:'security',name:'امنیت و زیرساخت',en:'Security & Infrastructure',icon:'⬡',accent:'#59c6b1',desc:'امنیت، زیرساخت، پایش سرویس‌ها و پایداری.',room:'مرکز زیرساخت'},
- {id:'research',name:'تحقیقات و تحلیل بازار',en:'Research & Intelligence',icon:'⌕',accent:'#c19aff',desc:'تحقیق بازار، تحلیل داده و کشف بینش‌های راهبردی.',room:'اتاق تحلیل بازار'},
- {id:'creative',name:'خلاقیت و رسانه',en:'Creative & Media Studio',icon:'✳',accent:'#ed9a76',desc:'طراحی، تولید محتوا، تدوین و روایت برند.',room:'استودیوی خلاقیت'},
- {id:'finance',name:'مالی و فروش',en:'Finance & Sales',icon:'◒',accent:'#7dc78f',desc:'مدیریت مالی، درآمد، فروش و توسعه بازار.',room:'اتاق مالی و فروش'},
- {id:'quality',name:'کنترل کیفیت و تحویل',en:'Quality & Delivery',icon:'◉',accent:'#e1c46e',desc:'آزمون، کنترل کیفیت، بازبینی و تحویل خروجی.',room:'آزمایشگاه کیفیت'}
-];
-const employeeSeeds=[
- ['آرمان رضایی','مدیر دفتر مدیرعامل','executive','آنلاین','حسین امیری','راهبری سازمان، تصمیم‌سازی'],
- ['نیلوفر کیانی','تحلیلگر ارشد استراتژی','strategy','در حال تحقیق','مدیر استراتژی','تحلیل بازار، طراحی محصول'],
- ['پارسا نادری','معمار نرم‌افزار','engineering','مشغول مأموریت','مدیر مهندسی','JavaScript، معماری، API'],
- ['رها موسوی','مهندس فرانت‌اند','engineering','آنلاین','مدیر مهندسی','Three.js، UI، عملکرد'],
- ['سامان فلاح','متخصص زیرساخت','security','در حال پایش','مدیر امنیت','DevOps، شبکه، مانیتورینگ'],
- ['هستی مرادی','پژوهشگر بازار','research','در حال تحقیق','مدیر تحقیقات','تحلیل رقبا، داده'],
- ['آوا شریفی','مدیر هنری','creative','در جلسه','مدیر خلاقیت','هویت بصری، طراحی'],
- ['مانی صادقی','تدوینگر رسانه','creative','مشغول مأموریت','مدیر خلاقیت','تدوین، موشن، صدا'],
- ['کیان احمدی','تحلیلگر مالی','finance','آنلاین','مدیر مالی','مدل‌سازی مالی، فروش'],
- ['ترانه حیدری','کارشناس توسعه فروش','finance','منتظر دستور','مدیر فروش','CRM، فروش، ارتباطات'],
- ['یاسین کریمی','مهندس تضمین کیفیت','quality','مشغول مأموریت','مدیر کیفیت','QA، تست، مستندسازی'],
- ['سارا محمدی','بازبین تحویل','quality','نیازمند بررسی مدیر','مدیر کیفیت','بازبینی، کنترل خروجی']
-];
-const statusColors={'آنلاین':'#55c79a','مشغول مأموریت':'#58a8ff','در جلسه':'#a88bff','در حال تحقیق':'#e0bd72','منتظر دستور':'#8c9aaf','نیازمند بررسی مدیر':'#e77e83','متوقف‌شده':'#68778b'};
-const employees=employeeSeeds.map((e,i)=>({id:'EMP-'+String(i+1).padStart(3,'0'),name:e[0],title:e[1],dept:e[2],status:e[3],manager:e[4],skills:e[5],avatar:e[0].slice(0,1),mission:['طراحی گزارش عملکرد واحد','تحلیل فرصت‌های محصول','بازبینی معماری نسخه جدید','بهینه‌سازی تجربه تعاملی','پایش سلامت زیرساخت','تحلیل رقبا و بازار','طراحی هویت محیط سازمان','تدوین محتوای معرفی','تحلیل درآمد و هزینه','طراحی فرایند فروش','تست مسیرهای اصلی','بازبینی کیفیت تحویل'][i],success:82+(i*3)%17,last:'امروز · ۰۸:۴۵'}));
-const missionSamples={
- executive:[['گزارش عملکرد هفتگی سازمان',76],['اولویت‌بندی برنامه فصل آینده',42]],
- strategy:[['تحلیل فرصت‌های بازار',68],['بازنگری نقشه راه محصول',31]],
- engineering:[['تکمیل معماری محیط سه‌بعدی',58],['بهینه‌سازی بارگذاری صحنه',24]],
- security:[['ممیزی دسترسی‌های سرویس',91],['پایش زیرساخت آزمایشی',73]],
- research:[['تحلیل رقبا و جایگاه بازار',62]],
- creative:[['طراحی هویت بصری محیط',81],['ساخت تیزر معرفی محصول',35]],
- finance:[['مدل درآمدی محصول',57],['تحلیل قیف فروش',44]],
- quality:[['آزمون مسیرهای تعاملی',49],['چک‌لیست تحویل نسخه',88]]
-};
 const $=id=>document.getElementById(id);
 const sceneHost=$('scene');
 let scene,camera,renderer,controls,root,raycaster,pointer,roomObjects=[],employeeObjects=[],selectedRoom='executive',selectedEmployee=null,insideRoom=false,raf=0,resizeObserver,goalCamera=null,goalTarget=null;
