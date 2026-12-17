@@ -1,0 +1,90 @@
+import { readFileSync, existsSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { spawnSync } from "node:child_process";
+
+const root = process.cwd();
+const htmlFiles = ["index.html", "app.html", "hq-office.html", "hq-visual.html", "office.html"];
+const failures = [];
+const checks = [];
+
+function pass(label) { checks.push(label); }
+function fail(label, detail = "") { failures.push({ label, detail }); }
+
+for (const file of htmlFiles) {
+  const fullPath = resolve(root, file);
+  if (!existsSync(fullPath)) {
+    fail("Required page exists", file);
+    continue;
+  }
+
+  const source = readFileSync(fullPath, "utf8");
+  pass(file + " exists");
+
+  const scripts = [...source.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)];
+  let inlineIndex = 0;
+  for (const match of scripts) {
+    const attrs = match[1] || "";
+    const code = match[2] || "";
+    if (/\bsrc\s*=/.test(attrs) || /\btype\s*=\s*["']application\/json["']/.test(attrs)) continue;
+    if (!code.trim()) continue;
+
+    inlineIndex += 1;
+    const isModule = /\btype\s*=\s*["']module["']/.test(attrs);
+    const args = isModule ? ["--check", "--input-type=module"] : ["--check"];
+    const result = spawnSync(process.execPath, args, { input: code, encoding: "utf8" });
+    if (result.status !== 0) {
+      fail(file + " inline script " + inlineIndex + " syntax", (result.stderr || result.stdout || "Node syntax check failed").trim());
+    } else {
+      pass(file + " inline script " + inlineIndex + " syntax");
+    }
+  }
+
+  const markup = source
+    .replace(/<script\b[\s\S]*?<\/script\s*>/gi, "")
+    .replace(/<style\b[\s\S]*?<\/style\s*>/gi, "");
+  const ids = [...markup.matchAll(/\bid\s*=\s*["']([^"']+)["']/gi)].map(m => m[1]);
+  const duplicates = ids.filter((id, i) => ids.indexOf(id) !== i);
+  if (duplicates.length) fail(file + " unique static IDs", [...new Set(duplicates)].join(", "));
+  else pass(file + " unique static IDs");
+
+  for (const match of markup.matchAll(/\bhref\s*=\s*["']\.\/([^"'?#]+)["']/gi)) {
+    const target = match[1];
+    if (!existsSync(join(root, target))) fail(file + " local link target", target);
+  }
+}
+
+const index = readFileSync(resolve(root, "index.html"), "utf8");
+if (index.includes('href="./hq-office.html"') && index.includes('href="./app.html"')) {
+  pass("Main entry links to 3D headquarters and operations console");
+} else {
+  fail("Main entry links", "Expected links to ./hq-office.html and ./app.html");
+}
+
+const office = readFileSync(resolve(root, "hq-office.html"), "utf8");
+if (/new\s+THREE\.WebGLRenderer/.test(office) && /id=["']scene["']/.test(office)) {
+  pass("3D headquarters uses a real WebGL renderer");
+} else {
+  fail("3D headquarters renderer", "Expected #scene and THREE.WebGLRenderer");
+}
+if (/DEMO|داده‌های نمایشی|نمایشی/.test(office)) pass("3D sample content is visibly identified");
+else fail("3D sample-data disclosure", "A visible DEMO/sample-data disclosure is required");
+if (/supabase|createClient\s*\(/i.test(office)) fail("3D demo remains backend-isolated", "Unexpected Supabase/client integration found");
+else pass("3D demo remains backend-isolated");
+
+const app = readFileSync(resolve(root, "app.html"), "utf8");
+if (/const\s+WORKFLOW_WRITES_ENABLED\s*=\s*false\s*;/.test(app) && /async\s+function\s+requireManager\s*\(/.test(app)) {
+  pass("Operational write gate remains disabled by default");
+} else {
+  fail("Operational write gate", "Expected WORKFLOW_WRITES_ENABLED=false and requireManager()");
+}
+if ((app.match(/\.eq\(['"]organization_id['"],\s*ORG\)/g) || []).length >= 5) {
+  pass("Operational list queries include organization scope");
+} else {
+  fail("Operational organization scope", "Expected organization_id filters in core list queries");
+}
+
+console.log("AI Headquarters validation: " + checks.length + " passed, " + failures.length + " failed");
+for (const item of checks) console.log("PASS  " + item);
+for (const item of failures) console.error("FAIL  " + item.label + (item.detail ? " — " + item.detail : ""));
+
+if (failures.length) process.exitCode = 1;
