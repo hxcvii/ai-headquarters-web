@@ -18,6 +18,17 @@ main{max-width:1760px;margin:auto;padding:28px clamp(14px,3vw,48px) 36px}.headin
 .bottom-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px;margin-top:13px}.info-tile{border:1px solid #303b33;background:#151c17;border-radius:8px;padding:13px 15px;display:flex;gap:12px;align-items:center}.tile-icon{width:32px;height:32px;border:1px solid #766344;color:var(--gold2);display:grid;place-items:center;font:13px Georgia;flex:none}.info-tile b{font-size:10px;font-weight:500;display:block}.info-tile small{font-size:8px;color:var(--muted);display:block;margin-top:3px}
 @media(max-width:1050px){.workspace{grid-template-columns:1fr}.viewport{height:65vh;min-height:520px}.side{min-height:0}.floor-list{grid-template-columns:repeat(2,minmax(0,1fr))}.unit-stats{margin-top:0}.bottom-grid{grid-template-columns:1fr 1fr}.bottom-grid .info-tile:first-child{grid-column:1/-1}}
 @media(max-width:620px){.topbar{height:59px;padding:0 13px}.brand{gap:9px}.monogram{width:33px;height:33px}.brand strong{font-size:10px}.brand small{display:none}.live{display:none}.back{font-size:9px;padding:7px 9px}main{padding:18px 11px 24px}.heading{align-items:flex-start;flex-direction:column;gap:10px;margin-bottom:12px}.heading h1{font-size:22px}.concept{font-size:9px;padding:7px 10px}.viewport{height:56vh;min-height:410px;border-radius:9px}.scene-label{top:12px;right:12px}.scene-tools{top:9px;left:9px}.scene-tools button{height:32px;min-width:33px}.scene-foot{bottom:11px;right:12px;left:12px}.scene-foot small{font-size:8px}.side{padding:14px}.floor-list{gap:4px}.floor{padding:7px 6px;grid-template-columns:24px minmax(0,1fr) 11px;gap:5px}.floor-name{font-size:9px}.floor-type{font-size:7px}.bottom-grid{grid-template-columns:1fr}.bottom-grid .info-tile:first-child{grid-column:auto}.info-tile{padding:11px}}
+
+.walk-panel{margin-top:12px;border:1px solid #435247;background:#111914;border-radius:8px;padding:11px}
+.walk-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.walk-head b{font-size:10px;font-weight:500;color:#e5dfd1}.walk-head span{font:8px Georgia;color:var(--gold);letter-spacing:1px}
+.room-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.room-btn{border:1px solid #ffffff18;background:#ffffff06;color:#d9dfd8;border-radius:5px;padding:7px 8px;text-align:right;font-size:9px;min-height:34px}
+.room-btn.active{border-color:#b89a6b;background:#3b3528;color:#f0d7aa}
+.walk-controls{display:flex;gap:5px;margin-top:8px;align-items:center}.walk-controls button{border:1px solid #ffffff20;background:#202a23;color:#dce4dc;border-radius:5px;padding:6px 9px;font-size:8px}
+.walk-hint{font-size:8px;color:#85948a;line-height:1.9;margin-top:7px}
+.walk-mode{position:absolute;right:17px;bottom:57px;z-index:3;border:1px solid #b69a6b;background:#171e19e8;color:#ead6b2;padding:8px 12px;border-radius:6px;font-size:9px;backdrop-filter:blur(12px);display:none}.walk-mode.visible{display:block}
+@media(max-width:620px){.walk-panel{padding:9px}.room-btn{font-size:8px;padding:6px}.walk-mode{right:10px;bottom:49px;font-size:8px}}
 </style>
 </head>
 <body>
@@ -25,8 +36,8 @@ main{max-width:1760px;margin:auto;padding:28px clamp(14px,3vw,48px) 36px}.headin
 <main>
 <section class="heading"><div><div class="eyebrow">ARCHITECTURAL EXPERIENCE / CONCEPT 04</div><h1>ستاد مرکزی سازمان هوشمند</h1><p>برج مرکزی · هشت طبقه با چیدمان داخلی تخصصی · نمای معماری برشی</p></div><div class="concept"><b>●</b> مدل مفهومی معماری · نسخه چهارم</div></section>
 <div class="workspace">
-<section class="viewport"><div id="scene"></div><div class="scene-label"><small>HQ / TOWER 01</small><b>مرکز عملیات و راهبری سازمان</b></div><div class="scene-tools"><button id="reset" title="بازگشت به نمای اصلی">⌂</button><button id="zoomIn" title="بزرگ‌نمایی">＋</button><button id="zoomOut" title="کوچک‌نمایی">−</button><button id="cutaway" class="active" title="تغییر حالت نما">◫</button></div><div class="scene-foot"><small>چرخش: کشیدن · جابه‌جایی: دو انگشت · انتخاب طبقه: لمس مدل</small><span>08 FLOORS / HQ-01</span></div></section>
-<aside class="side"><div class="side-kicker">BUILDING DIRECTORY</div><h2>ساختار ساختمان</h2><p class="side-intro">برج مرکزی به هشت واحد تخصصی تقسیم شده است. هر طبقه را انتخاب کنید تا در مدل معماری برجسته شود و شرح مأموریت آن را ببینید.</p><div class="directory-head"><span>طبقات سازمان</span><b>۰۸ / ۰۸</b></div><div class="floor-list" id="floorList"></div><div class="separator"></div><div class="selected-card"><div class="selected-meta"><small>SELECTED DIVISION</small><span>● انتخاب‌شده در مدل</span></div><h3 id="floorTitle">مدیریت ارشد</h3><p id="floorDesc">مرکز تصمیم‌گیری، راهبری کل سازمان و نظارت بر عملکرد واحدهای تخصصی.</p><div class="space-tags" id="floorSpaces"></div></div><div class="unit-stats"><div class="stat"><b>08</b><span>طبقه تخصصی</span></div><div class="stat"><b>01</b><span>برج مرکزی</span></div><div class="stat"><b>360°</b><span>نمای آزاد</span></div></div><div class="side-note">چیدمان داخلی هر طبقه بر اساس کارکرد همان واحد طراحی مفهومی شده است. این مدل هنوز به کارکنان هوشمند، مأموریت‌های واقعی یا داده زنده متصل نیست.</div></aside>
+<section class="viewport"><div id="scene"></div><div class="scene-label"><small>HQ / TOWER 01</small><b>مرکز عملیات و راهبری سازمان</b></div><div class="scene-tools"><button id="reset" title="بازگشت به نمای اصلی">⌂</button><button id="zoomIn" title="بزرگ‌نمایی">＋</button><button id="zoomOut" title="کوچک‌نمایی">−</button><button id="cutaway" class="active" title="تغییر حالت نما">◫</button><button id="walkthrough" title="ورود به فضای داخلی">↳</button></div><div class="walk-mode" id="walkModeLabel"></div><div class="scene-foot"><small>چرخش: کشیدن · جابه‌جایی: دو انگشت · انتخاب طبقه: لمس مدل</small><span>08 FLOORS / HQ-01</span></div></section>
+<aside class="side"><div class="side-kicker">BUILDING DIRECTORY</div><h2>ساختار ساختمان</h2><p class="side-intro">برج مرکزی به هشت واحد تخصصی تقسیم شده است. هر طبقه را انتخاب کنید تا در مدل معماری برجسته شود و شرح مأموریت آن را ببینید.</p><div class="directory-head"><span>طبقات سازمان</span><b>۰۸ / ۰۸</b></div><div class="floor-list" id="floorList"></div><div class="separator"></div><div class="selected-card"><div class="selected-meta"><small>SELECTED DIVISION</small><span>● انتخاب‌شده در مدل</span></div><h3 id="floorTitle">مدیریت ارشد</h3><p id="floorDesc">مرکز تصمیم‌گیری، راهبری کل سازمان و نظارت بر عملکرد واحدهای تخصصی.</p><div class="space-tags" id="floorSpaces"></div></div><div class="walk-panel"><div class="walk-head"><b>پیمایش فضای داخلی</b><span id="walkStatus">EXTERIOR VIEW</span></div><div class="room-list" id="roomList"></div><div class="walk-controls"><button id="prevRoom">فضای قبلی</button><button id="nextRoom">فضای بعدی</button><button id="exitWalk">بازگشت به برج</button></div><div class="walk-hint">برای حرکت آزاد از کلیدهای W A S D استفاده کنید؛ با ماوس یا لمس، زاویه دید را تغییر دهید.</div></div><div class="unit-stats"><div class="stat"><b>08</b><span>طبقه تخصصی</span></div><div class="stat"><b>01</b><span>برج مرکزی</span></div><div class="stat"><b>360°</b><span>نمای آزاد</span></div></div><div class="side-note">چیدمان داخلی هر طبقه بر اساس کارکرد همان واحد طراحی مفهومی شده است. این مدل هنوز به کارکنان هوشمند، مأموریت‌های واقعی یا داده زنده متصل نیست.</div></aside>
 </div>
 <div class="bottom-grid"><div class="info-tile"><div class="tile-icon">01</div><div><b>معماری یکپارچه و ماژولار</b><small>هسته مرکزی، هشت طبقه تخصصی و پوسته شیشه‌ای چندلایه</small></div></div><div class="info-tile"><div class="tile-icon">02</div><div><b>نمای برشی تعاملی</b><small>مشاهده ساختار داخلی و انتخاب مستقل هر طبقه</small></div></div><div class="info-tile"><div class="tile-icon">03</div><div><b>کنترل دوربین آزاد</b><small>چرخش، زوم و بازگشت به نمای معماری</small></div></div></div>
 </main>
@@ -70,7 +81,21 @@ const floorSpaces={
 2:["میزهای فروش","دفتر مالی","اتاق بررسی"],
 1:["آزمایشگاه کنترل","میز بازرسی","اتاق تحویل"]
 };
+
 const floorGroups=[];
+const roomCatalog={
+8:[["اتاق هیئت‌مدیره",-4.9,-.2],["سالن تصمیم‌گیری",0,3.0],["لانژ اجرایی",5.2,-3.0]],
+7:[["استودیوی طراحی محصول",5.3,1.6],["فضای هم‌اندیشی",-5.2,-4.2],["دیوار برنامه‌ریزی",5.3,3.4]],
+6:[["تیم مهندسی غرب",-5.5,-4.4],["فضای تمرکز",0,5.0],["تیم مهندسی شرق",5.5,4.5]],
+5:[["مرکز پایش",0,5.8],["اتاق سرور غرب",-5.0,-4.3],["اتاق سرور شرق",5.2,-4.3]],
+4:[["اتاق تحلیل",-5.2,3.6],["آزمایشگاه تحقیق",5.4,3.4],["ایستگاه داده",5.6,-4.3]],
+3:[["صحنه ضبط",-5.0,1.4],["اتاق تدوین",5.5,-4.5],["اتاق تولید محتوا",5.2,0]],
+2:[["دفتر فروش",-6.0,-4.4],["دفتر مالی",6.0,4.3],["اتاق بررسی",5.2,0]],
+1:[["آزمایشگاه کنترل",-5.5,-4.2],["میز بازرسی",-5.1,2.0],["اتاق تحویل",5.2,3.0]]
+};
+let walkMode=false,roomIndex=0,walkFloor=8;
+let cameraGoal=null,targetGoal=null;
+
 const glassMeshes=[];
 const pickables=[];
 const cutPanels=[];
@@ -184,11 +209,21 @@ for(let y=1.2;y<29;y+=3.5)for(let x=-8.4;x<=8.4;x+=2.72)box(root,x,y+1.55,6.99,.
 // floor picker
 const list=document.querySelector('#floorList');let active=8;let cutaway=true;
 list.innerHTML=floors.map(f=>'<button class="floor" data-floor="'+f.id+'"><span class="floor-no">0'+f.id+'</span><span><span class="floor-name">'+f.name+'</span><span class="floor-type">'+f.type+'</span></span><span class="floor-arrow">↙</span></button>').join('');
-function selectFloor(id){active=id;const f=floors.find(v=>v.id===id);document.querySelector('#floorTitle').textContent=f.name;document.querySelector('#floorDesc').textContent=f.desc;document.querySelector('#floorSpaces').innerHTML=floorSpaces[id].map(v=>'<span>'+v+'</span>').join('');document.querySelectorAll('.floor').forEach(b=>b.classList.toggle('active',Number(b.dataset.floor)===id));floorGroups.forEach(g=>{const chosen=g.userData.floor===id;const edge=g.userData.edge;if(edge){edge.material=chosen?mat('#f0d39a',.24,.42,'#d7aa62'):warm;edge.scale.z=chosen?1.08:1}});controls.target.set(0,f.y,0);const offset=new THREE.Vector3(19,8,22);camera.position.copy(controls.target).add(offset);controls.update()}
+function selectFloor(id){active=id;if(walkMode){walkFloor=id;roomIndex=0;renderRooms();enterRoom(0)}const f=floors.find(v=>v.id===id);document.querySelector('#floorTitle').textContent=f.name;document.querySelector('#floorDesc').textContent=f.desc;document.querySelector('#floorSpaces').innerHTML=floorSpaces[id].map(v=>'<span>'+v+'</span>').join('');renderRooms();document.querySelectorAll('.floor').forEach(b=>b.classList.toggle('active',Number(b.dataset.floor)===id));floorGroups.forEach(g=>{const chosen=g.userData.floor===id;const edge=g.userData.edge;if(edge){edge.material=chosen?mat('#f0d39a',.24,.42,'#d7aa62'):warm;edge.scale.z=chosen?1.08:1}});controls.target.set(0,f.y,0);const offset=new THREE.Vector3(19,8,22);camera.position.copy(controls.target).add(offset);controls.update()}
 list.addEventListener('click',e=>{const b=e.target.closest('[data-floor]');if(b)selectFloor(Number(b.dataset.floor))});
 const ray=new THREE.Raycaster(),pointer=new THREE.Vector2();let downX=0,downY=0;
 renderer.domElement.addEventListener('pointerdown',e=>{downX=e.clientX;downY=e.clientY});
 renderer.domElement.addEventListener('pointerup',e=>{if(Math.hypot(e.clientX-downX,e.clientY-downY)>7)return;const r=renderer.domElement.getBoundingClientRect();pointer.x=(e.clientX-r.left)/r.width*2-1;pointer.y=-(e.clientY-r.top)/r.height*2+1;ray.setFromCamera(pointer,camera);const hit=ray.intersectObjects(pickables,true)[0];if(hit)selectFloor(hit.object.userData.floor)});
+
+function renderRooms(){const rooms=roomCatalog[active]||[];document.querySelector('#roomList').innerHTML=rooms.map((r,i)=>'<button class="room-btn '+(walkMode&&i===roomIndex?'active':'')+'" data-room="'+i+'">'+r[0]+'</button>').join('');document.querySelector('#walkStatus').textContent=walkMode?'INTERIOR / FLOOR 0'+walkFloor:'EXTERIOR VIEW';}
+function enterRoom(index){const rooms=roomCatalog[walkFloor]||[];if(!rooms.length)return;roomIndex=(index+rooms.length)%rooms.length;const r=rooms[roomIndex],f=floors.find(v=>v.id===walkFloor);walkMode=true;controls.minDistance=1.6;controls.maxDistance=12;controls.enablePan=true;controls.maxPolarAngle=Math.PI*.88;const y=f.y+1.85;targetGoal=new THREE.Vector3(r[1],y,r[2]);cameraGoal=new THREE.Vector3(r[1]+3.6,y+1.1,r[2]+4.2);document.querySelector('#walkthrough').classList.add('active');document.querySelector('#walkModeLabel').classList.add('visible');document.querySelector('#walkModeLabel').textContent='فضای داخلی · '+r[0];renderRooms();}
+function exitWalk(){walkMode=false;cameraGoal=homePos.clone();targetGoal=new THREE.Vector3(0,13,0);controls.minDistance=18;controls.maxDistance=83;controls.maxPolarAngle=Math.PI*.48;document.querySelector('#walkthrough').classList.remove('active');document.querySelector('#walkModeLabel').classList.remove('visible');renderRooms();}
+document.querySelector('#roomList').addEventListener('click',e=>{const b=e.target.closest('[data-room]');if(b){walkFloor=active;enterRoom(Number(b.dataset.room));}});
+document.querySelector('#walkthrough').onclick=()=>{walkFloor=active;enterRoom(0);};
+document.querySelector('#prevRoom').onclick=()=>enterRoom(roomIndex-1);
+document.querySelector('#nextRoom').onclick=()=>enterRoom(roomIndex+1);
+document.querySelector('#exitWalk').onclick=exitWalk;
+window.addEventListener('keydown',e=>{if(!walkMode||!['w','a','s','d','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key.toLowerCase()))return;e.preventDefault();const step=1.05,forward=new THREE.Vector3();camera.getWorldDirection(forward);forward.y=0;forward.normalize();const right=new THREE.Vector3().crossVectors(forward,new THREE.Vector3(0,1,0)).normalize();const k=e.key.toLowerCase();const move=new THREE.Vector3();if(k==='w'||k==='arrowup')move.add(forward);if(k==='s'||k==='arrowdown')move.sub(forward);if(k==='d'||k==='arrowright')move.add(right);if(k==='a'||k==='arrowleft')move.sub(right);if(move.lengthSq()){move.normalize().multiplyScalar(step);const next=camera.position.clone().add(move);const f=floors.find(v=>v.id===walkFloor);next.x=THREE.MathUtils.clamp(next.x,-8.1,8.1);next.z=THREE.MathUtils.clamp(next.z,-5.7,5.7);next.y=f.y+2.7;camera.position.copy(next);controls.target.add(move);}});
 function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}
 if('ResizeObserver' in window)new ResizeObserver(resize).observe(host);else window.addEventListener('resize',resize);resize();
 document.querySelector('#reset').onclick=()=>{camera.position.copy(homePos);controls.target.set(0,13,0);controls.update()};
@@ -196,6 +231,6 @@ document.querySelector('#zoomIn').onclick=()=>{camera.position.sub(controls.targ
 document.querySelector('#zoomOut').onclick=()=>{camera.position.sub(controls.target).multiplyScalar(1.12).add(controls.target);controls.update()};
 document.querySelector('#cutaway').onclick=e=>{cutaway=!cutaway;cutPanels.forEach(o=>o.visible=!cutaway);e.currentTarget.classList.toggle('active',cutaway)};
 cutPanels.forEach(o=>o.visible=!cutaway);
-function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)}animate();selectFloor(8);
+function animate(){requestAnimationFrame(animate);if(cameraGoal&&targetGoal){camera.position.lerp(cameraGoal,.075);controls.target.lerp(targetGoal,.075);if(camera.position.distanceTo(cameraGoal)<.035&&controls.target.distanceTo(targetGoal)<.035){camera.position.copy(cameraGoal);controls.target.copy(targetGoal);cameraGoal=null;targetGoal=null;}}controls.update();renderer.render(scene,camera)}animate();selectFloor(8);
 </script>
 </body></html>
