@@ -184,7 +184,8 @@ begin
 
   if p_next_status = 'active' then
     select o.default_project_capacity into v_capacity
-      from public.organizations as o where o.id = v_org;
+      from public.organizations as o where o.id = v_org
+      for update;
     select pg_catalog.count(*)::integer into v_active_count
       from public.projects as p
      where p.organization_id = v_org and p.status = 'active' and p.id <> p_project_id;
@@ -245,7 +246,8 @@ begin
   select a.status, a.max_active_missions
     into v_agent_status, v_limit
     from public.agents as a
-   where a.id = p_agent_id and a.organization_id = v_org;
+   where a.id = p_agent_id and a.organization_id = v_org
+   for update;
 
   if not found then
     raise exception 'agent_not_found_in_organization' using errcode = '23503';
@@ -295,7 +297,10 @@ begin
   if auth.uid() is null then
     raise exception 'authentication_required' using errcode = '42501';
   end if;
-  if p_next_status not in ('draft','ready','assigned','review','accepted','closed','blocked','changes_requested','cancelled','failed','running') then
+  if p_next_status in ('running','review','failed') then
+    raise exception 'execution_states_are_worker_managed' using errcode = '42501';
+  end if;
+  if p_next_status not in ('draft','ready','assigned','accepted','closed','blocked','changes_requested','cancelled') then
     raise exception 'invalid_mission_status' using errcode = '22023';
   end if;
 
@@ -319,11 +324,6 @@ begin
     (v_current = 'accepted' and p_next_status = 'closed')
   ) then
     raise exception 'invalid_mission_transition: % -> %', v_current, p_next_status using errcode = '22023';
-  end if;
-
-  -- Client-side transitions may never start or simulate execution.
-  if p_next_status in ('running','review','failed') then
-    raise exception 'execution_states_are_worker_managed' using errcode = '42501';
   end if;
 
   update public.missions set status = p_next_status where id = p_mission_id;
