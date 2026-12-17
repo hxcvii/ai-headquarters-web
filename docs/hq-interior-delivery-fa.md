@@ -24,7 +24,7 @@
 ## فایل و شاخه
 - صفحه: `hq-visual.html`
 - شاخه: `feature/hq-visual-experience-v1`
-- آخرین commit: `8c8688354336092d46775c4ee03306ea2d42e6e3`
+- تاریخچه تغییرات و SHAهای معتبر: در صفحه Commits همین شاخه در GitHub قابل مشاهده است.
 
 ## بررسی‌های ایستا
 - ساختار HTML و import ماژول Three.js: موجود.
