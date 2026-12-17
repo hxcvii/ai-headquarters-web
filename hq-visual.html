@@ -94,7 +94,7 @@ for(const f of floors){
  if(f.id===8){
    meeting(-4.9,-.2,3.6,1.65); // executive boardroom table
    for(let x of [-6.5,-4.9,-3.3])for(let z of [-1.0,1.0])chair(x,z);
-   screen(-4.9,3.0,3.6);partition(g,-4.9,4.4,5.2);
+   screen(-4.9,3.0,3.6);partition(-4.9,4.4,5.2);
    // executive lounge
    box(g,5.2,fy+.48,-3.8,3.5,.62,.9,wood);box(g,5.2,fy+.88,-4.12,3.5,.16,.16,interior,false);
    box(g,5.2,fy+.48,-2.3,1.2,.15,1.0,wood);planter(7.3,1.7);planter(3.3,-5.1);
@@ -108,24 +108,24 @@ for(const f of floors){
    // engineering bullpen: paired workstations and acoustic booths
    for(let x of [-7,-4.8,4.5,6.8]){desk(x,-4.4,1.35);chair(x,-3.25);desk(x,4.5,1.35);chair(x,3.35)}
    for(let x of [-6,-3.7,4.1,6.4])screen(x,-4.7,1.2);
-   partition(g,0,5.8,2.2);box(g,0,fy+.6,5.0,2.0,.12,1.1,wood);
+   partition(0,5.8,2.2);box(g,0,fy+.6,5.0,2.0,.12,1.1,wood);
  }else if(f.id===5){
    // secure infrastructure room: enclosed server racks, monitoring desk
    for(let x of [-6.7,-5.0,-3.3,3.5,5.2,6.9]){box(g,x,fy+1.28,-4.3,.82,2.05,.82,mat('#202b2a',.32,.68));for(let j=0;j<4;j++){box(g,x,fy+.58+j*.42,-3.87,.55,.035,.025,warm,false);box(g,x+.24,fy+.58+j*.42,-3.84,.045,.045,.03,mat('#79a99a',.25,.3,'#4c9d84'),false)}}
-   partition(g,0,-4.2,2.4);for(let x of [-5.8,-3.8,3.8,5.8])desk(x,4.2,1.35);
+   partition(0,-4.2,2.4);for(let x of [-5.8,-3.8,3.8,5.8])desk(x,4.2,1.35);
    screen(0,5.8,4.2);
  }else if(f.id===4){
    // research and analytics: central data review table and display wall
    meeting(-5.2,3.6,3.6,1.6);screen(-5.2,5.6,4.0);
    for(let x of [3.8,5.6,7.2]){desk(x,-4.3,1.25);chair(x,-3.2)}
-   screen(5.4,3.4,4.8);partition(g,5.4,5.0,5.2);
+   screen(5.4,3.4,4.8);partition(5.4,5.0,5.2);
  }else if(f.id===3){
    // media studio: camera stage, cyc wall and edit desks
    box(g,-5.0,fy+.12,1.4,5.2,.18,4.3,mat('#292e2c',.4,.15),false);
    box(g,-5.0,fy+1.45,-.75,4.8,2.5,.14,mat('#424944',.82),false);
    for(let x of [-6.4,-3.6]){cyl(g,x,fy+1.35,3.8,.22,.35,dark,16);box(g,x,fy+2.0,3.8,.13,1.0,.13,bronze,false);box(g,x,fy+2.48,3.8,.52,.36,.36,dark,false)}
    for(let x of [3.8,5.5,7.1]){desk(x,-4.5,1.25);chair(x,-3.35);screen(x,-5.0,1.2)}
-   partition(g,5.2,0,2.1);planter(7.4,4.8);
+   partition(5.2,0,2.1);planter(7.4,4.8);
  }else if(f.id===2){
    // finance and sales: individual work bays with a private review table
    for(let x of [-7,-5,4.2,6.2]){desk(x,-4.4,1.35);chair(x,-3.25);desk(x,4.3,1.35);chair(x,3.2)}
