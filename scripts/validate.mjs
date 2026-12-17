@@ -72,6 +72,8 @@ if (/supabase|createClient\s*\(/i.test(office)) fail("3D demo remains backend-is
 else pass("3D demo remains backend-isolated");
 
 const app = readFileSync(resolve(root, "app.html"), "utf8");
+if (office.includes('href="./app.html"') && app.includes('href="./hq-office.html"')) pass("3D headquarters and operations console have reciprocal navigation");
+else fail("Cross-navigation", "Expected reciprocal links between hq-office.html and app.html");
 if (/const\s+WORKFLOW_WRITES_ENABLED\s*=\s*false\s*;/.test(app) && /async\s+function\s+requireManager\s*\(/.test(app)) {
   pass("Operational write gate remains disabled by default");
 } else {
