@@ -152,8 +152,6 @@ as $function$
 declare
   v_org uuid;
   v_current text;
-  v_capacity integer;
-  v_active_count integer;
 begin
   if auth.uid() is null then
     raise exception 'authentication_required' using errcode = '42501';
@@ -182,17 +180,8 @@ begin
     raise exception 'invalid_project_transition: % -> %', v_current, p_next_status using errcode = '22023';
   end if;
 
-  if p_next_status = 'active' then
-    perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(v_org::text, 0));
-    select o.default_project_capacity into v_capacity
-      from public.organizations as o where o.id = v_org;
-    select pg_catalog.count(*)::integer into v_active_count
-      from public.projects as p
-     where p.organization_id = v_org and p.status = 'active' and p.id <> p_project_id;
-    if v_active_count >= coalesce(v_capacity, 0) then
-      raise exception 'active_project_capacity_reached' using errcode = '23514';
-    end if;
-  end if;
+  -- The existing projects_enforce_capacity trigger is the single source of truth.
+  -- It serializes activations and enforces organization, department and agent limits.
 
   update public.projects
      set status = p_next_status,
