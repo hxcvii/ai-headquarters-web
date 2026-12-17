@@ -25,7 +25,7 @@ for (const file of htmlFiles) {
   for (const match of scripts) {
     const attrs = match[1] || "";
     const code = match[2] || "";
-    if (/\bsrc\s*=/.test(attrs) || /\btype\s*=\s*["'](?:application\/json|importmap\+json)["']/.test(attrs)) continue;
+    if (/\bsrc\s*=/.test(attrs) || /\btype\s*=\s*["'](?:application\/json|importmap)["']/.test(attrs)) continue;
     if (!code.trim()) continue;
 
     inlineIndex += 1;
