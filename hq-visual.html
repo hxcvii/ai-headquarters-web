@@ -161,7 +161,10 @@ for(const f of floors){
    box(g,-5.1,fy+.62,2.0,4.2,.16,2.5,wood);for(let x of [-6.2,-4.0])box(g,x,fy+1.2,2.0,.75,.9,.08,mat('#3c4d45',.4,.2),false);
    meeting(5.2,3.0,3.0,1.3);screen(5.2,5.6,3.6);
  }
- // Glazed room dividers with generous openings to suggest real circulation between work zones\n for(const z of [-3.35,3.35]){box(g,0,fy+1.34,z,.075,2.65,4.0,glass,false);for(const zz of [z-2,z+2])box(g,0,fy+1.34,zz,.11,2.72,.09,bronze,false)}\n for(const x of [-4.35,4.35]){box(g,x,fy+1.34,0,4.0,2.65,.075,glass,false);for(const xx of [x-2,x+2])box(g,xx,fy+1.34,0,.09,2.72,.11,bronze,false)}\n // selected-floor luminous edge
+ // Glazed room dividers with generous openings to suggest real circulation between work zones
+ for(const z of [-3.35,3.35]){box(g,0,fy+1.34,z,.075,2.65,4.0,glass,false);for(const zz of [z-2,z+2])box(g,0,fy+1.34,zz,.11,2.72,.09,bronze,false)}
+ for(const x of [-4.35,4.35]){box(g,x,fy+1.34,0,4.0,2.65,.075,glass,false);for(const xx of [x-2,x+2])box(g,xx,fy+1.34,0,.09,2.72,.11,bronze,false)}
+ // selected-floor luminous edge
  const edge=box(g,9.34,f.y+.15,0,.09,.13,13.5,warm,false);edge.userData.floor=f.id;pickables.push(edge);g.userData.edge=edge;
  floorGroups.push(g);
 }
@@ -222,7 +225,9 @@ document.querySelector('#roomList').addEventListener('click',e=>{const b=e.targe
 document.querySelector('#walkthrough').onclick=()=>{walkFloor=active;enterRoom(0);};
 document.querySelector('#prevRoom').onclick=()=>enterRoom(roomIndex-1);
 document.querySelector('#nextRoom').onclick=()=>enterRoom(roomIndex+1);
-document.querySelector('#exitWalk').onclick=exitWalk;\ndocument.querySelector('.walk-pad').addEventListener('click',e=>{const b=e.target.closest('[data-move]');if(!b||!walkMode)return;const [dx,dz]=b.dataset.move.split(',').map(Number);moveWalk(dx,dz)});\nfunction moveWalk(dx,dz){const f=floors.find(v=>v.id===walkFloor);camera.position.x=THREE.MathUtils.clamp(camera.position.x+dx*1.1,-8.1,8.1);camera.position.z=THREE.MathUtils.clamp(camera.position.z+dz*1.1,-5.7,5.7);camera.position.y=f.y+2.7;controls.target.x=THREE.MathUtils.clamp(controls.target.x+dx*1.1,-8.1,8.1);controls.target.z=THREE.MathUtils.clamp(controls.target.z+dz*1.1,-5.7,5.7);}
+document.querySelector('#exitWalk').onclick=exitWalk;
+document.querySelector('.walk-pad').addEventListener('click',e=>{const b=e.target.closest('[data-move]');if(!b||!walkMode)return;const [dx,dz]=b.dataset.move.split(',').map(Number);moveWalk(dx,dz)});
+function moveWalk(dx,dz){const f=floors.find(v=>v.id===walkFloor);camera.position.x=THREE.MathUtils.clamp(camera.position.x+dx*1.1,-8.1,8.1);camera.position.z=THREE.MathUtils.clamp(camera.position.z+dz*1.1,-5.7,5.7);camera.position.y=f.y+2.7;controls.target.x=THREE.MathUtils.clamp(controls.target.x+dx*1.1,-8.1,8.1);controls.target.z=THREE.MathUtils.clamp(controls.target.z+dz*1.1,-5.7,5.7);}
 window.addEventListener('keydown',e=>{if(!walkMode||!['w','a','s','d','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key.toLowerCase()))return;e.preventDefault();const step=1.05,forward=new THREE.Vector3();camera.getWorldDirection(forward);forward.y=0;forward.normalize();const right=new THREE.Vector3().crossVectors(forward,new THREE.Vector3(0,1,0)).normalize();const k=e.key.toLowerCase();const move=new THREE.Vector3();if(k==='w'||k==='arrowup')move.add(forward);if(k==='s'||k==='arrowdown')move.sub(forward);if(k==='d'||k==='arrowright')move.add(right);if(k==='a'||k==='arrowleft')move.sub(right);if(move.lengthSq()){move.normalize().multiplyScalar(step);const next=camera.position.clone().add(move);const f=floors.find(v=>v.id===walkFloor);next.x=THREE.MathUtils.clamp(next.x,-8.1,8.1);next.z=THREE.MathUtils.clamp(next.z,-5.7,5.7);next.y=f.y+2.7;camera.position.copy(next);controls.target.add(move);}});
 function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}
 if('ResizeObserver' in window)new ResizeObserver(resize).observe(host);else window.addEventListener('resize',resize);resize();
