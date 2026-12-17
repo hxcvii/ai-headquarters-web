@@ -1,0 +1,27 @@
+name: AI Headquarters quality gate
+
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-check
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Static product checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate pages, scripts, links and safety gates
+        run: node scripts/validate.mjs
