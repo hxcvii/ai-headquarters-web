@@ -66,7 +66,7 @@ for (const feature of ["allNotes", "allActivity", "generateReport", "hq-personal
   if (personal.includes(feature)) pass("Personal workspace feature: " + feature);
   else fail("Personal workspace feature", feature);
 }
-if (/supabase|createClient\\s*\\(|fetch\\s*\\(/i.test(personal)) fail("Personal workspace stays local-only", "Unexpected backend or network integration found");
+if (/supabase|createClient\s*\(|fetch\s*\(/i.test(personal)) fail("Personal workspace stays local-only", "Unexpected backend or network integration found");
 else pass("Personal workspace stays local-only");
 
 const office = readFileSync(resolve(root, "hq-office.html"), "utf8");
