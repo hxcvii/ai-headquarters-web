@@ -101,8 +101,11 @@ export function addReport(workspace, input, now = new Date().toISOString()) {
   const report = {
     id: input.id || id("rpt", now), title: String(input.title || "").trim(),
     body: String(input.body || "").trim(), source: input.source || "گزارش دستی",
+    projectId: input.projectId || null,
+    projectName: input.projectId ? (next.projects.find(item => item.id === input.projectId)?.name || "پروژه نامشخص") : "گزارش عمومی",
     createdAt: now
   };
+  if (input.projectId && !next.projects.some(item => item.id === input.projectId)) throw new Error("پروژه مرتبط پیدا نشد");
   if (!report.title || !report.body) throw new Error("عنوان و متن گزارش الزامی است");
   next.reports.unshift(report);
   return recordActivity(next, { type: "created", entityType: "report", entityId: report.id, message: "گزارش «" + report.title + "» ثبت شد" }, now);
