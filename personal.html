@@ -12,6 +12,69 @@
 @media(min-width:800px){.app{padding-bottom:30px}.bottomnav{position:sticky;bottom:10px;border:1px solid var(--line);border-radius:18px;max-width:650px;margin:20px auto 0}.hero-visual{min-height:225px}.hero-art{transform:scale(1.2)}}
 @media(max-width:520px){.bottomnav{gap:0;padding-left:4px;padding-right:4px}.bottomnav button{font-size:8px;padding:6px 1px}.bottomnav button span{font-size:17px}.app{padding:12px 13px 100px}.welcome{margin-top:8px}.welcome h1{font-size:22px}.hero-visual{min-height:175px;padding:15px}.hero-copy{max-width:64%}.hero-copy h2{font-size:16px}.hero-art{width:105px;transform:scale(.88)}.stats{grid-template-columns:repeat(2,1fr);gap:8px}.stat{padding:11px}.agent-grid{grid-template-columns:repeat(2,1fr)}.agent{display:flex;align-items:center;text-align:right;gap:9px;padding:9px}.agent-face{width:45px;height:45px;border-radius:15px;font-size:25px;margin:0;flex:none}.agent b{font-size:10px}.agent small{text-align:right}.section-head{margin-top:19px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* Approved visual direction — mobile-first cinematic headquarters */
+:root{--bg:#080a12;--panel:#151a29;--panel2:#1d2334;--line:#343b50;--gold:#e9b64f;--purple:#8e68ef;--muted:#a9afc0}
+body{background:radial-gradient(ellipse at 78% 0%,#27314a 0,transparent 35%),radial-gradient(ellipse at 12% 28%,#171c2d 0,transparent 40%),#080a12}
+.app{max-width:760px;padding:14px 16px 112px}
+.top{padding:7px 3px 14px}
+.logo{border-radius:0;background:linear-gradient(145deg,#ffd36d,#b77a22);clip-path:polygon(0 100%,24% 0,50% 63%,75% 0,100% 100%,75% 100%,50% 47%,25% 100%);color:transparent;position:relative;box-shadow:none}
+.logo:after{content:"AI";position:absolute;inset:0;display:grid;place-items:center;color:#111522;font-size:16px;font-weight:900;clip-path:none}
+.brand b{font-size:17px;letter-spacing:-.4px}.brand small{letter-spacing:1.2px}
+.iconbtn{background:#121725;border-color:#333b4e}
+.avatar-me{background:linear-gradient(145deg,#e7b94f,#55452e);border-color:#e7bd65}
+.dashboard-greeting{min-height:180px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 4px 4px;position:relative}
+.greeting-copy{position:relative;z-index:1}.greeting-copy h1{font-size:25px;line-height:1.7;margin:5px 0}.greeting-copy p{font-size:12px;color:#c0c6d3}
+.ceo-portrait{width:148px;height:165px;position:relative;display:grid;place-items:center;flex:none;isolation:isolate}
+.ceo-portrait span{font-size:100px;filter:drop-shadow(0 14px 12px #000b);transform:translateY(-3px);z-index:1}
+.portrait-glow{position:absolute;width:135px;height:135px;border-radius:50%;background:radial-gradient(circle,#e7b95755,transparent 70%);bottom:5px;right:5px}
+.ceo-portrait small{position:absolute;bottom:2px;right:36px;font-size:9px;color:#e7c77f;z-index:2}
+.hero-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:9px 0 18px}
+.hero-stats .stat{min-width:0;padding:12px 10px;border-radius:18px;background:linear-gradient(145deg,#1d2232,#121724);border-color:#30394c;box-shadow:0 10px 24px #0004}
+.hero-stats .stat span{font-size:9px;display:block;min-height:25px}.hero-stats .stat strong{font-size:25px;color:#f4f1fb}.hero-stats .stat small{font-size:8px;color:#aab3c5}
+.section-head{margin:19px 1px 10px}.section-head h2{font-size:15px}
+.live-label{font-size:9px;color:#b9c9d4}.live-label i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#58d69c;box-shadow:0 0 9px #58d69c;margin-left:5px}
+.campus-frame{height:310px;position:relative;border:1px solid #444b60;border-radius:24px;overflow:hidden;background:#111827;box-shadow:0 18px 42px #0008}
+.campus-frame iframe{display:block;width:100%;height:100%;border:0;background:#0b1019}
+.campus-expand{position:absolute;top:12px;left:12px;padding:8px 12px;border-radius:22px;background:#0c111bd9;border:1px solid #ffffff25;color:#fff;text-decoration:none;font-size:9px;backdrop-filter:blur(12px)}
+.team-strip{margin-top:19px;padding:13px 13px 15px;border:1px solid #30394c;border-radius:22px;background:linear-gradient(145deg,#171d2d,#101521);box-shadow:0 12px 30px #0005}
+.team-strip .section-head{margin:0 0 11px}.team-strip-inner{display:flex;gap:9px;overflow-x:auto;padding:3px 1px 8px;scroll-snap-type:x mandatory}
+.team-strip-inner .agent{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-width:90px;max-width:90px;padding:10px 6px;border-radius:17px;background:linear-gradient(145deg,#242b40,#171d2c);scroll-snap-align:start}
+.team-strip-inner .agent-face{width:58px;height:65px;border:0;border-radius:16px;background:linear-gradient(145deg,#424d68,#222a3c);font-size:37px;box-shadow:0 8px 15px #0007}
+.team-strip-inner .agent b{font-size:10px}.team-strip-inner .agent small{font-size:8px;white-space:nowrap}
+.home-columns{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:18px}
+.home-widget{min-width:0;padding:12px;border:1px solid #30394c;border-radius:20px;background:linear-gradient(145deg,#191f30,#111724)}
+.home-widget .section-head{margin:0 0 10px}.home-widget .section-head h2{font-size:13px}
+.home-widget .project{padding:11px;background:#171e2d;border-color:#30394c;border-radius:14px}
+.home-widget .project b{font-size:10px}.home-widget .project small{font-size:8px}
+.home-widget .project-list{gap:7px}
+.home-disclosure{font-size:9px;line-height:1.8;color:#8f98aa;padding:14px 3px 0}
+.home-secondary{display:none}
+.bottomnav{background:#0d111deb;border-top:1px solid #343b50;backdrop-filter:blur(22px);padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom));gap:3px}
+.bottomnav button,.bottomnav a{flex:1;max-width:150px;border:0;background:none;color:#969eaf;font-size:9px;padding:6px 2px;border-radius:12px;text-align:center;text-decoration:none}
+.bottomnav button span,.bottomnav a span{display:block;font-size:21px;margin-bottom:3px}
+.bottomnav button.active{background:linear-gradient(180deg,#302b3b,#211e2c);color:#f3c45f;box-shadow:inset 0 0 0 1px #78633a}
+.bottomnav a{color:#c6a85e}
+.notice-demo{display:none}
+@media(max-width:520px){
+ .app{padding:10px 12px 100px}
+ .top{padding-bottom:8px}.brand b{font-size:14px}.brand small{font-size:8px}
+ .iconbtn{width:33px;height:33px;border-radius:11px}.avatar-me{width:34px;height:34px}
+ .dashboard-greeting{min-height:156px;padding-top:5px}
+ .greeting-copy h1{font-size:21px}.greeting-copy p{font-size:10px}
+ .ceo-portrait{width:124px;height:145px}.ceo-portrait span{font-size:82px}.portrait-glow{width:112px;height:112px}
+ .hero-stats{gap:6px;margin:8px 0 15px}.hero-stats .stat{padding:9px 7px;border-radius:15px}
+ .hero-stats .stat span{font-size:8px;min-height:26px}.hero-stats .stat strong{font-size:21px}.hero-stats .stat small{font-size:7px}
+ .campus-frame{height:285px;border-radius:20px}
+ .home-columns{gap:8px}.home-widget{padding:9px;border-radius:16px}
+ .home-widget .section-head h2{font-size:11px}.home-widget .project{padding:9px}
+ .home-widget .project b{font-size:9px}
+ .bottomnav button,.bottomnav a{font-size:8px}
+ .bottomnav button span,.bottomnav a span{font-size:19px}
+}
+@media(max-width:360px){.ceo-portrait{width:100px}.ceo-portrait span{font-size:70px}.greeting-copy h1{font-size:18px}.campus-frame{height:255px}.hero-stats .stat strong{font-size:18px}}
+@media(min-width:700px){.dashboard-greeting{min-height:210px}.ceo-portrait{transform:scale(1.1)}.campus-frame{height:390px}}
+
 </style>
 </head>
 <body>
@@ -19,13 +82,28 @@
 <header class="top"><div class="brand"><div class="logo">HQ</div><div><b>AI Headquarters</b><small>PERSONAL COMMAND CENTER</small></div></div><div class="top-actions"><button class="iconbtn" id="exportBackup" aria-label="خروجی پشتیبان" title="خروجی پشتیبان">⇩</button><button class="iconbtn" id="importBackup" aria-label="بازیابی پشتیبان" title="بازیابی پشتیبان">⇧</button><button class="iconbtn" id="alerts" aria-label="اعلان‌ها">♧</button><div class="avatar-me" aria-label="مدیر">👑</div></div></header>
 <main>
 <section class="page active" id="home">
-<div class="welcome"><div><div class="eyebrow">جمعه، ۲۷ آذر ۱۴۰۵</div><h1>سلام، حسین <span class="gold">✦</span></h1><p>بذار ببینیم امروز چه خبره...</p></div><span class="pill ok">● ستاد آماده است</span></div>
-<div class="notice-demo">نسخه اولیه · پروژه‌ها و گزارش‌های فعلی نمونه‌اند؛ تغییرات جدید فقط روی همین دستگاه ذخیره می‌شوند. دستیارهای هوشمند هنوز به مدل AI متصل نیستند.</div><div class="hero-visual"><div class="hero-copy"><div class="eyebrow gold">YOUR AI TEAM IS READY</div><h2>همه‌چیز تحت کنترل،<br>با کمک تیم هوشمندت.</h2><p>پروژه‌ها، تصمیم‌ها و کارهای مهمت در یک نگاه.</p><button class="primary" data-go="team">مشاهده تیم من ←</button></div><div class="hero-art"><div class="orb"></div><div class="bot">🤖</div><span class="online">۸ دستیار آماده</span></div></div>
-<div class="stats"><div class="stat"><span>پروژه‌های فعال</span><strong id="activeCount">۳</strong><small>در حال پیگیری</small></div><div class="stat"><span>وظایف باز</span><strong id="taskCount">۶</strong><small>نیازمند اقدام</small></div><div class="stat"><span>گزارش‌های جدید</span><strong>۲</strong><small>از تیم دستیارها</small></div><div class="stat"><span>پیشرفت کلی</span><strong>۶۸٪</strong><small>↑ روند مثبت</small></div></div>
-<div class="section-head"><h2>دستیارهای تو</h2><button class="textbtn" data-go="team">مشاهده همه ←</button></div><div class="agent-grid" id="homeAgents"></div>
-<div class="section-head"><h2>وضعیت هوشمند پروژه‌ها</h2><button class="textbtn" data-go="projects">تحلیل کامل ←</button></div><div class="insight-grid" id="homeInsights"></div><div class="project-list" id="homeRiskProjects"></div><div class="section-head"><h2>پروژه‌های در جریان</h2><button class="textbtn" data-go="projects">همه پروژه‌ها ←</button></div><div class="project-list" id="homeProjects"></div>
-<div class="section-head"><h2>کارهای مهم امروز</h2><button class="textbtn" data-go="tasks">مشاهده همه ←</button></div><div class="project-list" id="homeTasks"></div>
-<div class="office-link"><div><b>🏛 دفتر مرکزی سه‌بعدی</b><p>ورود به اتاق‌ها و مشاهده اعضای تیم</p></div><a class="secondary" href="./hq-office.html" style="text-decoration:none">ورود ↗</a></div>
+<div class="dashboard-greeting">
+ <div class="greeting-copy"><div class="eyebrow">PERSONAL COMMAND CENTER · امروز</div><h1>سلام، حسین امیری <span class="gold">👋</span></h1><p>به ستاد فرماندهی هوشمندت خوش آمدی.</p></div>
+ <div class="ceo-portrait" aria-label="آواتار مدیر"><div class="portrait-glow"></div><span>🧑🏻‍💼</span><small>مدیر ستاد</small></div>
+</div>
+<div class="stats hero-stats">
+ <div class="stat"><span>عملکرد کلی</span><strong>۸۷٪</strong><small>✦ شاخص فعلی</small></div>
+ <div class="stat"><span>تعداد کارکنان</span><strong>۱۲</strong><small>۸ دستیار تخصصی</small></div>
+ <div class="stat"><span>پروژه‌های فعال</span><strong id="activeCount">۳</strong><small>در حال پیگیری</small></div>
+ <div class="stat"><span>مأموریت‌های تکمیل‌شده</span><strong id="taskCount">۶</strong><small>از فضای کاری</small></div>
+</div>
+<div class="section-head campus-heading"><h2>دفتر مرکزی هوشمند</h2><span class="live-label"><i></i> محیط سه‌بعدی تعاملی</span></div>
+<div class="campus-frame"><iframe src="./hq-office.html" title="محیط سه‌بعدی دفتر مرکزی AI Headquarters" loading="lazy" allow="fullscreen"></iframe><a class="campus-expand" href="./hq-office.html">نمای کامل ↗</a></div>
+<div class="team-strip">
+ <div class="section-head"><h2>تیم هوشمند شما</h2><button class="textbtn" data-go="team">مشاهده همه ←</button></div>
+ <div class="team-strip-inner" id="homeAgents"></div>
+</div>
+<div class="home-columns">
+ <section class="home-widget"><div class="section-head"><h2>پروژه‌های من</h2><button class="textbtn" data-go="projects">همه ←</button></div><div class="project-list" id="homeProjects"></div></section>
+ <section class="home-widget"><div class="section-head"><h2>کارهای امروز</h2><button class="textbtn" data-go="tasks">همه ←</button></div><div class="project-list" id="homeTasks"></div></section>
+</div>
+<div class="home-secondary" aria-hidden="true"><div id="homeInsights"></div><div id="homeRiskProjects"></div></div>
+<div class="home-disclosure">اطلاعات اولیه و اعضای تیم در این نسخه نمایشی هستند؛ تغییرات فضای کاری روی همین دستگاه ذخیره می‌شوند و هنوز مدل هوش مصنوعی خارجی متصل نیست.</div>
 </section>
 <section class="page" id="team"><div class="welcome"><div><div class="eyebrow">YOUR SPECIALIST TEAM</div><h1>تیم دستیارها</h1><p>هر دستیار مسئول یک حوزه است و به تو گزارش می‌دهد.</p></div></div><div class="agent-detail" id="agentDetail"><div class="agent-face">🤖</div><div><b>دستیار عملیات</b><p>هماهنگ‌کننده تیم و مسئول جمع‌بندی گزارش‌ها و اولویت‌های تو.</p></div></div><div class="agent-grid" id="allAgents"></div><div class="section-head"><h2>گزارش‌های تیم</h2><button class="textbtn" data-go="reports">مشاهده گزارش‌ها ←</button></div><div class="report-list" id="teamReports"></div></section>
 <section class="page" id="projects"><div class="welcome"><div><div class="eyebrow">PROJECT CONTROL</div><h1>پروژه‌های من</h1><p>وضعیت، پیشرفت و مسئولیت هر پروژه را یک‌جا ببین.</p></div><button class="primary" id="addProject">＋ پروژه جدید</button></div><div class="toolbar" id="projectFilters"><button class="filter active" data-filter="all">همه</button><button class="filter" data-filter="active">در جریان</button><button class="filter" data-filter="hold">متوقف</button><button class="filter" data-filter="done">تکمیل‌شده</button></div><div class="section-head"><h2>تحلیل ریسک و بار کاری</h2><span class="pill">تحلیل محلی · بدون AI خارجی</span></div><div class="insight-grid" id="projectInsights"></div><div class="project-list" id="projectRiskList"></div><div class="section-head"><h2>فهرست پروژه‌ها</h2><span class="muted" style="font-size:9px">برای دیدن جزئیات، یک پروژه را باز کن.</span></div><div class="project-list" id="allProjects"></div></section>
@@ -35,7 +113,7 @@
 <section class="page" id="activity"><div class="welcome"><div><div class="eyebrow">AUDIT TRAIL</div><h1>تاریخچه فعالیت‌ها</h1><p>هر تغییری در پروژه‌ها و کارها اینجا ثبت می‌شود.</p></div></div><div class="project-list" id="allActivity"></div></section>
 <section class="page" id="reports"><div class="welcome"><div><div class="eyebrow">INTELLIGENCE BRIEFING</div><h1>گزارش‌های ستاد</h1><p>خلاصه عملکرد و مواردی که به توجه تو نیاز دارند.</p></div><button class="primary" id="generateReport">＋ جمع‌بندی وضعیت</button></div><div class="report-list" id="allReports"></div></section>
 <footer class="footnote">AI Headquarters · نسخه شخصی اولیه · داده‌های نمونه و ذخیره‌سازی محلی</footer></main>
-<nav class="bottomnav" aria-label="ناوبری اصلی"><button class="active" data-page="home"><span>⌂</span>خانه</button><button data-page="team"><span>♟</span>دستیارها</button><button data-page="projects"><span>▣</span>پروژه‌ها</button><button data-page="tasks"><span>✓</span>کارها</button><button data-page="notes"><span>▧</span>یادداشت</button><button data-page="activity"><span>◷</span>تاریخچه</button><button data-page="reports"><span>▤</span>گزارش</button></nav>
+<nav class="bottomnav" aria-label="ناوبری اصلی"><a href="./hq-office.html"><span>⬡</span>دفتر سه‌بعدی</a><button data-page="tasks"><span>☑</span>مأموریت‌ها</button><button data-page="reports"><span>▤</span>گزارش‌ها</button><button data-page="projects"><span>▣</span>پروژه‌ها</button><button data-page="team"><span>♟</span>ابزارها</button></nav>
 </div>
 <input id="backupFile" type="file" accept=".json,application/json" hidden><div class="modal" id="modal"><div class="sheet"><h3 id="modalTitle">افزودن</h3><div id="modalBody"></div><div class="sheet-actions"><button class="secondary" id="cancelModal">انصراف</button><button class="primary" id="saveModal">ذخیره در این دستگاه</button></div></div></div>
 <script type="module">
