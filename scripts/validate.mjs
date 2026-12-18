@@ -3,7 +3,7 @@ import { join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 
 const root = process.cwd();
-const htmlFiles = ["index.html", "app.html", "hq-office.html", "hq-visual.html", "office.html"];
+const htmlFiles = ["index.html", "personal.html", "app.html", "hq-office.html", "hq-visual.html", "office.html"];
 const failures = [];
 const checks = [];
 
@@ -54,11 +54,10 @@ for (const file of htmlFiles) {
 }
 
 const index = readFileSync(resolve(root, "index.html"), "utf8");
-if (index.includes('href="./hq-office.html"') && index.includes('href="./app.html"')) {
-  pass("Main entry links to 3D headquarters and operations console");
-} else {
-  fail("Main entry links", "Expected links to ./hq-office.html and ./app.html");
-}
+if (index.includes('url=./personal.html') && index.includes('href="./personal.html"')) pass("Main entry routes to the personal command center");
+else fail("Main entry route", "Expected ./personal.html as the default destination");
+if (index.includes('href="./hq-office.html"') && index.includes('href="./app.html"')) pass("Legacy 3D and operations pages remain reachable");
+else fail("Legacy routes", "Expected links to ./hq-office.html and ./app.html");
 
 const office = readFileSync(resolve(root, "hq-office.html"), "utf8");
 if (existsSync(resolve(root, "src/data/demo-organization.js")) && office.includes("./src/data/demo-organization.js")) pass("3D demo data is isolated in a dedicated provider module");
