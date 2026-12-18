@@ -61,9 +61,10 @@ else fail("Legacy routes", "Expected links to ./hq-office.html and ./app.html");
 
 const personal = readFileSync(resolve(root, "personal.html"), "utf8");
 const backup = readFileSync(resolve(root, "src/domain/backup.js"), "utf8");
+const intelligence = readFileSync(resolve(root, "src/domain/project-intelligence.js"), "utf8");
 if (personal.includes('from "./src/domain/personal-workspace.js"') && existsSync(resolve(root, "src/domain/personal-workspace.js"))) pass("Personal command center uses the tested workspace domain");
 else fail("Personal workspace domain", "Expected personal.html to import src/domain/personal-workspace.js");
-for (const feature of ["allNotes", "allActivity", "generateReport", "hq-personal-workspace", "exportBackup", "importBackup", "backupFile", "hq-personal-recovery-before-import"]) {
+for (const feature of ["allNotes", "allActivity", "generateReport", "hq-personal-workspace", "exportBackup", "importBackup", "backupFile", "hq-personal-recovery-before-import", "projectDetail", "detailSummary", "detailPriorities", "detailTasks", "detailNotes", "detailReports", "detailActivity", "homeInsights", "projectInsights", "data-open-project"]) {
   if (personal.includes(feature)) pass("Personal workspace feature: " + feature);
   else fail("Personal workspace feature", feature);
 }
@@ -71,6 +72,10 @@ if (/supabase|createClient\s*\(|fetch\s*\(/i.test(personal)) fail("Personal work
 else pass("Personal workspace stays local-only");
 if (backup.includes("validateBackupText") && backup.includes("MAX_BYTES") && backup.includes("schemaVersion")) pass("Versioned backup validation and size limits exist");
 else fail("Backup validation", "Expected schema validation and a bounded file size");
+if (personal.includes('from "./src/domain/project-intelligence.js"') && intelligence.includes("getWorkspaceIntelligence") && intelligence.includes("buildDailyPriorities")) pass("Project detail UI uses the local intelligence engine");
+else fail("Project intelligence integration", "Expected project intelligence module and UI integration");
+if (existsSync(resolve(root, "tests/project-intelligence.test.mjs"))) pass("Project intelligence regression tests exist");
+else fail("Project intelligence tests", "Expected tests/project-intelligence.test.mjs");
 
 const office = readFileSync(resolve(root, "hq-office.html"), "utf8");
 if (existsSync(resolve(root, "src/data/demo-organization.js")) && office.includes("./src/data/demo-organization.js")) pass("3D demo data is isolated in a dedicated provider module");
