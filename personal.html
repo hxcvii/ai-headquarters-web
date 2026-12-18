@@ -80,7 +80,7 @@ function taskCard(t){const done=t.status==='done';return '<label class="task '+(
 function agentCard(a){return '<button class="agent" data-agent="'+a.id+'"><div class="agent-face">'+a.face+'</div><div><b>'+a.name+'</b><small><i class="dot" style="background:'+(a.status==='busy'?'var(--orange)':a.status==='idle'?'#777':'var(--green)')+'"></i>'+a.role+'</small></div></button>'}
 function reportCard(r){return '<article class="report"><div class="report-head"><div><b>'+escapeHTML(r.title)+'</b><div class="muted" style="font-size:9px">'+escapeHTML(r.source||r.from||'گزارش ستاد')+'</div></div><time>'+escapeHTML(r.time||new Date(r.createdAt||Date.now()).toLocaleString("fa-IR"))+'</time></div><p>'+escapeHTML(r.body).replace(/\\n/g,'<br>')+'</p></article>'}
 function noteCard(n){return '<article class="report"><b>'+escapeHTML(n.title)+'</b><div class="muted" style="font-size:9px;margin-top:4px">'+escapeHTML(n.projectName)+'</div><p>'+escapeHTML(n.body)+'</p><time>'+new Date(n.createdAt).toLocaleString("fa-IR")+'</time></article>'}
-function activityCard(a){return '<article class="task"><span class="pill ok">ثبت شد</span><div><b>'+escapeHTML(a.message)+'</b><small>'+escapeHTML(a.entityType)+' · '+new Date(a.createdAt).toLocaleString("fa-IR")+'</small></div></article>''}
+function activityCard(a){return '<article class="task"><span class="pill ok">ثبت شد</span><div><b>'+escapeHTML(a.message)+'</b><small>'+escapeHTML(a.entityType)+' · '+new Date(a.createdAt).toLocaleString("fa-IR")+'</small></div></article>'}
 function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function render(){
 const summary=deriveSummary(workspace);
