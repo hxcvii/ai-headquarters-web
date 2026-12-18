@@ -62,3 +62,12 @@ test("workspace serialization is versioned and malformed data falls back safely"
   assert.equal(parseWorkspace("{bad").projects.length, 0);
   assert.equal(parseWorkspace(JSON.stringify({ version: 99 })).version, 1);
 });
+
+test("reports can be associated with an existing project", () => {
+  const base = addProject(createWorkspace(), { name: "HQ" }, time);
+  const projectId = base.projects[0].id;
+  const reported = addReport(base, { title: "Sprint", body: "Ready", projectId }, time);
+  assert.equal(reported.reports[0].projectId, projectId);
+  assert.equal(reported.reports[0].projectName, "HQ");
+  assert.throws(() => addReport(base, { title: "Bad", body: "No project", projectId: "missing" }, time), /پروژه مرتبط/);
+});
