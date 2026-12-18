@@ -59,6 +59,16 @@ else fail("Main entry route", "Expected ./personal.html as the default destinati
 if (index.includes('href="./hq-office.html"') && index.includes('href="./app.html"')) pass("Legacy 3D and operations pages remain reachable");
 else fail("Legacy routes", "Expected links to ./hq-office.html and ./app.html");
 
+const personal = readFileSync(resolve(root, "personal.html"), "utf8");
+if (personal.includes('from "./src/domain/personal-workspace.js"') && existsSync(resolve(root, "src/domain/personal-workspace.js"))) pass("Personal command center uses the tested workspace domain");
+else fail("Personal workspace domain", "Expected personal.html to import src/domain/personal-workspace.js");
+for (const feature of ["allNotes", "allActivity", "generateReport", "hq-personal-workspace"]) {
+  if (personal.includes(feature)) pass("Personal workspace feature: " + feature);
+  else fail("Personal workspace feature", feature);
+}
+if (/supabase|createClient\\s*\\(|fetch\\s*\\(/i.test(personal)) fail("Personal workspace stays local-only", "Unexpected backend or network integration found");
+else pass("Personal workspace stays local-only");
+
 const office = readFileSync(resolve(root, "hq-office.html"), "utf8");
 if (existsSync(resolve(root, "src/data/demo-organization.js")) && office.includes("./src/data/demo-organization.js")) pass("3D demo data is isolated in a dedicated provider module");
 else fail("Demo data isolation", "Expected hq-office.html to import src/data/demo-organization.js");
