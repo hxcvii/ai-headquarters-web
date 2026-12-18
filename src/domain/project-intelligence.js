@@ -2,7 +2,7 @@ const OPEN = new Set(["open", "in_progress", "blocked"]);
 const PRIORITY = { urgent: 40, high: 25, normal: 10, low: 5 };
 
 function dateOnly(value) {
-  if (typeof value !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return null;
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
   const time = Date.parse(value + "T00:00:00.000Z");
   return Number.isFinite(time) ? time : null;
 }
