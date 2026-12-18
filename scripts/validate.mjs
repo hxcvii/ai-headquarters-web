@@ -60,14 +60,17 @@ if (index.includes('href="./hq-office.html"') && index.includes('href="./app.htm
 else fail("Legacy routes", "Expected links to ./hq-office.html and ./app.html");
 
 const personal = readFileSync(resolve(root, "personal.html"), "utf8");
+const backup = readFileSync(resolve(root, "src/domain/backup.js"), "utf8");
 if (personal.includes('from "./src/domain/personal-workspace.js"') && existsSync(resolve(root, "src/domain/personal-workspace.js"))) pass("Personal command center uses the tested workspace domain");
 else fail("Personal workspace domain", "Expected personal.html to import src/domain/personal-workspace.js");
-for (const feature of ["allNotes", "allActivity", "generateReport", "hq-personal-workspace"]) {
+for (const feature of ["allNotes", "allActivity", "generateReport", "hq-personal-workspace", "exportBackup", "importBackup", "backupFile", "hq-personal-recovery-before-import"]) {
   if (personal.includes(feature)) pass("Personal workspace feature: " + feature);
   else fail("Personal workspace feature", feature);
 }
 if (/supabase|createClient\s*\(|fetch\s*\(/i.test(personal)) fail("Personal workspace stays local-only", "Unexpected backend or network integration found");
 else pass("Personal workspace stays local-only");
+if (backup.includes("validateBackupText") && backup.includes("MAX_BYTES") && backup.includes("schemaVersion")) pass("Versioned backup validation and size limits exist");
+else fail("Backup validation", "Expected schema validation and a bounded file size");
 
 const office = readFileSync(resolve(root, "hq-office.html"), "utf8");
 if (existsSync(resolve(root, "src/data/demo-organization.js")) && office.includes("./src/data/demo-organization.js")) pass("3D demo data is isolated in a dedicated provider module");
