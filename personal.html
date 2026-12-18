@@ -156,7 +156,7 @@ document.querySelector('.stats .stat:nth-child(3) strong').textContent=workspace
 document.querySelector('.stats .stat:nth-child(4) strong').textContent=summary.averageProgress+'٪';
 if(selectedProjectId!==null)renderProjectDetail();
 }
-function go(page){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));window.scrollTo({top:0,behavior:'smooth'})}
+function go(page){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page||(page==='projectDetail'&&b.dataset.page==='projects')));window.scrollTo({top:0,behavior:'smooth'})}
 function openProject(id){selectedProjectId=id;renderProjectDetail();go('projectDetail')}
 $('backProjects').onclick=()=>go('projects');
 $('addProjectTask').onclick=()=>{modalProjectId=selectedProjectId;openModal('task')};
