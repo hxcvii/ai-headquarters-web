@@ -48,7 +48,7 @@
 <div id="appView" class="shell hidden">
  <header class="top">
   <div class="brand"><div class="mark">⌘</div><div><h1>AI HEADQUARTERS</h1><p>مرکز فرماندهی هوش مصنوعی · نسخه MVP</p></div></div>
-  <div class="topright"><span class="pill">● حالت فقط‌خواندنی</span><button class="btn ghost" id="refreshBtn">↻</button><button class="btn ghost" id="logoutBtn">خروج</button></div>
+  <div class="topright"><a class="btn ghost" href="./hq-office.html" style="text-decoration:none">دفتر مرکزی سه‌بعدی ↗</a><span class="pill">● حالت فقط‌خواندنی</span><button class="btn ghost" id="refreshBtn">↻</button><button class="btn ghost" id="logoutBtn">خروج</button></div>
  </header>
  <div class="layout">
   <nav class="nav" id="nav">
@@ -111,6 +111,7 @@
 </div>
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { projectNext, missionNext, ideaNext, canTransition } from './src/domain/workflow.js';
 const SB_URL='https://mqsntdntffjxawayljyn.supabase.co';
 const SB_KEY='sb_publishable_a0FqkqCXo-dyfclFdwPaQg_5a-FD9lE';
 const ORG='225cbd32-6af1-4cd3-9b3f-9c0590748c22';
@@ -124,9 +125,7 @@ const canManage=()=>['owner','admin','manager'].includes(state.role);
 const statusFa=s=>({active:'فعال',backlog:'در صف',on_hold:'متوقف',waiting_approval:'در انتظار تأیید',completed:'تکمیل‌شده',archived:'بایگانی',planned:'در برنامه',available:'آماده',busy:'مشغول',paused:'متوقف',offline:'آفلاین',inbox:'ورودی',researching:'در حال بررسی',scored:'امتیازدهی‌شده',approved:'تأییدشده',rejected:'ردشده',converted:'تبدیل‌شده',parked:'پارک‌شده',draft:'پیش‌نویس',ready:'آماده تخصیص',assigned:'واگذارشده',running:'در حال اجرا',review:'بازبینی',accepted:'پذیرفته‌شده',closed:'بسته',blocked:'مسدود',failed:'ناموفق',changes_requested:'نیازمند اصلاح',cancelled:'لغوشده',not_configured:'پیکربندی‌نشده',connected:'متصل',error:'خطا',disabled:'غیرفعال',stale:'قدیمی',queued:'در صف اجرا',succeeded:'موفق',timed_out:'پایان مهلت'}[s]||s);
 const statusClass=s=>['active','available','connected','completed','accepted','succeeded'].includes(s)?'ok':['planned','not_configured','backlog','draft','ready','inbox','queued'].includes(s)?'warn':'off';
 const buildingIcons={command:'⌘',strategy:'✧',engineering:'⚙',security:'⬡',research:'⌕',creative:'✦',finance_sales:'◈',qa_delivery:'✓'};
-const projectNext={backlog:['active','on_hold','archived'],active:['on_hold','waiting_approval','completed'],on_hold:['active','archived'],waiting_approval:['active','on_hold','completed'],completed:['archived'],archived:[]};
-const missionNext={draft:['ready','cancelled'],ready:['blocked','cancelled'],assigned:['ready','blocked','cancelled'],blocked:['ready','cancelled'],review:['accepted','changes_requested'],changes_requested:['ready','cancelled'],accepted:['closed'],closed:[],running:[],failed:[],cancelled:[]};
-const ideaNext={inbox:['researching','scored','rejected','parked'],researching:['scored','rejected','parked'],scored:['approved','rejected','parked'],approved:['rejected','parked'],rejected:[],parked:[],converted:[]};
+// Domain state transitions are imported from src/domain/workflow.js.
 function notify(message,isError=false){const el=$('globalError');el.textContent=message;el.style.color=isError?'var(--red)':'var(--green)';window.scrollTo({top:0,behavior:'smooth'});}
 function showPage(p){state.page=p;document.querySelectorAll('.main section').forEach(x=>x.classList.add('hidden'));$('page-'+p)?.classList.remove('hidden');document.querySelectorAll('#nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));}
 function row(title,sub,status,extra=''){return '<div class="item"><div><b>'+esc(title)+'</b><small>'+esc(sub||'')+'</small></div><div class="actions">'+extra+'<span class="status '+statusClass(status)+'">'+esc(statusFa(status))+'</span></div></div>';}
@@ -216,8 +215,8 @@ document.body.addEventListener('click',async e=>{
  const go=e.target.closest('[data-go]');if(go){showPage(go.dataset.go);return;}
  const building=e.target.closest('[data-dept]');if(building){const d=state.departments.find(x=>x.id===building.dataset.dept);if(!d)return;$('buildingTitle').textContent=d.name;$('buildingDesc').textContent=d.description||'';const people=state.agents.filter(a=>a.department_id===d.id);$('buildingCount').textContent=people.length+' پروفایل';$('buildingAgents').innerHTML=people.map(a=>row(a.name,a.title,a.status)).join('')||'<div class="empty">هنوز پروفایلی برای این واحد ثبت نشده.</div>';showPage('building');return;}
  const b=e.target.closest('[data-action]');if(!b)return;
- if(b.dataset.action==='project-transition'){await rpc('hq_transition_project',{p_project_id:b.dataset.id,p_next_status:b.dataset.next},'وضعیت پروژه تغییر کرد.');}
- if(b.dataset.action==='mission-transition'){await rpc('hq_transition_mission',{p_mission_id:b.dataset.id,p_next_status:b.dataset.next},'وضعیت مأموریت تغییر کرد.');}
+ if(b.dataset.action==='project-transition'){const current=state.projects.find(p=>p.id===b.dataset.id);if(!current||!canTransition('project',current.status,b.dataset.next)){notify('این انتقال وضعیت برای پروژه مجاز نیست.',true);return;}await rpc('hq_transition_project',{p_project_id:b.dataset.id,p_next_status:b.dataset.next},'وضعیت پروژه تغییر کرد.');}
+ if(b.dataset.action==='mission-transition'){const current=state.missions.find(m=>m.id===b.dataset.id);if(!current||!canTransition('mission',current.status,b.dataset.next)){notify('این انتقال وضعیت برای مأموریت مجاز نیست.',true);return;}await rpc('hq_transition_mission',{p_mission_id:b.dataset.id,p_next_status:b.dataset.next},'وضعیت مأموریت تغییر کرد.');}
  if(b.dataset.action==='refresh-audit'){await loadAll();showPage('audit');}
 });
 $('newProject').onclick=()=>$('projectForm').classList.toggle('hidden');
@@ -251,7 +250,7 @@ document.addEventListener('submit',async e=>{
   e.preventDefault();if(!await requireManager())return;
   const f=new FormData(form),scoreKeys=['novelty','impact','feasibility','strategic_fit','revenue_potential'],breakdown={};
   scoreKeys.forEach(k=>breakdown[k]=Math.max(0,Math.min(20,Number(f.get(k)||0))));
-  const score=scoreKeys.reduce((n,k)=>n+breakdown[k],0),next=String(f.get('status'));
+  const score=scoreKeys.reduce((n,k)=>n+breakdown[k],0),next=String(f.get('status'));const current=state.ideas.find(i=>i.id===form.dataset.id);if(!current||!canTransition('idea',current.status,next)){notify('این تصمیم برای وضعیت فعلی ایده مجاز نیست.',true);return;}
   const {error}=await db.rpc('hq_review_idea',{p_idea_id:form.dataset.id,p_next_status:next,p_score:score,p_score_breakdown:breakdown,p_estimated_value:String(f.get('estimated_value')||'')||null});
   if(error){notify('ذخیره ارزیابی ناموفق: '+error.message+' · تابع hq_review_idea باید از فایل SQL نصب شود.',true);return;}
   notify('ارزیابی و تصمیم ایده ثبت شد.');await loadAll();return;
