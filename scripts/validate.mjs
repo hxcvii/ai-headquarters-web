@@ -3,7 +3,7 @@ import { join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 
 const root = process.cwd();
-const htmlFiles = ["index.html", "personal.html", "app.html", "hq-office.html", "hq-visual.html", "office.html"];
+const htmlFiles = ["index.html", "claude-design.html", "personal.html", "app.html", "hq-office.html", "hq-visual.html", "office.html"];
 const failures = [];
 const checks = [];
 
@@ -54,10 +54,16 @@ for (const file of htmlFiles) {
 }
 
 const index = readFileSync(resolve(root, "index.html"), "utf8");
-if (index.includes('url=./personal.html') && index.includes('href="./personal.html"')) pass("Main entry routes to the personal command center");
-else fail("Main entry route", "Expected ./personal.html as the default destination");
+if (index.includes('url=./claude-design.html') && index.includes('href="./claude-design.html"')) pass("Main entry routes to the approved Claude visual experience");
+else fail("Main entry route", "Expected ./claude-design.html as the default destination");
 if (index.includes('href="./hq-office.html"') && index.includes('href="./app.html"')) pass("Legacy 3D and operations pages remain reachable");
 else fail("Legacy routes", "Expected links to ./hq-office.html and ./app.html");
+
+const visualHome = readFileSync(resolve(root, "claude-design.html"), "utf8");
+if (visualHome.split('src="./hq-office.html?embed=1"').length - 1 === 2 && !visualHome.includes("ai-headquarters-preview.pages.dev")) pass("Approved visual home embeds the local 3D headquarters in both views");
+else fail("Visual home 3D integration", "Expected two local hq-office.html embeds and no remote preview dependency");
+if (visualHome.includes('href="./personal.html"')) pass("Full personal workspace remains reachable from the visual home");
+else fail("Workspace route", "Expected a route from the approved visual home to personal.html");
 
 const personal = readFileSync(resolve(root, "personal.html"), "utf8");
 const backup = readFileSync(resolve(root, "src/domain/backup.js"), "utf8");
